@@ -53,3 +53,7 @@ export async function startSession(env: Env, user: User): Promise<string> {
 export async function currentUser(request: Request, env: Env): Promise<{ user: User; renew?: string } | null> {
   const key = readCookie(request, SESSION)
   if (!key) return null
+  const id = await fingerprint(key)
+  const row = await env.DB.prepare(
+    `SELECT users.id, users.email, sessions.expires_at FROM sessions
+     JOIN users ON users.id = sessions.user_id WHERE sessions.id = ? AND sessions.expires_at > ?`,
