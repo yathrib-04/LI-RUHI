@@ -38,3 +38,8 @@ export async function findOrAddGoogleUser(env: Env, googleId: string, email: str
   return user!
 }
 
+/** Signs this device in. Returns the cookie to send. */
+export async function startSession(env: Env, user: User): Promise<string> {
+  const key = randomKey()
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now()),
