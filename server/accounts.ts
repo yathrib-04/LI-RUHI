@@ -49,3 +49,7 @@ export async function startSession(env: Env, user: User): Promise<string> {
   return cookie(SESSION, key, STAY)
 }
 
+/** Who is asking. `renew` is a fresh cookie, about once a month. */
+export async function currentUser(request: Request, env: Env): Promise<{ user: User; renew?: string } | null> {
+  const key = readCookie(request, SESSION)
+  if (!key) return null
