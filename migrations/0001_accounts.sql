@@ -2,3 +2,7 @@
 CREATE TABLE users (
   id TEXT PRIMARY KEY,
   google_id TEXT UNIQUE,
+  email TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
