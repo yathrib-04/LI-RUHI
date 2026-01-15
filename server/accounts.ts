@@ -8,3 +8,8 @@ export interface Env {
 }
 export interface User { id: string; email: string }
 
+const DAY = 86_400 // seconds
+const STAY = 400 * DAY // the longest a browser keeps a cookie; renewed as the app is used
+const SESSION = '__Host-session'
+const now = () => Math.floor(Date.now() / 1000)
+
