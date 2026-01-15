@@ -46,3 +46,6 @@ export async function startSession(env: Env, user: User): Promise<string> {
     env.DB.prepare('INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)')
       .bind(await fingerprint(key), user.id, now() + STAY),
   ])
+  return cookie(SESSION, key, STAY)
+}
+
