@@ -65,3 +65,8 @@ export async function currentUser(request: Request, env: Env): Promise<{ user: U
   return { user, renew: cookie(SESSION, key, STAY) }
 }
 
+export async function endSession(request: Request, env: Env): Promise<string> {
+  const key = readCookie(request, SESSION)
+  if (key) await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(await fingerprint(key)).run()
+  return cookie(SESSION, '', 0)
+}
