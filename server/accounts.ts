@@ -13,3 +13,5 @@ const STAY = 400 * DAY // the longest a browser keeps a cookie; renewed as the a
 const SESSION = '__Host-session'
 const now = () => Math.floor(Date.now() / 1000)
 
+export const randomKey = () => toBase64url(crypto.getRandomValues(new Uint8Array(32)))
+
