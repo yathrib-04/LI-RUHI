@@ -18,3 +18,7 @@ export const randomKey = () => toBase64url(crypto.getRandomValues(new Uint8Array
 function toBase64url(bytes: Uint8Array): string {
   return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
 }
+async function fingerprint(key: string): Promise<string> {
+  return toBase64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key))))
+}
+
