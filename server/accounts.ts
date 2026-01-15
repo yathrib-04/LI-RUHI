@@ -60,3 +60,6 @@ export async function currentUser(request: Request, env: Env): Promise<{ user: U
   ).bind(id, now()).first<User & { expires_at: number }>()
   if (!row) return null
   const user = { id: row.id, email: row.email }
+  if (row.expires_at > now() + STAY - 30 * DAY) return { user }
+  await env.DB.prepare('UPDATE sessions SET expires_at = ? WHERE id = ?').bind(now() + STAY, id).run()
+  return { user, renew: cookie(SESSION, key, STAY) }
