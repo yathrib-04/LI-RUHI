@@ -15,3 +15,6 @@ const now = () => Math.floor(Date.now() / 1000)
 
 export const randomKey = () => toBase64url(crypto.getRandomValues(new Uint8Array(32)))
 
+function toBase64url(bytes: Uint8Array): string {
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
+}
