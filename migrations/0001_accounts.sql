@@ -6,3 +6,7 @@ CREATE TABLE users (
   created_at INTEGER NOT NULL
 );
 
+-- One row for each device that is signed in. Only a fingerprint of the key is kept,
+-- so a copy of this table cannot be used to sign in.
+CREATE TABLE sessions (
+  id TEXT PRIMARY KEY,
