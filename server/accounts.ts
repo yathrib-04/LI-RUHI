@@ -57,3 +57,6 @@ export async function currentUser(request: Request, env: Env): Promise<{ user: U
   const row = await env.DB.prepare(
     `SELECT users.id, users.email, sessions.expires_at FROM sessions
      JOIN users ON users.id = sessions.user_id WHERE sessions.id = ? AND sessions.expires_at > ?`,
+  ).bind(id, now()).first<User & { expires_at: number }>()
+  if (!row) return null
+  const user = { id: row.id, email: row.email }
