@@ -22,3 +22,7 @@ async function fingerprint(key: string): Promise<string> {
   return toBase64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key))))
 }
 
+/** A cookie that scripts cannot read and that only this site receives. */
+export const cookie = (name: string, value: string, seconds: number) =>
+  `${name}=${value}; Path=/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`
+
