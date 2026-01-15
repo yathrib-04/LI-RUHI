@@ -34,3 +34,7 @@ export async function findOrAddGoogleUser(env: Env, googleId: string, email: str
   const user = await env.DB.prepare(
     `INSERT INTO users (id, google_id, email, created_at) VALUES (?, ?, ?, ?)
      ON CONFLICT (google_id) DO UPDATE SET email = excluded.email RETURNING id, email`,
+  ).bind(crypto.randomUUID(), googleId, email.toLowerCase(), now()).first<User>()
+  return user!
+}
+
