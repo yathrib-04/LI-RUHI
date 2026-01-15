@@ -26,3 +26,7 @@ async function fingerprint(key: string): Promise<string> {
 export const cookie = (name: string, value: string, seconds: number) =>
   `${name}=${value}; Path=/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`
 
+export function readCookie(request: Request, name: string): string | undefined {
+  return request.headers.get('Cookie')?.split('; ').find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1)
+}
+
