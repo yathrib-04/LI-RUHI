@@ -43,3 +43,6 @@ export async function startSession(env: Env, user: User): Promise<string> {
   const key = randomKey()
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now()),
+    env.DB.prepare('INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)')
+      .bind(await fingerprint(key), user.id, now() + STAY),
+  ])
