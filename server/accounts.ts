@@ -30,3 +30,7 @@ export function readCookie(request: Request, name: string): string | undefined {
   return request.headers.get('Cookie')?.split('; ').find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1)
 }
 
+export async function findOrAddGoogleUser(env: Env, googleId: string, email: string): Promise<User> {
+  const user = await env.DB.prepare(
+    `INSERT INTO users (id, google_id, email, created_at) VALUES (?, ?, ?, ?)
+     ON CONFLICT (google_id) DO UPDATE SET email = excluded.email RETURNING id, email`,
