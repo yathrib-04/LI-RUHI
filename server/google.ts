@@ -11,3 +11,6 @@ export function googlePage(request: Request, env: Env, state: string, nonce: str
     client_id: env.GOOGLE_CLIENT_ID,
     redirect_uri: returnAddress(request),
     response_type: 'code',
+    scope: 'openid email', // nothing else is asked for
+    state,
+    nonce,
