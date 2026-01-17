@@ -21,3 +21,8 @@ export function googlePage(request: Request, env: Env, state: string, nonce: str
 
 interface Claims { iss: string; aud: string; exp: number; nonce: string; sub: string; email?: string; email_verified?: boolean }
 
+/** Exchanges Google's code for who the person is. */
+export async function whoSignedIn(request: Request, env: Env, code: string, nonce: string) {
+  const response = await fetch(env.GOOGLE_TOKEN_URL ?? 'https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    body: new URLSearchParams({
