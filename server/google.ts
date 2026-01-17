@@ -5,3 +5,6 @@ export const SIGNING_IN = '__Host-signing-in'
 
 export const returnAddress = (request: Request) => `${new URL(request.url).origin}/api/auth/callback`
 
+export function googlePage(request: Request, env: Env, state: string, nonce: string): string {
+  const url = new URL(env.GOOGLE_AUTH_URL ?? 'https://accounts.google.com/o/oauth2/v2/auth')
+  url.search = new URLSearchParams({
