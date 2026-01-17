@@ -17,3 +17,5 @@ export function googlePage(request: Request, env: Env, state: string, nonce: str
     prompt: 'select_account',
   }).toString()
   return url.href
+}
+
