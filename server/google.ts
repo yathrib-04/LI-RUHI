@@ -19,3 +19,5 @@ export function googlePage(request: Request, env: Env, state: string, nonce: str
   return url.href
 }
 
+interface Claims { iss: string; aud: string; exp: number; nonce: string; sub: string; email?: string; email_verified?: boolean }
+
