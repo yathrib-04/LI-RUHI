@@ -26,3 +26,6 @@ export async function whoSignedIn(request: Request, env: Env, code: string, nonc
   const response = await fetch(env.GOOGLE_TOKEN_URL ?? 'https://oauth2.googleapis.com/token', {
     method: 'POST',
     body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
