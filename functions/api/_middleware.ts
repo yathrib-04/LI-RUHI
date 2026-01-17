@@ -13,3 +13,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, next }) => {
     console.error(error)
     return new Response(null, { status: 500, headers: { 'Cache-Control': 'no-store' } })
   }
+  response = new Response(response.body, response)
+  response.headers.set('Cache-Control', 'no-store')
+  return response
+}
