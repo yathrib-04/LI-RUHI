@@ -9,3 +9,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, next }) => {
   let response: Response
   try {
     response = await next()
+  } catch (error) {
+    console.error(error)
+    return new Response(null, { status: 500, headers: { 'Cache-Control': 'no-store' } })
+  }
