@@ -32,3 +32,6 @@ export async function whoSignedIn(request: Request, env: Env, code: string, nonc
       redirect_uri: returnAddress(request),
       grant_type: 'authorization_code',
     }),
+  })
+  if (!response.ok) throw new Error(`Google refused the code: ${response.status} ${await response.text()}`)
+
