@@ -14,3 +14,6 @@ export function googlePage(request: Request, env: Env, state: string, nonce: str
     scope: 'openid email', // nothing else is asked for
     state,
     nonce,
+    prompt: 'select_account',
+  }).toString()
+  return url.href
