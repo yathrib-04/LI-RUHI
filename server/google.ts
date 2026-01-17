@@ -29,3 +29,6 @@ export async function whoSignedIn(request: Request, env: Env, code: string, nonc
       code,
       client_id: env.GOOGLE_CLIENT_ID,
       client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: returnAddress(request),
+      grant_type: 'authorization_code',
+    }),
