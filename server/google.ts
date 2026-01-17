@@ -35,3 +35,7 @@ export async function whoSignedIn(request: Request, env: Env, code: string, nonc
   })
   if (!response.ok) throw new Error(`Google refused the code: ${response.status} ${await response.text()}`)
 
+  // The token comes straight from Google over HTTPS, so its signature needs no second check
+  const { id_token } = await response.json<{ id_token: string }>()
+  const part = id_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+  const claims = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(part), (c) => c.charCodeAt(0)))) as Claims
