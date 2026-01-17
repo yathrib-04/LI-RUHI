@@ -39,3 +39,7 @@ export async function whoSignedIn(request: Request, env: Env, code: string, nonc
   const { id_token } = await response.json<{ id_token: string }>()
   const part = id_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
   const claims = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(part), (c) => c.charCodeAt(0)))) as Claims
+  const right =
+    ['https://accounts.google.com', 'accounts.google.com'].includes(claims.iss) &&
+    claims.aud === env.GOOGLE_CLIENT_ID &&
+    claims.exp > Date.now() / 1000 &&
