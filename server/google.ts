@@ -43,3 +43,8 @@ export async function whoSignedIn(request: Request, env: Env, code: string, nonc
     ['https://accounts.google.com', 'accounts.google.com'].includes(claims.iss) &&
     claims.aud === env.GOOGLE_CLIENT_ID &&
     claims.exp > Date.now() / 1000 &&
+    claims.nonce === nonce
+  if (!right) throw new Error('Google’s answer was not for this sign-in')
+  if (!claims.email || !claims.email_verified) throw new Error('This Google account has no confirmed email')
+  return { googleId: claims.sub, email: claims.email }
+}
