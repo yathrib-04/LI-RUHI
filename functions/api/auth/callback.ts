@@ -12,3 +12,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const answer = new URL(request.url).searchParams
   if (answer.get('error') === 'access_denied') return back('/') // they changed their mind
 
+  const [state, nonce] = readCookie(request, SIGNING_IN)?.split('.') ?? []
+  const code = answer.get('code')
+  if (!state || !nonce || !code || answer.get('state') !== state) return back('/?signin=failed')
+  try {
+    const { googleId, email } = await whoSignedIn(request, env, code, nonce)
