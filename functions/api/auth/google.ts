@@ -7,3 +7,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const state = randomKey(), nonce = randomKey()
   return new Response(null, {
     status: 302,
+    headers: {
+      Location: googlePage(request, env, state, nonce),
+      'Set-Cookie': cookie(SIGNING_IN, `${state}.${nonce}`, 600),
