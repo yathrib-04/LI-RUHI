@@ -20,3 +20,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     return back('/?signin=done', await startSession(env, await findOrAddGoogleUser(env, googleId, email)))
   } catch (error) {
     console.error(error)
+    return back('/?signin=failed')
+  }
+}
