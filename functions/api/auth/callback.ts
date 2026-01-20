@@ -9,3 +9,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     if (session) headers.append('Set-Cookie', session)
     return new Response(null, { status: 302, headers })
   }
+  const answer = new URL(request.url).searchParams
+  if (answer.get('error') === 'access_denied') return back('/') // they changed their mind
+
