@@ -24,3 +24,9 @@ export function databaseName(): string {
   return !account || !owner || owner === account.id ? 'li-ruhi' : `li-ruhi-${account.id}`
 }
 
+function change(next: Account | null) {
+  if (next) {
+    localStorage.setItem('account', JSON.stringify(next))
+    if (!read('owner')) localStorage.setItem('owner', next.id)
+  } else {
+    localStorage.removeItem('account')
