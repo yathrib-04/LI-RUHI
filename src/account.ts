@@ -19,3 +19,8 @@ export const account = readAccount()
  * Each person has their own pages on a shared phone. The first to sign in keeps
  * what was written before there were accounts.
  */
+export function databaseName(): string {
+  const owner = read('owner')
+  return !account || !owner || owner === account.id ? 'li-ruhi' : `li-ruhi-${account.id}`
+}
+
