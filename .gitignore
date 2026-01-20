@@ -2,5 +2,5 @@ node_modules
 dist
 .wrangler
 .env
-# The key that signs the reminders. Keep a copy, never share it.
-reminder/.dev.vars
+# Secret keys: the reminder's and Google's. Keep a copy, never share them.
+.dev.vars
