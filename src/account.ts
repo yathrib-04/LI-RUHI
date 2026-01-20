@@ -15,3 +15,7 @@ function readAccount(): Account | null {
 /** Who is signed in on this device. Kept here so the app also opens without internet. */
 export const account = readAccount()
 
+/**
+ * Each person has their own pages on a shared phone. The first to sign in keeps
+ * what was written before there were accounts.
+ */
