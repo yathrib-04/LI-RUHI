@@ -12,3 +12,6 @@ function readAccount(): Account | null {
   }
 }
 
+/** Who is signed in on this device. Kept here so the app also opens without internet. */
+export const account = readAccount()
+
