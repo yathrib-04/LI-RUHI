@@ -1,0 +1,10 @@
+{
+  // The app itself, on Cloudflare Pages. The reminder has its own file in /reminder.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "li-ruhi",
+  "pages_build_output_dir": "dist",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "li-ruhi", "database_id": "not-created-yet", "migrations_dir": "migrations" }
+  ]
+}
