@@ -6,3 +6,9 @@ const read = (key: string) => {
 function readAccount(): Account | null {
   try {
     const saved = JSON.parse(read('account') ?? 'null')
+    return typeof saved?.id === 'string' ? saved : null
+  } catch {
+    return null
+  }
+}
+
