@@ -17,3 +17,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!state || !nonce || !code || answer.get('state') !== state) return back('/?signin=failed')
   try {
     const { googleId, email } = await whoSignedIn(request, env, code, nonce)
+    return back('/?signin=done', await startSession(env, await findOrAddGoogleUser(env, googleId, email)))
+  } catch (error) {
+    console.error(error)
