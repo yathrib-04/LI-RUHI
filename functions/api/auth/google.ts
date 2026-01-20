@@ -10,3 +10,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     headers: {
       Location: googlePage(request, env, state, nonce),
       'Set-Cookie': cookie(SIGNING_IN, `${state}.${nonce}`, 600),
+    },
+  })
+}
