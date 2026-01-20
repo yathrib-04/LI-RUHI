@@ -1,3 +1,8 @@
 import { cookie, findOrAddGoogleUser, readCookie, startSession, type Env } from '../../../server/accounts'
 import { SIGNING_IN, whoSignedIn } from '../../../server/google'
 
+/** Google sends the person back here. */
+export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  const back = (address: string, session?: string) => {
+    const headers = new Headers({ Location: address })
+    headers.append('Set-Cookie', cookie(SIGNING_IN, '', 0))
