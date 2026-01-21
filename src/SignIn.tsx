@@ -53,3 +53,5 @@ export function SignIn() {
           onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}>{language === 'am' ? 'English' : 'አማርኛ'}</button>
       </footer>
     </div>
+  )
+}
