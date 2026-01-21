@@ -9,6 +9,11 @@ import { account, checkAccount } from './account'
 import { App } from './App'
 import { SignIn } from './SignIn'
 
+/** The planner for someone signed in, otherwise the sign-in page. */
+function Start() {
+  // Coming back from Google, wait for the answer instead of showing the sign-in page again
+  const [asked, setAsked] = useState(location.search !== '?signin=done')
+  useEffect(() => {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
