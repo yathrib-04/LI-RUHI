@@ -5,6 +5,7 @@ import '@fontsource/abyssinica-sil/ethiopic-400.css'
 import './style.css'
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { account, checkAccount } from './account'
 import { App } from './App'
 
 createRoot(document.getElementById('root')!).render(
