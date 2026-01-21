@@ -47,3 +47,9 @@ export function SignIn() {
           : <a className="google" href="/api/auth/google"><GoogleMark />{t.withGoogle}</a>}
         <p role="status">{!online ? t.needInternet : failed ? t.signInFailed : ''}</p>
         <p className="hint">{t.signInHint}</p>
+      </main>
+      <footer className="one">
+        <button className="button" lang={language === 'am' ? 'en' : 'am'}
+          onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}>{language === 'am' ? 'English' : 'አማርኛ'}</button>
+      </footer>
+    </div>
