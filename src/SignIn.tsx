@@ -32,3 +32,9 @@ export function SignIn() {
     }
   }, [])
 
+  return (
+    <div className="page">
+      <header>
+        <h1>Li Ruhi</h1>
+        <span className="arabic" lang="ar" dir="rtl">لروحي</span>
+      </header>
