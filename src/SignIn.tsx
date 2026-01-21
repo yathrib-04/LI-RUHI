@@ -21,3 +21,8 @@ export function SignIn() {
   const t = LANGUAGES[language]
   const [failed] = useState(() => new URLSearchParams(location.search).get('signin') === 'failed')
   const [online, setOnline] = useState(navigator.onLine)
+  useEffect(() => {
+    if (location.search) history.replaceState(null, '', '/')
+    const look = () => setOnline(navigator.onLine)
+    addEventListener('online', look)
+    addEventListener('offline', look)
