@@ -22,7 +22,7 @@ export interface Copy { at: string; data: string } // a whole backup file, kept 
 
 // To add something later (such as the Ramadan plan), add a version(3) with
 // the new table. Existing days are carried over untouched.
-const db = new Dexie('li-ruhi') as Dexie & {
+const db = new Dexie(databaseName()) as Dexie & {
   days: EntityTable<Day, 'date'>
   todos: EntityTable<Todo, 'id'>
   duas: EntityTable<Dua, 'id'>
