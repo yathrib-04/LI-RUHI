@@ -16,3 +16,8 @@ const GoogleMark = () => (
   </svg>
 )
 
+export function SignIn() {
+  const { language, setLanguage } = useSettings()
+  const t = LANGUAGES[language]
+  const [failed] = useState(() => new URLSearchParams(location.search).get('signin') === 'failed')
+  const [online, setOnline] = useState(navigator.onLine)
