@@ -14,6 +14,11 @@ function Start() {
   // Coming back from Google, wait for the answer instead of showing the sign-in page again
   const [asked, setAsked] = useState(location.search !== '?signin=done')
   useEffect(() => {
+    checkAccount().catch(() => {}).finally(() => setAsked(true)) // without internet, stay as we are
+  }, [])
+  if (account) return <App />
+  return asked ? <SignIn /> : null
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
