@@ -30,3 +30,9 @@ function change(next: Account | null) {
     if (!read('owner')) localStorage.setItem('owner', next.id)
   } else {
     localStorage.removeItem('account')
+  }
+  if (next?.id === account?.id) return
+  history.replaceState(null, '', '/')
+  location.reload() // so everything opens with the right person's pages
+}
+
