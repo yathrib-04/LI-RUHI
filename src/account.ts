@@ -36,3 +36,7 @@ function change(next: Account | null) {
   location.reload() // so everything opens with the right person's pages
 }
 
+/** Asks the server who is signed in. Without a clear answer, nothing changes. */
+export async function checkAccount(): Promise<void> {
+  const response = await fetch('/api/me')
+  if (response.status === 401) change(null)
