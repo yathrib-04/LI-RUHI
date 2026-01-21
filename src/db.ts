@@ -1,4 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
+import { databaseName } from './account'
 import { daysBetween } from './dates'
 
 export interface Place { juz: string; surah: string; verse: string }
