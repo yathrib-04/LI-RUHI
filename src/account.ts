@@ -40,3 +40,7 @@ function change(next: Account | null) {
 export async function checkAccount(): Promise<void> {
   const response = await fetch('/api/me')
   if (response.status === 401) change(null)
+  else if (response.ok && response.headers.get('Content-Type')?.includes('json')) change(await response.json())
+  else throw new Error(`Account check answered ${response.status}`)
+}
+
