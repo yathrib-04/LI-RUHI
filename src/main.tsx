@@ -22,7 +22,7 @@ function Start() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <Start />
   </StrictMode>,
 )
 
