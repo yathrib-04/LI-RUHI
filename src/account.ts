@@ -44,3 +44,8 @@ export async function checkAccount(): Promise<void> {
   else throw new Error(`Account check answered ${response.status}`)
 }
 
+export async function signOut(): Promise<void> {
+  const response = await fetch('/api/auth/signout', { method: 'POST' })
+  if (!response.ok) throw new Error(`Sign out answered ${response.status}`)
+  change(null)
+}
