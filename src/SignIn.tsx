@@ -38,3 +38,7 @@ export function SignIn() {
         <h1>Li Ruhi</h1>
         <span className="arabic" lang="ar" dir="rtl">لروحي</span>
       </header>
+      <main className="paper sign-in">
+        <Picture of="prayer" />
+        <h2>{t.signIn}</h2>
+        <p>{t.signInWords}</p>
