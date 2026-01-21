@@ -42,3 +42,8 @@ export function SignIn() {
         <Picture of="prayer" />
         <h2>{t.signIn}</h2>
         <p>{t.signInWords}</p>
+        {insideAnotherApp
+          ? <p>{t.openInBrowser(location.host)}</p>
+          : <a className="google" href="/api/auth/google"><GoogleMark />{t.withGoogle}</a>}
+        <p role="status">{!online ? t.needInternet : failed ? t.signInFailed : ''}</p>
+        <p className="hint">{t.signInHint}</p>
