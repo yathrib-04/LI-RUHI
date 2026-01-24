@@ -87,6 +87,12 @@ const en = {
   signInWords: 'A quiet page for every day.',
   withGoogle: 'Continue with Google',
   signInHint: 'Google only tells Li Ruhi your email address.',
+  signInFailed: 'That did not work. Please try again.',
+  needInternet: 'You need internet to sign in.',
+  openInBrowser: (site: string) => `Google sign-in does not work inside this app. Please open ${site} in Chrome or Safari.`,
+  account: 'Account',
+  signOut: 'Sign out',
+  signOutHint: 'Your pages stay on this phone and open again when you sign in.',
 
   saveBackup: 'Save backup',
   myFile: 'My backup file',
