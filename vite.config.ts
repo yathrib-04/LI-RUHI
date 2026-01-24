@@ -11,6 +11,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,woff2,png,svg}'],
         importScripts: ['push.js'],
         globIgnores: ['404.html'],
+        navigateFallbackDenylist: [/^\/api\//], // signing in must reach the server
       },
       manifest: {
         id: '/',
