@@ -204,6 +204,12 @@ const am: Text = {
   signInWords: 'ለእያንዳንዱ ቀን ጸጥ ያለ ገጽ።',
   withGoogle: 'በGoogle ይቀጥሉ',
   signInHint: 'Google ለLi Ruhi የሚነግረው የኢሜይል አድራሻዎን ብቻ ነው።',
+  signInFailed: 'አልተሳካም። እባክዎ እንደገና ይሞክሩ።',
+  needInternet: 'ለመግባት ኢንተርኔት ያስፈልጋል።',
+  openInBrowser: (site) => `በዚህ መተግበሪያ ውስጥ በGoogle መግባት አይቻልም። እባክዎ ${site} በChrome ወይም በSafari ይክፈቱ።`,
+  account: 'መለያ',
+  signOut: 'ውጣ',
+  signOutHint: 'ገጾችዎ በዚህ ስልክ ላይ ይቆያሉ፣ እንደገና ሲገቡ ይከፈታሉ።',
 
   saveBackup: 'መጠባበቂያ አስቀምጥ',
   myFile: 'የመጠባበቂያ ፋይሌ',
