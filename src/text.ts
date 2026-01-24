@@ -187,7 +187,7 @@ const am: Text = {
   },
 
   dailyReminder: 'ዕለታዊ ማስታወሻ', reminder: 'ማስታወሻ',
-  remindMe: 'በየቀኑ 21:10 ላይ አስታውሰኝ',
+  remindMe: 'በየቀኑ አስታውሰኝ', atWhatTime: 'በስንት ሰዓት?',
   reminderWords: 'ቀንዎን ምልክት የሚያደርጉበት ሰዓት ደርሷል',
   reminderHint: 'በአዲስ አበባ ሰዓት። መተግበሪያው ተዘግቶም ይመጣል።',
   sendTest: 'ሙከራ ላክልኝ',
