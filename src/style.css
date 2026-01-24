@@ -160,6 +160,10 @@ footer .asks { color: var(--accent); }
   display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 22px; padding: 0 12px;
   background: #FFFFFF; border: 1px solid #747775; border-radius: 4px; color: #1F1F1F; text-decoration: none;
   font: 500 14px/20px 'Google Sans', Roboto, 'Abyssinica SIL', Arial, sans-serif;
+}
+.google svg { width: 20px; height: 20px; }
+footer.one { grid-template-columns: 1fr; }
+
 /* Past days */
 .button:disabled { opacity: .35; cursor: default; }
 .day-back { margin: -6px 0 8px; }
