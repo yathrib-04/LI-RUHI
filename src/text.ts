@@ -83,6 +83,11 @@ const en = {
 
   darkMode: 'Dark mode',
 
+  signIn: 'Sign in',
+  signInWords: 'A quiet page for every day.',
+  withGoogle: 'Continue with Google',
+  signInHint: 'Google only tells Li Ruhi your email address.',
+
   saveBackup: 'Save backup',
   myFile: 'My backup file',
   fileHint: 'Everything you wrote, in one file. It is not locked, so keep it somewhere private.',
