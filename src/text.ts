@@ -200,6 +200,11 @@ const am: Text = {
 
   darkMode: 'ጨለማ ገጽታ',
 
+  signIn: 'መግቢያ',
+  signInWords: 'ለእያንዳንዱ ቀን ጸጥ ያለ ገጽ።',
+  withGoogle: 'በGoogle ይቀጥሉ',
+  signInHint: 'Google ለLi Ruhi የሚነግረው የኢሜይል አድራሻዎን ብቻ ነው።',
+
   saveBackup: 'መጠባበቂያ አስቀምጥ',
   myFile: 'የመጠባበቂያ ፋይሌ',
   fileHint: 'የጻፉት ሁሉ በአንድ ፋይል። ፋይሉ አልተቆለፈም፣ ስለዚህ በግል ቦታ ያስቀምጡት።',
