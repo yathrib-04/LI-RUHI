@@ -70,7 +70,7 @@ const en = {
   },
 
   dailyReminder: 'Daily reminder', reminder: 'Reminder',
-  remindMe: 'Remind me every day at 21:10',
+  remindMe: 'Remind me every day', atWhatTime: 'At what time?',
   reminderWords: 'Time to tick your day',
   reminderHint: 'Addis Ababa time. It also comes when the app is closed.',
   sendTest: 'Send me a test',
