@@ -1,3 +1,8 @@
 export const isTime = (time: unknown): time is string =>
   typeof time === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time)
 
+const clocks = new Map<string, Intl.DateTimeFormat>()
+function clock(zone: string): Intl.DateTimeFormat {
+  let found = clocks.get(zone)
+  if (!found) {
+    found = new Intl.DateTimeFormat('en-US', {
