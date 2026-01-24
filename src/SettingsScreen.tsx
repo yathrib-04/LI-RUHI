@@ -11,6 +11,9 @@ export function SettingsScreen({ dark, setDark, language, setLanguage }: Setting
     <>
       <TickRow on={dark} set={setDark}>{t.darkMode}</TickRow>
       <TickRow on={language === 'am'} set={(on) => setLanguage(on ? 'am' : 'en')}>አማርኛ</TickRow>
+      <section>
+        <h3>{t.account}</h3>
+        <p>{account?.email}</p>
     </>
   )
 }
