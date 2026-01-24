@@ -6,6 +6,7 @@ import { useText } from './text'
 
 export function SettingsScreen({ dark, setDark, language, setLanguage }: Settings) {
   const t = useText()
+  const [failed, setFailed] = useState(false)
   return (
     <>
       <TickRow on={dark} set={setDark}>{t.darkMode}</TickRow>
