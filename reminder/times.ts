@@ -12,3 +12,5 @@ function clock(zone: string): Intl.DateTimeFormat {
     clocks.set(zone, found)
   }
   return found
+}
+
