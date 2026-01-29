@@ -6,3 +6,9 @@ function clock(zone: string): Intl.DateTimeFormat {
   let found = clocks.get(zone)
   if (!found) {
     found = new Intl.DateTimeFormat('en-US', {
+      timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: 'numeric', minute: 'numeric', second: 'numeric',
+    })
+    clocks.set(zone, found)
+  }
+  return found
