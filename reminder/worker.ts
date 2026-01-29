@@ -50,7 +50,7 @@ function authorization(env: Env, { endpoint, origin }: Device): Promise<string> 
 }
 
 /** Proves to the push service that the reminder comes from us (RFC 8292). */
-async function authorization(env: Env, { endpoint, origin }: Device): Promise<string> {
+async function prove(env: Env, service: string, origin: string): Promise<string> {
   const [publicKey, d] = env.VAPID_KEY.split('.')
   const point = fromBase64url(publicKey) // 0x04, x, y
   const key = await crypto.subtle.importKey(
