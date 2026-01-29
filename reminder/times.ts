@@ -18,3 +18,7 @@ export function isZone(zone: unknown): zone is string {
   try {
     return typeof zone === 'string' && zone.length < 60 && !!clock(zone)
   } catch {
+    return false
+  }
+}
+
