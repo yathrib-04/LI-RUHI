@@ -6,7 +6,7 @@ import { isTime, isZone, nextTime } from './times'
  * the words are added on the phone, in public/push.js.
  */
 interface Env {
-  DEVICES: KVNamespace
+  DB: D1Database
   VAPID_KEY: string // "<public>.<private>", made by setup.mjs
 }
 interface Device { endpoint: string; origin: string }
