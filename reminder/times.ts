@@ -34,3 +34,9 @@ export function nextTime(time: string, zone: string, after: number): number {
   const today = new Date(shown(after, zone))
   for (let days = 0; ; days++) {
     const wanted = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + days, hour, minute)
+    // The zone's distance from UTC depends on the moment itself, so correct the guess twice
+    let at = wanted - (shown(wanted, zone) - wanted)
+    at = wanted - (shown(at, zone) - at)
+    if (at > after) return at
+  }
+}
