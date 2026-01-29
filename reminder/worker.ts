@@ -1,9 +1,9 @@
 import { isTime, isZone, nextTime } from './times'
 
 /**
- * Sends the daily reminder. It knows only the push address of each phone,
- * never anything written in the app. The push itself is empty: the words
- * are added on the phone, in public/push.js.
+ * Sends the daily reminders, each at the time its person chose. It knows the push
+ * address and the time, never anything written in the app. The push itself is empty:
+ * the words are added on the phone, in public/push.js.
  */
 interface Env {
   DEVICES: KVNamespace
