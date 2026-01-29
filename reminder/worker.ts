@@ -43,6 +43,12 @@ function authorization(env: Env, { endpoint, origin }: Device): Promise<string> 
   const service = new URL(endpoint).origin, name = `${service} ${origin}`
   let proof = proofs.get(name)
   if (!proof || proof.until < Date.now()) {
+    proof = { value: prove(env, service, origin), until: Date.now() + 60 * MINUTE }
+    proofs.set(name, proof)
+  }
+  return proof.value
+}
+
 /** Proves to the push service that the reminder comes from us (RFC 8292). */
 async function authorization(env: Env, { endpoint, origin }: Device): Promise<string> {
   const [publicKey, d] = env.VAPID_KEY.split('.')
