@@ -89,8 +89,8 @@ async function push(env: Env, device: Device): Promise<'sent' | 'gone' | 'failed
       console.error('push not reached', String(error))
     }
     const worthRetrying = status === 0 || status === 429 || status >= 500
-    if (!worthRetrying || attempt === 3) return 'failed'
-    await sleep(attempt * 5_000)
+    if (!worthRetrying || attempt === 2) return 'failed'
+    await sleep(5_000)
   }
 }
 
