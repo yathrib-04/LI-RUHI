@@ -12,7 +12,8 @@ interface Env {
 interface Device { endpoint: string; origin: string }
 interface Reminder extends Device { id: string; time: string; zone: string; next_at: number }
 
-const UNTIL_MIDNIGHT = 10_200 // seconds after 21:10; a later reminder is no use
+const MINUTE = 60_000
+const TOO_LATE = 3 * 60 * MINUTE // after this, a reminder is no use
 const TEST_DELAY = 10_000 // time to close the app first
 
 // Only real push services, so this cannot be used to call other sites
