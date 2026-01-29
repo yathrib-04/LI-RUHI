@@ -36,6 +36,8 @@ const fromBase64url = (s: string) =>
   Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
 const utf8 = (s: string) => new TextEncoder().encode(s)
 
+const proofs = new Map<string, { value: Promise<string>; until: number }>()
+
 /** Proves to the push service that the reminder comes from us (RFC 8292). */
 async function authorization(env: Env, { endpoint, origin }: Device): Promise<string> {
   const [publicKey, d] = env.VAPID_KEY.split('.')
