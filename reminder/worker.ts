@@ -10,6 +10,7 @@ interface Env {
   VAPID_KEY: string // "<public>.<private>", made by setup.mjs
 }
 interface Device { endpoint: string; origin: string }
+interface Reminder extends Device { id: string; time: string; zone: string; next_at: number }
 
 const UNTIL_MIDNIGHT = 10_200 // seconds after 21:10; a later reminder is no use
 const TEST_DELAY = 10_000 // time to close the app first
