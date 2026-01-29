@@ -60,7 +60,7 @@ async function prove(env: Env, service: string, origin: string): Promise<string>
   )
   const part = (value: object) => toBase64url(utf8(JSON.stringify(value)))
   const unsigned = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({
-    aud: new URL(endpoint).origin,
+    aud: service,
     exp: Math.floor(Date.now() / 1000) + 12 * 3600,
     sub: origin, // the app's own address
   })}`
