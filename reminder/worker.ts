@@ -38,6 +38,11 @@ const utf8 = (s: string) => new TextEncoder().encode(s)
 
 const proofs = new Map<string, { value: Promise<string>; until: number }>()
 
+/** One proof serves everyone on the same push service, so it is made once an hour. */
+function authorization(env: Env, { endpoint, origin }: Device): Promise<string> {
+  const service = new URL(endpoint).origin, name = `${service} ${origin}`
+  let proof = proofs.get(name)
+  if (!proof || proof.until < Date.now()) {
 /** Proves to the push service that the reminder comes from us (RFC 8292). */
 async function authorization(env: Env, { endpoint, origin }: Device): Promise<string> {
   const [publicKey, d] = env.VAPID_KEY.split('.')
