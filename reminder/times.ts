@@ -28,3 +28,9 @@ function shown(at: number, zone: string): number {
   return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second)
 }
 
+/** The next moment after `after` when a clock in `zone` shows `time`. Follows summer time. */
+export function nextTime(time: string, zone: string, after: number): number {
+  const [hour, minute] = time.split(':').map(Number)
+  const today = new Date(shown(after, zone))
+  for (let days = 0; ; days++) {
+    const wanted = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + days, hour, minute)
