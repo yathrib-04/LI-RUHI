@@ -15,6 +15,9 @@ interface Reminder extends Device { id: string; time: string; zone: string; next
 const MINUTE = 60_000
 const TOO_LATE = 3 * 60 * MINUTE // after this, a reminder is no use
 const TEST_DELAY = 10_000 // time to close the app first
+// Each run may make 50 calls on Cloudflare's free plan: this many, tried twice. Whoever is
+// left is sent the next minute. On the paid plan this can be 500.
+const EACH_RUN = 25
 
 // Only real push services, so this cannot be used to call other sites
 const PUSH_HOSTS = /(^|\.)(googleapis\.com|google\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)$/
