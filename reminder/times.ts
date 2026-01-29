@@ -22,3 +22,9 @@ export function isZone(zone: unknown): zone is string {
   }
 }
 
+/** What a clock in that zone shows, written as if it were UTC. */
+function shown(at: number, zone: string): number {
+  const p = Object.fromEntries(clock(zone).formatToParts(at).map(({ type, value }) => [type, Number(value)]))
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second)
+}
+
