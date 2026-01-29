@@ -77,7 +77,7 @@ async function push(env: Env, device: Device): Promise<'sent' | 'gone' | 'failed
         method: 'POST',
         headers: {
           Authorization: await authorization(env, device),
-          TTL: String(UNTIL_MIDNIGHT),
+          TTL: String(TOO_LATE / 1000),
           Urgency: 'high', // reaches a sleeping phone at once
         },
       })
