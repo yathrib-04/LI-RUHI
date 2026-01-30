@@ -52,7 +52,7 @@ export async function isOn(): Promise<boolean> {
 }
 
 /** Returns false if notifications were not allowed. */
-export async function turnOn(today: string): Promise<boolean> {
+export async function turnOn(today: string, time: string): Promise<boolean> {
   if ((await Notification.requestPermission()) !== 'granted') return false
   await register(today)
   return true
