@@ -148,5 +148,10 @@ export default {
     const move = env.DB.prepare('UPDATE reminders SET next_at = ? WHERE id = ?')
     await env.DB.batch(due.map((r) => move.bind(nextTime(r.time, r.zone, now), r.id)))
 
+    const count = { sent: 0, gone: 0, failed: 0, late: 0 }
+    const gone: string[] = []
+    await Promise.all(due.map(async (reminder) => {
+      const result = now - reminder.next_at > TOO_LATE ? 'late' : await push(env, reminder)
+      count[result]++
   },
 } satisfies ExportedHandler<Env>
