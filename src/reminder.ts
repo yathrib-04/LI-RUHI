@@ -73,7 +73,7 @@ export async function turnOff() {
 }
 
 export async function sendTest() {
-  await call('POST', '/test', (await subscribe()).endpoint)
+  await call('POST', '/test', { endpoint: (await subscribe()).endpoint })
 }
 
 /** Once a day, makes sure the backend still has this phone's address. */
