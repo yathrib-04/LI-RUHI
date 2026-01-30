@@ -139,20 +139,9 @@ export default {
     return reply(204)
   },
 
-  async scheduled(_controller, env) {
-    const count = { sent: 0, gone: 0, failed: 0 }
-    let cursor: string | undefined
-    do {
-      const page = await env.DEVICES.list({ cursor })
-      await Promise.all(page.keys.map(async ({ name }) => {
-        const device = await env.DEVICES.get<Device>(name, 'json')
-        if (!device) return
-        const result = await push(env, device)
-        count[result]++
-        if (result === 'gone') await env.DEVICES.delete(name)
-      }))
-      cursor = page.list_complete ? undefined : page.cursor
-    } while (cursor)
-    console.log('daily reminder', JSON.stringify(count))
+  /** Runs every minute. */
+  async scheduled({ scheduledTime: now }, env) {
+    const { results: due } = await env.DB.prepare('SELECT * FROM reminders WHERE next_at <= ? ORDER BY next_at LIMIT ?')
+      .bind(now, EACH_RUN).all<Reminder>()
   },
 } satisfies ExportedHandler<Env>
