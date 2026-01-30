@@ -143,5 +143,10 @@ export default {
   async scheduled({ scheduledTime: now }, env) {
     const { results: due } = await env.DB.prepare('SELECT * FROM reminders WHERE next_at <= ? ORDER BY next_at LIMIT ?')
       .bind(now, EACH_RUN).all<Reminder>()
+    if (!due.length) return
+    // Move everyone to their next day first, so a slow run can never remind someone twice
+    const move = env.DB.prepare('UPDATE reminders SET next_at = ? WHERE id = ?')
+    await env.DB.batch(due.map((r) => move.bind(nextTime(r.time, r.zone, now), r.id)))
+
   },
 } satisfies ExportedHandler<Env>
