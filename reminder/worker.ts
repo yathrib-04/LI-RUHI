@@ -128,6 +128,10 @@ export default {
       await env.DB.prepare(
         `INSERT INTO reminders (id, endpoint, origin, time, zone, next_at) VALUES (?, ?, ?, ?, ?, ?)
          ON CONFLICT (id) DO UPDATE SET origin = excluded.origin, time = excluded.time,
+           zone = excluded.zone, next_at = excluded.next_at`,
+      ).bind(device.id, device.endpoint, device.origin, device.time, device.zone, device.next_at).run()
+    }
+    if (route === 'DELETE /devices') await env.DB.prepare('DELETE FROM reminders WHERE id = ?').bind(device.id).run()
     if (route === 'POST /test') {
       ctx.waitUntil(sleep(TEST_DELAY).then(() => push(env, device)).then((r) => console.log('test', r)))
       return reply(202)
