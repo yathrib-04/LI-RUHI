@@ -124,8 +124,10 @@ export default {
 
     const device = await readReminder(request)
     if (!device) return reply(400)
-    if (route === 'POST /devices') await env.DEVICES.put(await idOf(device.endpoint), JSON.stringify(device))
-    if (route === 'DELETE /devices') await env.DEVICES.delete(await idOf(device.endpoint))
+    if (route === 'POST /devices') {
+      await env.DB.prepare(
+        `INSERT INTO reminders (id, endpoint, origin, time, zone, next_at) VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT (id) DO UPDATE SET origin = excluded.origin, time = excluded.time,
     if (route === 'POST /test') {
       ctx.waitUntil(sleep(TEST_DELAY).then(() => push(env, device)).then((r) => console.log('test', r)))
       return reply(202)
