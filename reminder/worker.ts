@@ -105,7 +105,11 @@ async function readReminder(request: Request): Promise<Reminder | null> {
       await request.json<{ endpoint: string; time?: unknown; zone?: unknown }>()
     const url = new URL(endpoint)
     if (url.protocol !== 'https:' || !PUSH_HOSTS.test(url.hostname) || endpoint.length > 2000) return null
-    return { endpoint, origin: request.headers.get('Origin') ?? new URL(request.url).origin }
+    if (!isTime(time) || !isZone(zone)) return null
+    return {
+      id: await idOf(endpoint), endpoint, time, zone, next_at: nextTime(time, zone, Date.now()),
+      origin: request.headers.get('Origin') ?? new URL(request.url).origin,
+    }
   } catch {
     return null
   }
