@@ -98,7 +98,7 @@ async function idOf(endpoint: string): Promise<string> {
   return toBase64url(new Uint8Array(await crypto.subtle.digest('SHA-256', utf8(endpoint))))
 }
 
-async function readDevice(request: Request): Promise<Device | null> {
+async function readReminder(request: Request): Promise<Reminder | null> {
   try {
     const { endpoint } = await request.json<{ endpoint: string }>()
     const url = new URL(endpoint)
