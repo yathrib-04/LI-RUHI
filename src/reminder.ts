@@ -69,7 +69,7 @@ export async function turnOff() {
   if (!subscription) return
   // Ending it here is enough: the backend drops an address that has ended
   await subscription.unsubscribe()
-  await call('DELETE', '/devices', subscription.endpoint).catch(() => {})
+  await call('DELETE', '/devices', { endpoint: subscription.endpoint }).catch(() => {})
 }
 
 export async function sendTest() {
