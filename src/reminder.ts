@@ -40,9 +40,11 @@ async function subscribe(): Promise<PushSubscription> {
   return pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
 }
 
-async function register(today: string) {
-  await call('POST', '/devices', (await subscribe()).endpoint)
-  await db.meta.bulkPut([{ key: ON, value: 'on' }, { key: SENT, value: today }])
+/** Tells the backend the time, and where in the world this phone is now. */
+async function register(today: string, time: string) {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  await call('POST', '/devices', { endpoint: (await subscribe()).endpoint, time, zone })
+  await db.meta.bulkPut([{ key: ON, value: 'on' }, { key: SENT, value: today }, { key: TIME, value: time }])
 }
 
 export async function isOn(): Promise<boolean> {
