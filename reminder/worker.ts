@@ -100,7 +100,9 @@ async function idOf(endpoint: string): Promise<string> {
 
 async function readReminder(request: Request): Promise<Reminder | null> {
   try {
-    const { endpoint } = await request.json<{ endpoint: string }>()
+    // Versions of the app from before the time could be chosen send only the address
+    const { endpoint, time = '21:10', zone = 'Africa/Addis_Ababa' } =
+      await request.json<{ endpoint: string; time?: unknown; zone?: unknown }>()
     const url = new URL(endpoint)
     if (url.protocol !== 'https:' || !PUSH_HOSTS.test(url.hostname) || endpoint.length > 2000) return null
     return { endpoint, origin: request.headers.get('Origin') ?? new URL(request.url).origin }
