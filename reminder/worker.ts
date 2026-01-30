@@ -153,5 +153,10 @@ export default {
     await Promise.all(due.map(async (reminder) => {
       const result = now - reminder.next_at > TOO_LATE ? 'late' : await push(env, reminder)
       count[result]++
+      if (result === 'gone') gone.push(reminder.id)
+    }))
+    const remove = env.DB.prepare('DELETE FROM reminders WHERE id = ?')
+    if (gone.length) await env.DB.batch(gone.map((id) => remove.bind(id)))
+    console.log('reminders', JSON.stringify(count))
   },
 } satisfies ExportedHandler<Env>
