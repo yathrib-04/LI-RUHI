@@ -7,7 +7,7 @@ export const hasReminder = !!backend
 export const canRemind = () =>
   'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
 
-const ON = 'reminder', SENT = 'reminderSent'
+const ON = 'reminder', SENT = 'reminderSent', TIME = 'reminderTime'
 
 async function call(method: string, path: string, endpoint?: string): Promise<Response> {
   const response = await fetch(backend + path, {
