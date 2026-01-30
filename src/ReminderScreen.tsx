@@ -10,7 +10,7 @@ const clock = (at: string) =>
 export function ReminderScreen({ today }: { today: string }) {
   const t = useText()
   const [on, setOn] = useState<boolean | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [time, setTime] = useState('')
   const [note, setNote] = useState('')
   useEffect(() => {
     isOn().then(setOn, () => setOn(false))
