@@ -9,7 +9,9 @@ export const canRemind = () =>
 
 const ON = 'reminder', SENT = 'reminderSent', TIME = 'reminderTime'
 
-async function call(method: string, path: string, endpoint?: string): Promise<Response> {
+export const savedTime = async () => ((await db.meta.get(TIME))?.value as string | undefined) ?? '21:10'
+
+async function call(method: string, path: string, body?: { endpoint: string; time?: string; zone?: string }): Promise<Response> {
   const response = await fetch(backend + path, {
     method,
     ...(endpoint && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint }) }),
