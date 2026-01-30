@@ -58,6 +58,11 @@ export async function turnOn(today: string, time: string): Promise<boolean> {
   return true
 }
 
+export async function changeTime(today: string, time: string) {
+  if (await isOn()) await register(today, time)
+  else await db.meta.put({ key: TIME, value: time })
+}
+
 export async function turnOff() {
   await db.meta.delete(ON)
   const subscription = await (await worker()).pushManager.getSubscription()
