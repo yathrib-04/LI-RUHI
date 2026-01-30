@@ -3,6 +3,10 @@ import { canRemind, changeTime, isOn, savedTime, sendTest, turnOff, turnOn } fro
 import { TickRow } from './screens'
 import { useText } from './text'
 
+// The same clock the time field uses on this phone, such as 7:45 PM or 19:45
+const clock = (at: string) =>
+  new Date(`2026-01-01T${at}`).toLocaleTimeString(navigator.language, { hour: 'numeric', minute: '2-digit' })
+
 export function ReminderScreen({ today }: { today: string }) {
   const t = useText()
   const [on, setOn] = useState<boolean | null>(null)
