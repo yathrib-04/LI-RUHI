@@ -14,7 +14,7 @@ export const savedTime = async () => ((await db.meta.get(TIME))?.value as string
 async function call(method: string, path: string, body?: { endpoint: string; time?: string; zone?: string }): Promise<Response> {
   const response = await fetch(backend + path, {
     method,
-    ...(endpoint && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint }) }),
+    ...(body && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
   })
   if (!response.ok) throw new Error(`Reminder backend answered ${response.status}`)
   return response
