@@ -55,6 +55,11 @@ export function ReminderScreen({ today }: { today: string }) {
     }
     saved.current = at
     return on ? t.timeSaved(clock(at)) : ''
+  })
+  // Saves once they stop turning the clock, and after anything already under way
+  const saveSoon = (at: string) => {
+    wait.current = window.setTimeout(() => (busy.current ? saveSoon(at) : save(at)), 700)
+  }
   const test = () => run(async () => {
     await sendTest()
     return t.testComing
