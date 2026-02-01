@@ -18,3 +18,7 @@ await p.locator('footer button').nth(5).click();await p.getByText('amina@example
 await c.setOffline(true);await p.reload();await p.waitForSelector('.card');ok('opens offline when signed in',true);await c.setOffline(false)
 const idA=JSON.parse((await me()).slice(4)).id
 await out();ok('signed out',(await me()).startsWith('401'))
+const old=await fetch(U+'api/me',{headers:{Cookie:'__Host-session='+ck.value}});ok('old key is dead',old.status===401,old.status)
+await mode(B);await login();ok('second person has an empty planner',(await p.locator('.card').first().innerText()).includes('0 of 16'));await p.locator('.card').nth(1).click();await p.locator('textarea').fill('B words');await p.waitForTimeout(150);await p.goBack();await p.waitForSelector('footer');await out()
+await mode(A);await login();ok('first person’s pages are back',(await p.locator('.card').first().innerText()).includes('1 of 16'));await p.locator('.card').nth(1).click();ok('people do not mix',await p.locator('textarea').inputValue()==='');await p.goBack();await p.waitForSelector('footer')
+const c2=await b.newContext(vp),q=await c2.newPage();await q.goto(U);await q.locator('.google').click();await q.waitForSelector('.card');ok('same person on another device',(await q.evaluate(()=>fetch('/api/me').then(r=>r.json()))).id===idA)
