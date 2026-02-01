@@ -12,6 +12,10 @@ export function ReminderScreen({ today }: { today: string }) {
   const [on, setOn] = useState<boolean | null>(null)
   const [time, setTime] = useState('')
   const [note, setNote] = useState('')
+  const busy = useRef(false)
+  const saved = useRef('') // the time the backend has
+  const wait = useRef(0)
+
   useEffect(() => {
     isOn().then(setOn, () => setOn(false))
   }, [])
