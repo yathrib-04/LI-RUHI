@@ -60,6 +60,11 @@ export function ReminderScreen({ today }: { today: string }) {
   const saveSoon = (at: string) => {
     wait.current = window.setTimeout(() => (busy.current ? saveSoon(at) : save(at)), 700)
   }
+  const choose = (at: string) => {
+    setTime(at)
+    clearTimeout(wait.current)
+    if (at && at !== saved.current) saveSoon(at)
+  }
   const test = () => run(async () => {
     await sendTest()
     return t.testComing
