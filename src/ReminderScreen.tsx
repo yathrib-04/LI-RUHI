@@ -40,7 +40,11 @@ export function ReminderScreen({ today }: { today: string }) {
       await turnOff()
       return ''
     }
-    return (await turnOn(today)) ? '' : t.blocked
+    const at = time || saved.current
+    if (!(await turnOn(today, at))) return t.blocked
+    saved.current = at
+    setTime(at)
+    return t.timeSaved(clock(at))
   })
   const test = () => run(async () => {
     await sendTest()
