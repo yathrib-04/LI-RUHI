@@ -2,3 +2,7 @@
 import { chromium } from 'playwright-core'
 const [U,GOOGLE,S]=process.argv.slice(2),HOST=new URL(U).host,ok=(n,c,x='')=>console.log(`${c?'PASS':'FAIL'} ${n} ${c?'':x}`)
 const mode=m=>fetch(GOOGLE+'mode?m='+encodeURIComponent(JSON.stringify(m)))
+const A={sub:'g-a',email:'Amina@example.com'},B={sub:'g-b',email:'bilal@example.com'}
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}),vp={viewport:{width:390,height:844},deviceScaleFactor:1.5}
+try{const c=await b.newContext(vp),p=await c.newPage();p.on('pageerror',e=>ok('page error',false,e.message))
+const me=()=>p.evaluate(()=>fetch('/api/me').then(async r=>r.status+' '+await r.text()))
