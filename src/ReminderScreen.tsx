@@ -27,8 +27,8 @@ export function ReminderScreen({ today }: { today: string }) {
   if (on === null) return null
 
   const run = async (action: () => Promise<string>) => {
-    if (busy) return
-    setBusy(true)
+    if (busy.current) return
+    busy.current = true
     setNote(t.oneMoment)
     setNote(await action().catch(() => t.noInternet))
     setOn(await isOn())
