@@ -32,7 +32,7 @@ export function ReminderScreen({ today }: { today: string }) {
     setNote(t.oneMoment)
     setNote(await action().catch(() => t.noInternet))
     setOn(await isOn())
-    setBusy(false)
+    busy.current = false
   }
   const set = (want: boolean) => run(async () => {
     if (!want) {
