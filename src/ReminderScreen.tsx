@@ -35,6 +35,7 @@ export function ReminderScreen({ today }: { today: string }) {
     busy.current = false
   }
   const set = (want: boolean) => run(async () => {
+    clearTimeout(wait.current)
     if (!want) {
       await turnOff()
       return ''
