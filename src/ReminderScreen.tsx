@@ -50,6 +50,11 @@ export function ReminderScreen({ today }: { today: string }) {
     try {
       await changeTime(today, at)
     } catch (error) {
+      setTime(saved.current) // show the time that still counts
+      throw error
+    }
+    saved.current = at
+    return on ? t.timeSaved(clock(at)) : ''
   const test = () => run(async () => {
     await sendTest()
     return t.testComing
