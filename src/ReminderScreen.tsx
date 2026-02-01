@@ -73,6 +73,10 @@ export function ReminderScreen({ today }: { today: string }) {
   return (
     <>
       <TickRow on={on} set={set}>{t.remindMe}</TickRow>
+      <label className="ask">{t.atWhatTime}
+        <input className="line" type="time" required value={time} onChange={(e) => choose(e.target.value)}
+          onBlur={() => { if (!time) setTime(saved.current) }} />
+      </label>
       <p className="ask">“{t.reminderWords}”</p>
       <p className="hint left">{t.reminderHint}</p>
       {on && <button className="button solid" onClick={test}>{t.sendTest}</button>}
