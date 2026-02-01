@@ -14,3 +14,7 @@ await p.evaluate(()=>localStorage.setItem('account','{"id":"old","email":"x"}'))
 await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload();await p.waitForSelector('.google');ok('the app is offline-ready before sign-in',await p.evaluate(()=>!!navigator.serviceWorker.controller))
 await login();ok('signed in',(await me()).startsWith('200')&&(await me()).includes('amina@example.com'),await me());ok('address is clean',p.url()===U,p.url());ok('old pages kept for the first account',(await p.locator('.card').first().innerText()).includes('1 of 16'))
 const ck=(await c.cookies()).find(x=>x.name==='__Host-session');ok('cookie locked down',ck?.httpOnly&&ck.secure&&ck.sameSite==='Lax'&&ck.expires>Date.now()/1000+390*86400,JSON.stringify({...ck,value:'…'}));ok('sign-in cookie removed',!(await c.cookies()).some(x=>x.name==='__Host-signing-in'))
+await p.locator('footer button').nth(5).click();await p.getByText('amina@example.com').waitFor();await p.screenshot({path:S+'/si-set.png'});await p.goBack();await p.waitForSelector('footer')
+await c.setOffline(true);await p.reload();await p.waitForSelector('.card');ok('opens offline when signed in',true);await c.setOffline(false)
+const idA=JSON.parse((await me()).slice(4)).id
+await out();ok('signed out',(await me()).startsWith('401'))
