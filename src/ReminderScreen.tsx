@@ -17,7 +17,10 @@ export function ReminderScreen({ today }: { today: string }) {
   const wait = useRef(0)
 
   useEffect(() => {
-    isOn().then(setOn, () => setOn(false))
+    savedTime().then((at) => {
+      saved.current = at
+      setTime(at)
+    }).catch(() => {}).then(isOn).then(setOn, () => setOn(false))
   }, [])
 
   if (!canRemind()) return <p className="ask">{t.noReminder}</p>
