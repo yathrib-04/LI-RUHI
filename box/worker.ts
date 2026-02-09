@@ -24,3 +24,6 @@ export class Box extends DurableObject {
    */
   sync(since: number, changes: Doc[]): Answer {
     const { sql } = this.ctx.storage
+    return this.ctx.storage.transactionSync(() => {
+      let last = sql.exec<{ rev: number }>('SELECT coalesce(max(rev), 0) AS rev FROM docs').one().rev
+      const saved = new Map<string, number>()
