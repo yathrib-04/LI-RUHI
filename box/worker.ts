@@ -34,3 +34,5 @@ export class Box extends DurableObject {
           ON CONFLICT (key) DO UPDATE SET rev = excluded.rev, data = excluded.data`, key, ++last, data)
         saved.set(key, last)
       }
+      const docs: Doc[] = []
+      let size = 0
