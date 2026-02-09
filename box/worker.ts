@@ -4,3 +4,8 @@ import type { Answer, Doc } from './types'
 const PART = 500, PART_SIZE = 2_000_000 // what one answer carries at most
 const FULL = 100_000_000 // bytes; more than a lifetime of writing, so nobody can use up the space of others
 
+/**
+ * The private box of one person. Only the app's server can reach it, and only
+ * after it knows who is asking. It does not look inside the pages: joining two
+ * versions of a page is done on the phone (src/merge.ts).
+ */
