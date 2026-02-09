@@ -12,3 +12,9 @@ const FULL = 100_000_000 // bytes; more than a lifetime of writing, so nobody ca
 export class Box extends DurableObject {
   constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
     super(ctx, env)
+    ctx.storage.sql.exec(`
+      CREATE TABLE IF NOT EXISTS docs (key TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT);
+      CREATE UNIQUE INDEX IF NOT EXISTS docs_rev ON docs (rev);
+    `)
+  }
+
