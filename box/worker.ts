@@ -9,3 +9,6 @@ const FULL = 100_000_000 // bytes; more than a lifetime of writing, so nobody ca
  * after it knows who is asking. It does not look inside the pages: joining two
  * versions of a page is done on the phone (src/merge.ts).
  */
+export class Box extends DurableObject {
+  constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
+    super(ctx, env)
