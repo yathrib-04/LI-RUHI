@@ -39,3 +39,7 @@ export class Box extends DurableObject {
       for (const doc of sql.exec<Doc & Record<string, SqlStorageValue>>(
         'SELECT key, rev, data FROM docs WHERE rev > ? ORDER BY rev', since)) {
         if (saved.get(doc.key) === doc.rev) continue
+        if (docs.length === PART || size > PART_SIZE) {
+          return { saved: [...saved], docs, cursor: docs[docs.length - 1].rev, more: true }
+        }
+        docs.push(doc)
