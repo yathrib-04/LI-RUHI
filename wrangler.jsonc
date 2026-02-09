@@ -5,6 +5,8 @@
   "pages_build_output_dir": "dist",
   "compatibility_date": "2026-12-01",
   "d1_databases": [
-    { "binding": "DB", "database_name": "li-ruhi", "database_id": "not-created-yet", "migrations_dir": "migrations" }
-  ]
+    { "binding": "DB", "database_name": "li-ruhi", "database_id": "1d2777bf-8f7a-45c2-96d7-5ba627c60cc5", "migrations_dir": "migrations" }
+  ],
+  // Everyone's pages, one private box for each person. Its code is in /box.
+  "durable_objects": { "bindings": [{ "name": "BOX", "class_name": "Box", "script_name": "li-ruhi-box" }] }
 }
