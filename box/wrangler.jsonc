@@ -1,3 +1,6 @@
 {
   // Everyone's private box. The app on Cloudflare Pages reaches it; it has no public address.
   "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "li-ruhi-box",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
