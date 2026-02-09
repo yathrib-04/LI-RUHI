@@ -1,0 +1,3 @@
+{
+  // Everyone's private box. The app on Cloudflare Pages reaches it; it has no public address.
+  "$schema": "../node_modules/wrangler/config-schema.json",
