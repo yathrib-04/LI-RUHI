@@ -27,3 +27,6 @@ export class Box extends DurableObject {
     return this.ctx.storage.transactionSync(() => {
       let last = sql.exec<{ rev: number }>('SELECT coalesce(max(rev), 0) AS rev FROM docs').one().rev
       const saved = new Map<string, number>()
+      for (const { key, rev, data } of sql.databaseSize < FULL ? changes : []) {
+        const [now] = sql.exec<{ rev: number }>('SELECT rev FROM docs WHERE key = ?', key).toArray()
+        if ((now?.rev ?? 0) !== rev) continue
