@@ -22,3 +22,5 @@ export class Box extends DurableObject {
    * Saves changes and returns everything newer than `since`. A change counts only if it
    * was made to the newest version; otherwise that version is in the answer, to be joined.
    */
+  sync(since: number, changes: Doc[]): Answer {
+    const { sql } = this.ctx.storage
