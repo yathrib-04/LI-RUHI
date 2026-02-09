@@ -50,3 +50,5 @@ export class Box extends DurableObject {
   }
 }
 
+// Nothing answers here: this worker has no address of its own
+export default { fetch: () => new Response(null, { status: 404 }) }
