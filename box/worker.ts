@@ -43,3 +43,10 @@ export class Box extends DurableObject {
           return { saved: [...saved], docs, cursor: docs[docs.length - 1].rev, more: true }
         }
         docs.push(doc)
+        size += doc.data?.length ?? 0
+      }
+      return { saved: [...saved], docs, cursor: last, more: false }
+    })
+  }
+}
+
