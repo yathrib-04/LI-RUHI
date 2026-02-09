@@ -6,7 +6,7 @@
   // Every minute, because everyone chooses their own time
   "triggers": { "crons": ["* * * * *"] },
   // The same database as the app. Its tables are made by /migrations.
-  "d1_databases": [{ "binding": "DB", "database_name": "li-ruhi", "database_id": "not-created-yet" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "li-ruhi", "database_id": "1d2777bf-8f7a-45c2-96d7-5ba627c60cc5" }],
   "secrets": { "required": ["VAPID_KEY"] },
   "preview_urls": false,
   "observability": { "enabled": true }
