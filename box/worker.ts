@@ -30,3 +30,7 @@ export class Box extends DurableObject {
       for (const { key, rev, data } of sql.databaseSize < FULL ? changes : []) {
         const [now] = sql.exec<{ rev: number }>('SELECT rev FROM docs WHERE key = ?', key).toArray()
         if ((now?.rev ?? 0) !== rev) continue
+        sql.exec(`INSERT INTO docs (key, rev, data) VALUES (?, ?, ?)
+          ON CONFLICT (key) DO UPDATE SET rev = excluded.rev, data = excluded.data`, key, ++last, data)
+        saved.set(key, last)
+      }
