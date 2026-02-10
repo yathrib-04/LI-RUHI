@@ -9,3 +9,7 @@ const make = async (at = '2026-12-25T10:00', width = 390, stored = {}) => {
   const c = await b.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1.5, acceptDownloads: true })
   await c.addInitScript((l) => { for (const k in l) if (!localStorage.getItem(k)) localStorage.setItem(k, l[k]) }, stored)
   const p = await c.newPage()
+  p.on('pageerror', (e) => ok('page error', false, e.message))
+  await p.clock.setFixedTime(new Date(at))
+  await login(p)
+  return p
