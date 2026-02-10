@@ -56,3 +56,7 @@ const parts = {
   },
   async backup() {
     const p = await make(); await load(p); await link(p, 4).click()
+    const [file] = await Promise.all([p.waitForEvent('download'), p.getByText('Save a file').click()]); await file.saveAs(S + '/out.json'); const o = JSON.parse(fs.readFileSync(S + '/out.json')); ok('file holds everything', JSON.stringify([o.days, o.todos, o.duas]) === JSON.stringify([seed.days, seed.todos, seed.duas]))
+    await p.locator('input[type=file]').setInputFiles(S + '/seed.json'); await p.locator('.found .solid').click(); await p.getByText('Your pages are back').waitFor(); await p.waitForTimeout(150); ok('a copy is kept before bringing in', await p.locator('.item').count() === 1)
+    fs.writeFileSync(S + '/bad.json', '{"a":1}'); await p.locator('input[type=file]').setInputFiles(S + '/bad.json'); await p.getByText('not a Li Ruhi').waitFor(); ok('refuses other files', true)
+    await p.evaluate(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory() }); await p.getByRole('button', { name: 'Choose a folder' }).click(); await p.getByText('Last saved').waitFor(); ok('saves to a folder', true)
