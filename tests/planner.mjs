@@ -46,3 +46,6 @@ const parts = {
     c = await go(); await c.setOffline(true); p = c.pages()[0]; await p.goto(U); await p.waitForSelector('.card'); await card(p, 1).click(); ok('words survive closing, and open offline', await p.locator('textarea').inputValue() === 'hope')
     await c.setOffline(false); const m = await (await c.newCDPSession(p)).send('Page.getInstallabilityErrors'); ok('installable', !m.installabilityErrors.length, JSON.stringify(m)); await c.close(); fs.rmSync(dir, { recursive: true })
   },
+  async past() {
+    const p = await make(); await load(p); await link(p, 0).click(); await p.waitForSelector('.date.written'); ok('calendar', await p.locator('.date.written').count() === 2 && await p.locator('.date').nth(25).isDisabled())
+    await p.locator('.date').nth(9).click(); await p.getByText('A quiet day').waitFor(); await card(p, 0).click(); await p.getByRole('checkbox').nth(1).click(); await p.goBack(); await p.waitForSelector('.cards'); ok('a past day can be edited', await says(p, 0, '1 of 16') && await p.locator('.card').count() === 6)
