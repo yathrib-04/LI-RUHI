@@ -60,3 +60,7 @@ const parts = {
     await p.locator('input[type=file]').setInputFiles(S + '/seed.json'); await p.locator('.found .solid').click(); await p.getByText('Your pages are back').waitFor(); await p.waitForTimeout(150); ok('a copy is kept before bringing in', await p.locator('.item').count() === 1)
     fs.writeFileSync(S + '/bad.json', '{"a":1}'); await p.locator('input[type=file]').setInputFiles(S + '/bad.json'); await p.getByText('not a Li Ruhi').waitFor(); ok('refuses other files', true)
     await p.evaluate(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory() }); await p.getByRole('button', { name: 'Choose a folder' }).click(); await p.getByText('Last saved').waitFor(); ok('saves to a folder', true)
+  },
+  async look() {
+    await Promise.all([[390, 'dark', 'en'], [320, 'light', 'am'], [360, 'light', 'en']].map(async ([w, theme, language]) => {
+      const p = await make(undefined, w, { theme, language }), bad = []; await load(p)
