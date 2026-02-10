@@ -53,3 +53,6 @@ const parts = {
     await link(p, 1).click(); await p.waitForSelector('.week-tick'); const row = (await p.locator('.week tbody tr').first().locator('td').allInnerTexts()).join('|'); ok('7 days', row === '2||200|2||–', row); await home(p)
     await link(p, 2).click(); await p.waitForTimeout(250); const n = async () => (await p.locator('.total-row .number').allInnerTexts()).join('|'); ok('month totals', await n() === '3|3|300|2|1|1|1|10.5', await n())
     await p.getByText('Year', { exact: true }).click(); await p.waitForTimeout(250); ok('year totals', await n() === '4|3|500|3|1|1|1|60.5', await n())
+  },
+  async backup() {
+    const p = await make(); await load(p); await link(p, 4).click()
