@@ -69,3 +69,6 @@ const parts = {
       ok(`everything fits ${w} ${theme} ${language}`, !bad.length, bad.join(' ; '))
     }))
   },
+}
+await Promise.all(Object.entries(parts).map(([n, f]) => f().catch((e) => ok(n + ' stopped', false, e.message.slice(0, 400)))))
+await b.close()
