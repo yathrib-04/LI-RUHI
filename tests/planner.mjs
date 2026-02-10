@@ -42,3 +42,7 @@ const parts = {
   },
   async restart() {
     const dir = S + '/profile-' + Date.now(), go = () => chromium.launchPersistentContext(dir, { ...exe, viewport: { width: 390, height: 844 } })
+    let c = await go(), p = c.pages()[0]; await login(p); await p.evaluate(() => navigator.serviceWorker.ready); await card(p, 1).click(); await p.locator('textarea').pressSequentially('hope'); await p.waitForTimeout(150); await c.close()
+    c = await go(); await c.setOffline(true); p = c.pages()[0]; await p.goto(U); await p.waitForSelector('.card'); await card(p, 1).click(); ok('words survive closing, and open offline', await p.locator('textarea').inputValue() === 'hope')
+    await c.setOffline(false); const m = await (await c.newCDPSession(p)).send('Page.getInstallabilityErrors'); ok('installable', !m.installabilityErrors.length, JSON.stringify(m)); await c.close(); fs.rmSync(dir, { recursive: true })
+  },
