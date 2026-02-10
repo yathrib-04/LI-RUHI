@@ -39,3 +39,6 @@ const parts = {
     await p.clock.setFixedTime(new Date('2026-12-26T00:00:05')); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.getByText('Saturday 26 December').waitFor(); await p.waitForSelector('.card')
     ok('new page at midnight, tasks stay', await says(p, 0, '0 of 16') && await says(p, 6, '0 of 1') && await p.locator('.welcome').count() === 0)
     await p.clock.setFixedTime(new Date('2027-01-03T09:00')); await p.reload(); await p.getByText('Welcome back').waitFor(); ok('welcome after a gap', true)
+  },
+  async restart() {
+    const dir = S + '/profile-' + Date.now(), go = () => chromium.launchPersistentContext(dir, { ...exe, viewport: { width: 390, height: 844 } })
