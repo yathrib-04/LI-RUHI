@@ -19,3 +19,7 @@ const says = async (p, i, words) => (await card(p, i).innerText()).includes(word
 const home = async (p) => { await p.goBack(); await p.waitForSelector('footer') }
 const place = (o) => ({ juz: '', surah: '', verse: '', ...o })
 const day = (date, o) => ({ date, prayer: {}, quran: { from: place(), to: place(), reflection: '' }, azkar: {}, habits: {}, sadaqah: { kind: null, birr: '', own: '' }, book: { read: false, page: '' }, grateful: '', ...o })
+const seed = { app: 'li-ruhi', version: 1, savedAt: '2026-12-20T08:00:00.000Z', todos: [{ text: 'Call home', done: true }, { text: 'Buy dates', done: false }], duas: [{ text: 'اللهم اغفر لي' }], days: [
+  day('2025-12-31', { prayer: { 'fajr.qabliya': true } }),
+  day('2026-03-02', { azkar: { salawat: 200 }, habits: { sadaqah: true }, sadaqah: { kind: 'birr', birr: '50', own: '' } }),
+  day('2026-12-19', { prayer: { 'fajr.qabliya': true, 'dhuhr.ontime': true }, azkar: { subhanallah: 100, salawat: 100 }, habits: { sadaqah: true, quran: true }, sadaqah: { kind: 'birr', birr: '10.5', own: '' }, book: { read: true, page: '20' } }),
