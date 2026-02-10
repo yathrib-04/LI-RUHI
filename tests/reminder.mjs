@@ -5,3 +5,9 @@ import { isTime, isZone, nextTime } from '../reminder/times.ts'
 const [W, pushPort, data] = process.argv.slice(2), ok = (n, c, x = '') => console.log(`${c ? 'PASS' : 'FAIL'} ${n} ${c ? '' : x}`)
 const at = (s) => Date.parse(s), next = (t, z, a) => new Date(nextTime(t, z, at(a))).toISOString().slice(0, 16)
 
+ok('Addis Ababa', next('21:10', 'Africa/Addis_Ababa', '2026-12-25T18:09:59Z') === '2026-12-25T18:10' && next('21:10', 'Africa/Addis_Ababa', '2026-12-25T18:10:00Z') === '2026-12-26T18:10')
+ok('summer time', next('21:00', 'Europe/London', '2026-03-28T22:00:00Z') === '2026-03-29T20:00' && next('21:00', 'Europe/London', '2026-10-24T21:00:00Z') === '2026-10-25T21:00')
+let wrong = 0, n = 0
+for (const zone of ['Africa/Addis_Ababa', 'America/New_York', 'Asia/Kathmandu', 'Pacific/Kiritimati', 'Pacific/Pago_Pago', 'Australia/Lord_Howe', 'UTC'])
+  for (const time of ['00:00', '05:17', '12:00', '21:10', '23:59'])
+    for (let a = at('2026-01-01T00:13:07Z'); a < at('2027-01-01T00:00:00Z'); a += 9.7 * 3_600_000, n++) {
