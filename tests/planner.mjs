@@ -27,3 +27,9 @@ const seed = { app: 'li-ruhi', version: 1, savedAt: '2026-12-20T08:00:00.000Z', 
 fs.writeFileSync(S + '/seed.json', JSON.stringify(seed))
 const load = async (p) => { await link(p, 4).click(); await p.locator('input[type=file]').setInputFiles(S + '/seed.json'); await p.locator('.found .solid').click(); await p.getByRole('status').filter({ hasNot: p.locator('.found') }).first().waitFor(); await p.locator('.found').waitFor({ state: 'detached' }); await p.waitForTimeout(150); await home(p) }
 
+const parts = {
+  async today() {
+    const p = await make()
+    await card(p, 0).click(); ok('16 prayer ticks', await p.getByRole('checkbox').count() === 16); await p.getByRole('checkbox').first().click()
+    await p.getByText('Next', { exact: true }).click(); await p.getByText('Next', { exact: true }).click(); await p.locator('.zikr').nth(0).click(); await p.locator('.zikr').nth(4).click(); await p.waitForSelector('.cell-done[opacity="0.5"]')
+    ok('azkar circle', await p.locator('.cell-done').count() === 2 && await p.evaluate(() => document.documentElement.scrollWidth) === 390)
