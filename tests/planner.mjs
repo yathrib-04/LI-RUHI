@@ -49,3 +49,7 @@ const parts = {
   async past() {
     const p = await make(); await load(p); await link(p, 0).click(); await p.waitForSelector('.date.written'); ok('calendar', await p.locator('.date.written').count() === 2 && await p.locator('.date').nth(25).isDisabled())
     await p.locator('.date').nth(9).click(); await p.getByText('A quiet day').waitFor(); await card(p, 0).click(); await p.getByRole('checkbox').nth(1).click(); await p.goBack(); await p.waitForSelector('.cards'); ok('a past day can be edited', await says(p, 0, '1 of 16') && await p.locator('.card').count() === 6)
+    await p.goBack(); await p.waitForSelector('.calendar'); await home(p); ok('today is untouched', await says(p, 0, '0 of 16'))
+    await link(p, 1).click(); await p.waitForSelector('.week-tick'); const row = (await p.locator('.week tbody tr').first().locator('td').allInnerTexts()).join('|'); ok('7 days', row === '2||200|2||–', row); await home(p)
+    await link(p, 2).click(); await p.waitForTimeout(250); const n = async () => (await p.locator('.total-row .number').allInnerTexts()).join('|'); ok('month totals', await n() === '3|3|300|2|1|1|1|10.5', await n())
+    await p.getByText('Year', { exact: true }).click(); await p.waitForTimeout(250); ok('year totals', await n() === '4|3|500|3|1|1|1|60.5', await n())
