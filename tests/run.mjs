@@ -44,3 +44,7 @@ async function run(name, port) {
     ...['GOOGLE_CLIENT_ID=test-client', 'GOOGLE_CLIENT_SECRET=test-secret', `GOOGLE_AUTH_URL=${google}auth`, `GOOGLE_TOKEN_URL=${google}token`].flatMap((v) => ['-b', v])])
   await ready(app + 'api/me', 401)
   await check(name, [app, google, dir])
+}
+try {
+  await Promise.all([run('signin', 8790), run('planner', 8791), runReminder(8792)])
+} finally {
