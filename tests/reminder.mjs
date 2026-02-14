@@ -21,3 +21,7 @@ ok('refuses bad times and zones', ['24:00', '9:5', '', null, '21:60'].every((t) 
 const got = {}, answer = {}
 http.createServer((q, r) => { (got[q.url] ??= []).push(q.headers); r.writeHead(answer[q.url] ?? 201); r.end() }).listen(pushPort)
 const sql = (command) => JSON.parse(spawnSync('node_modules/.bin/wrangler', ['d1', 'execute', 'li-ruhi', '--local', '--persist-to', data, '--json', '--command', command], { encoding: 'utf8', env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' } }).stdout)[0].results
+const post = (body, method = 'POST') => fetch(W + 'devices', { method, body: JSON.stringify(body) }).then((r) => r.status)
+const minute = (s) => fetch(`${W}cdn-cgi/local/scheduled?time=${at(s)}`).then((r) => r.status)
+const seen = () => Object.fromEntries(Object.entries(got).map(([k, v]) => [k, v.length]))
+
