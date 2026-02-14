@@ -33,3 +33,7 @@ const rows = sql('SELECT endpoint, time, zone FROM reminders ORDER BY endpoint')
 ok('one row for each phone', JSON.stringify(rows.map((r) => [r.time, r.zone])) === '[["06:45","Asia/Dubai"],["21:10","Africa/Addis_Ababa"]]', JSON.stringify(rows))
 ok('turning off removes it', await post({ endpoint: phone }, 'DELETE') === 204 && await post({ endpoint: phone + '-old' }, 'DELETE') === 204)
 
+const row = (id, time, zone, due) => `('${id}','http://localhost:${pushPort}/${id}','https://li-ruhi.pages.dev','${time}','${zone}',${at(due)})`
+answer['/gone'] = 410
+sql('DELETE FROM reminders; INSERT INTO reminders (id,endpoint,origin,time,zone,next_at) VALUES ' + [
+  row('addis', '21:10', 'Africa/Addis_Ababa', '2030-01-01T18:10:00Z'), row('gone', '21:10', 'Africa/Addis_Ababa', '2030-01-01T18:10:00Z'),
