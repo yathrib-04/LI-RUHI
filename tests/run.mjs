@@ -23,3 +23,8 @@ async function check(name, args) {
     let text = ''
     const test = spawn('node', [`tests/${name}.mjs`, ...args])
     test.stdout.on('data', (d) => { text += d })
+    test.stderr.on('data', (d) => { text += d })
+    test.on('close', (code) => done(code ? `${text}FAIL ${name} ended early` : text))
+  })
+  failed += (out.match(/^FAIL/gm) ?? []).length
+  console.log(`--- ${name}: ${(out.match(/^PASS/gm) ?? []).length} passed\n${out.split('\n').filter((l) => !l.startsWith('PASS')).join('\n')}`)
