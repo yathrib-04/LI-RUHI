@@ -28,3 +28,6 @@ async function check(name, args) {
   })
   failed += (out.match(/^FAIL/gm) ?? []).length
   console.log(`--- ${name}: ${(out.match(/^PASS/gm) ?? []).length} passed\n${out.split('\n').filter((l) => !l.startsWith('PASS')).join('\n')}`)
+}
+async function runReminder(port) {
+  const data = join(dir, 'reminder')
