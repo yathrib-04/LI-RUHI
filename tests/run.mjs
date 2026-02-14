@@ -39,3 +39,8 @@ async function runReminder(port) {
 async function run(name, port) {
   const data = join(dir, name), google = `http://localhost:${port + 100}/`, app = `http://localhost:${port}/`
   migrate(data)
+  start('node', ['tests/fake-google.mjs', String(port + 100)])
+  start(wrangler, ['pages', 'dev', '--port', String(port), '--inspector-port', String(port + 200), '--persist-to', data,
+    ...['GOOGLE_CLIENT_ID=test-client', 'GOOGLE_CLIENT_SECRET=test-secret', `GOOGLE_AUTH_URL=${google}auth`, `GOOGLE_TOKEN_URL=${google}token`].flatMap((v) => ['-b', v])])
+  await ready(app + 'api/me', 401)
+  await check(name, [app, google, dir])
