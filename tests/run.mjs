@@ -35,3 +35,7 @@ async function runReminder(port) {
   start(wrangler, ['dev', '-c', 'reminder/wrangler.jsonc', '--port', String(port), '--inspector-port', String(port + 200), '--persist-to', data, '--var', `VAPID_KEY:${key}`])
   await ready(`http://localhost:${port}/key`, 200)
   await check('reminder', [`http://localhost:${port}/`, String(port + 100), data])
+}
+async function run(name, port) {
+  const data = join(dir, name), google = `http://localhost:${port + 100}/`, app = `http://localhost:${port}/`
+  migrate(data)
