@@ -11,3 +11,9 @@ let wrong = 0, n = 0
 for (const zone of ['Africa/Addis_Ababa', 'America/New_York', 'Asia/Kathmandu', 'Pacific/Kiritimati', 'Pacific/Pago_Pago', 'Australia/Lord_Howe', 'UTC'])
   for (const time of ['00:00', '05:17', '12:00', '21:10', '23:59'])
     for (let a = at('2026-01-01T00:13:07Z'); a < at('2027-01-01T00:00:00Z'); a += 9.7 * 3_600_000, n++) {
+      const r = nextTime(time, zone, a), clock = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(r)
+      if (clock !== time || r <= a || r - a > 25 * 3_600_000) wrong++
+    }
+ok(`right on ${n} other moments`, wrong === 0, wrong)
+ok('refuses bad times and zones', ['24:00', '9:5', '', null, '21:60'].every((t) => !isTime(t)) && !isZone('Mars/Base') && !isZone(5))
+
