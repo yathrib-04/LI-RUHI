@@ -13,3 +13,8 @@ let failed = 0
 const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])
 const key = `${Buffer.from(await crypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url')}.${(await crypto.subtle.exportKey('jwk', pair.privateKey)).d}`
 
+const migrate = (data) =>
+  execFileSync(wrangler, ['d1', 'migrations', 'apply', 'li-ruhi', '--local', '--persist-to', data], { env, stdio: 'ignore' })
+async function ready(address, status) {
+  for (let i = 0; i < 60 && !(await fetch(address).then((r) => r.status === status, () => false)); i++) await new Promise((r) => setTimeout(r, 500))
+}
