@@ -17,3 +17,7 @@ for (const zone of ['Africa/Addis_Ababa', 'America/New_York', 'Asia/Kathmandu', 
 ok(`right on ${n} other moments`, wrong === 0, wrong)
 ok('refuses bad times and zones', ['24:00', '9:5', '', null, '21:60'].every((t) => !isTime(t)) && !isZone('Mars/Base') && !isZone(5))
 
+// A stand-in for the push service
+const got = {}, answer = {}
+http.createServer((q, r) => { (got[q.url] ??= []).push(q.headers); r.writeHead(answer[q.url] ?? 201); r.end() }).listen(pushPort)
+const sql = (command) => JSON.parse(spawnSync('node_modules/.bin/wrangler', ['d1', 'execute', 'li-ruhi', '--local', '--persist-to', data, '--json', '--command', command], { encoding: 'utf8', env: { ...process.env, WRANGLER_HIDE_BANNER: 'true' } }).stdout)[0].results
