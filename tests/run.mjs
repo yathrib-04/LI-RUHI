@@ -18,3 +18,8 @@ const migrate = (data) =>
 async function ready(address, status) {
   for (let i = 0; i < 60 && !(await fetch(address).then((r) => r.status === status, () => false)); i++) await new Promise((r) => setTimeout(r, 500))
 }
+async function check(name, args) {
+  const out = await new Promise((done) => {
+    let text = ''
+    const test = spawn('node', [`tests/${name}.mjs`, ...args])
+    test.stdout.on('data', (d) => { text += d })
