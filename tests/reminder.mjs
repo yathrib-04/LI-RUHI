@@ -41,3 +41,7 @@ sql('DELETE FROM reminders; INSERT INTO reminders (id,endpoint,origin,time,zone,
 await minute('2030-01-01T18:09:00Z'); ok('nothing before the time', Object.keys(seen()).length === 0, JSON.stringify(seen()))
 await minute('2030-01-01T18:10:00Z'); await minute('2030-01-01T18:11:00Z')
 ok('sent once, at the time', JSON.stringify(seen()) === '{"/addis":1,"/gone":1}' || JSON.stringify(seen()) === '{"/gone":1,"/addis":1}', JSON.stringify(seen()))
+ok('signed, urgent, and empty', /^vapid t=.+, k=.+/.test(got['/addis'][0].authorization) && got['/addis'][0].urgency === 'high' && got['/addis'][0]['content-length'] === '0')
+ok('an ended address is removed', sql('SELECT id FROM reminders').map((r) => r.id).sort().join() === 'addis,late,london')
+await minute('2030-01-02T07:00:00Z'); await minute('2030-01-02T18:10:00Z'); ok('each at their own time, every day', seen()['/london'] === 1 && seen()['/addis'] === 2, JSON.stringify(seen()))
+sql('DELETE FROM reminders; INSERT INTO reminders (id,endpoint,origin,time,zone,next_at) VALUES ' + Array.from({ length: 60 }, (_, i) => row('many' + i, '10:00', 'UTC', '2030-02-01T10:00:00Z')).join(','))
