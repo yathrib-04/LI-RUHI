@@ -45,3 +45,7 @@ ok('signed, urgent, and empty', /^vapid t=.+, k=.+/.test(got['/addis'][0].author
 ok('an ended address is removed', sql('SELECT id FROM reminders').map((r) => r.id).sort().join() === 'addis,late,london')
 await minute('2030-01-02T07:00:00Z'); await minute('2030-01-02T18:10:00Z'); ok('each at their own time, every day', seen()['/london'] === 1 && seen()['/addis'] === 2, JSON.stringify(seen()))
 sql('DELETE FROM reminders; INSERT INTO reminders (id,endpoint,origin,time,zone,next_at) VALUES ' + Array.from({ length: 60 }, (_, i) => row('many' + i, '10:00', 'UTC', '2030-02-01T10:00:00Z')).join(','))
+const many = () => Object.keys(got).filter((k) => k.startsWith('/many')).length, steps = []
+for (const m of ['00', '01', '02', '03']) { await minute(`2030-02-01T10:${m}:00Z`); steps.push(many()) }
+ok('60 people at one time all get it', steps.join() === '25,50,60,60' && Object.entries(seen()).every(([k, v]) => !k.startsWith('/many') || v === 1), steps.join())
+process.exit(0)
