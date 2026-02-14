@@ -9,3 +9,7 @@ const env = { ...process.env, WRANGLER_HIDE_BANNER: 'true', CI: '1' }
 const start = (cmd, args) => started.push(spawn(cmd, args, { env, stdio: 'ignore' }))
 let failed = 0
 
+// A key only for the tests
+const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])
+const key = `${Buffer.from(await crypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url')}.${(await crypto.subtle.exportKey('jwk', pair.privateKey)).d}`
+
