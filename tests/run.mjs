@@ -48,3 +48,8 @@ async function run(name, port) {
 try {
   await Promise.all([run('signin', 8790), run('planner', 8791), runReminder(8792)])
 } finally {
+  for (const s of started) s.kill()
+  rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
+}
+console.log(failed ? `${failed} FAILED` : 'All passed')
+process.exit(failed ? 1 : 0)
