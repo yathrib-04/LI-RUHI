@@ -37,3 +37,7 @@ const row = (id, time, zone, due) => `('${id}','http://localhost:${pushPort}/${i
 answer['/gone'] = 410
 sql('DELETE FROM reminders; INSERT INTO reminders (id,endpoint,origin,time,zone,next_at) VALUES ' + [
   row('addis', '21:10', 'Africa/Addis_Ababa', '2030-01-01T18:10:00Z'), row('gone', '21:10', 'Africa/Addis_Ababa', '2030-01-01T18:10:00Z'),
+  row('london', '07:00', 'Europe/London', '2030-01-02T07:00:00Z'), row('late', '09:00', 'UTC', '2030-01-01T09:00:00Z')].join(','))
+await minute('2030-01-01T18:09:00Z'); ok('nothing before the time', Object.keys(seen()).length === 0, JSON.stringify(seen()))
+await minute('2030-01-01T18:10:00Z'); await minute('2030-01-01T18:11:00Z')
+ok('sent once, at the time', JSON.stringify(seen()) === '{"/addis":1,"/gone":1}' || JSON.stringify(seen()) === '{"/gone":1,"/addis":1}', JSON.stringify(seen()))
