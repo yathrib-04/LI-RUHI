@@ -25,3 +25,7 @@ const post = (body, method = 'POST') => fetch(W + 'devices', { method, body: JSO
 const minute = (s) => fetch(`${W}cdn-cgi/local/scheduled?time=${at(s)}`).then((r) => r.status)
 const seen = () => Object.fromEntries(Object.entries(got).map(([k, v]) => [k, v.length]))
 
+const phone = 'https://fcm.googleapis.com/wp/one'
+ok('keeps the chosen time', await post({ endpoint: phone, time: '05:30', zone: 'Asia/Dubai' }) === 204 && await post({ endpoint: phone, time: '06:45', zone: 'Asia/Dubai' }) === 204)
+ok('older apps get 21:10', await post({ endpoint: phone + '-old' }) === 204)
+ok('refuses nonsense', (await Promise.all([{ endpoint: phone, time: '25:00', zone: 'UTC' }, { endpoint: phone, time: '10:00', zone: 'Nope' }, { endpoint: 'https://example.com/x', time: '10:00', zone: 'UTC' }].map((b) => post(b)))).every((s) => s === 400))
