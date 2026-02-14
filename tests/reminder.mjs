@@ -29,3 +29,7 @@ const phone = 'https://fcm.googleapis.com/wp/one'
 ok('keeps the chosen time', await post({ endpoint: phone, time: '05:30', zone: 'Asia/Dubai' }) === 204 && await post({ endpoint: phone, time: '06:45', zone: 'Asia/Dubai' }) === 204)
 ok('older apps get 21:10', await post({ endpoint: phone + '-old' }) === 204)
 ok('refuses nonsense', (await Promise.all([{ endpoint: phone, time: '25:00', zone: 'UTC' }, { endpoint: phone, time: '10:00', zone: 'Nope' }, { endpoint: 'https://example.com/x', time: '10:00', zone: 'UTC' }].map((b) => post(b)))).every((s) => s === 400))
+const rows = sql('SELECT endpoint, time, zone FROM reminders ORDER BY endpoint')
+ok('one row for each phone', JSON.stringify(rows.map((r) => [r.time, r.zone])) === '[["06:45","Asia/Dubai"],["21:10","Africa/Addis_Ababa"]]', JSON.stringify(rows))
+ok('turning off removes it', await post({ endpoint: phone }, 'DELETE') === 204 && await post({ endpoint: phone + '-old' }, 'DELETE') === 204)
+
