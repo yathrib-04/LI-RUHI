@@ -27,6 +27,8 @@ interface Waiting { key: string; sent?: string | null }
 /** What the account has, as this device last saw it. */
 interface Synced { key: string; rev: number; data: string | null }
 
+// To add something later (such as the Ramadan plan), add a version(4) with the new
+// table, and its kind to KINDS in sync.ts. Existing days are carried over untouched.
 const db = new Dexie(databaseName()) as Dexie & {
   days: EntityTable<Day, 'date'>
   todos: EntityTable<Todo, 'id'>
