@@ -93,6 +93,10 @@ export function saveDay(date: string, change: Change) {
   })
 }
 
+const listed = <T>(items: T[]) => items.map((item, i) => ({ ...item, uid: crypto.randomUUID(), at: Date.now() + i }))
+
+export const allTodos = () => db.todos.orderBy('at').toArray()
+
 /** The saved days from one date to another, both included. */
 export function daysFrom(first: string, last: string): Promise<Day[]> {
   return db.days.where('date').between(first, last, true, true).toArray()
