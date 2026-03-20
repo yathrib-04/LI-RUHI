@@ -22,8 +22,11 @@ export type Dua = Listed
 interface Meta { key: string; value: string | FileSystemDirectoryHandle }
 export interface Copy { at: string; data: string } // a whole backup file, kept in the app
 
-// To add something later (such as the Ramadan plan), add a version(3) with
-// the new table. Existing days are carried over untouched.
+/** Something changed here that the account does not have yet. `sent` is what went out without an answer so far. */
+interface Waiting { key: string; sent?: string | null }
+/** What the account has, as this device last saw it. */
+interface Synced { key: string; rev: number; data: string | null }
+
 const db = new Dexie(databaseName()) as Dexie & {
   days: EntityTable<Day, 'date'>
   todos: EntityTable<Todo, 'id'>
