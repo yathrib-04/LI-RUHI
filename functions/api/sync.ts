@@ -18,3 +18,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     !body.changes.every(isChange)) return new Response(null, { status: 400 })
   // The device shows someone else's pages: never put those in this person's box
   if (body.account !== found.user.id) return new Response(null, { status: 409 })
+  const changes = body.changes.map(({ key, rev, data }) => ({ key, rev, data }))
+  return Response.json(await env.BOX.getByName(found.user.id).sync(body.since, changes))
+}
