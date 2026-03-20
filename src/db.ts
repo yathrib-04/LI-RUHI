@@ -15,8 +15,10 @@ export interface Day {
   book: { read: boolean; page: string }
   grateful: string
 }
-export interface Todo { id: number; text: string; done: boolean }
-export interface Dua { id: number; text: string }
+// `uid` is the same on every device; `at` is when it was added, and keeps the order
+interface Listed { id: number; uid: string; at: number; text: string }
+export interface Todo extends Listed { done: boolean }
+export type Dua = Listed
 interface Meta { key: string; value: string | FileSystemDirectoryHandle }
 export interface Copy { at: string; data: string } // a whole backup file, kept in the app
 
