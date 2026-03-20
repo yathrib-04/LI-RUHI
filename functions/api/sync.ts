@@ -11,3 +11,6 @@ const isChange = (c: Partial<Doc> | null): c is Doc =>
 /** Saves what this device changed and answers with what changed elsewhere. */
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const found = await currentUser(request, env)
+  if (!found) return new Response(null, { status: 401 })
+  if (Number(request.headers.get('Content-Length')) > LARGEST) return new Response(null, { status: 413 })
+  const body = await request.json<{ account?: unknown; since?: unknown; changes?: unknown }>().catch(() => null)
