@@ -78,6 +78,9 @@ export type Change = (day: Day) => Day
 /** Tells sync.ts that something is waiting for the account. */
 export const written = new EventTarget()
 
+/** Notes what has to go to the account, in the same transaction as the change itself. */
+export async function note(keys: string[]) {
+  const there = await db.outbox.bulkGet(keys)
 /** Applies one change to the stored day, so nothing else in it can be lost. */
 export function saveDay(date: string, change: Change) {
   return db.transaction('rw', db.days, async () => {
