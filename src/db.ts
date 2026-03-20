@@ -35,6 +35,8 @@ const db = new Dexie(databaseName()) as Dexie & {
   duas: EntityTable<Dua, 'id'>
   meta: EntityTable<Meta, 'key'>
   copies: EntityTable<Copy, 'at'>
+  outbox: EntityTable<Waiting, 'key'>
+  synced: EntityTable<Synced, 'key'>
 }
 db.version(1).stores({ days: 'date', todos: '++id', duas: '++id', meta: 'key' })
 db.version(2).stores({ copies: 'at' })
