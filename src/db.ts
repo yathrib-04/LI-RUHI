@@ -48,6 +48,11 @@ db.version(3).stores({ todos: '++id, &uid, at', duas: '++id, &uid, at', outbox: 
       await tx.table(table).toCollection().modify((item) => {
         item.uid = crypto.randomUUID()
         item.at = item.id
+        keys.push(`${kind}:${item.uid}`)
+      })
+    }
+    await tx.table('outbox').bulkAdd(keys.map((key) => ({ key })))
+  })
 export { db }
 
 export function emptyDay(date: string): Day {
