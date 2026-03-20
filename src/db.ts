@@ -40,6 +40,10 @@ const db = new Dexie(databaseName()) as Dexie & {
 }
 db.version(1).stores({ days: 'date', todos: '++id', duas: '++id', meta: 'key' })
 db.version(2).stores({ copies: 'at' })
+db.version(3).stores({ todos: '++id, &uid, at', duas: '++id, &uid, at', outbox: 'key', synced: 'key' })
+  .upgrade(async (tx) => {
+    // Everything written before there were accounts has to go to the account too
+    const keys = (await tx.table('days').toCollection().primaryKeys()).map((date) => `day:${date}`)
 export { db }
 
 export function emptyDay(date: string): Day {
