@@ -75,6 +75,9 @@ export async function loadDay(date: string): Promise<Day> {
 
 export type Change = (day: Day) => Day
 
+/** Tells sync.ts that something is waiting for the account. */
+export const written = new EventTarget()
+
 /** Applies one change to the stored day, so nothing else in it can be lost. */
 export function saveDay(date: string, change: Change) {
   return db.transaction('rw', db.days, async () => {
