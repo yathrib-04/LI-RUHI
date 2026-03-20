@@ -8,3 +8,6 @@ const isChange = (c: Partial<Doc> | null): c is Doc =>
   !!c && typeof c.key === 'string' && /^[a-z]{1,20}:[\w-]{1,60}$/.test(c.key) && whole(c.rev) &&
   (c.data === null || (typeof c.data === 'string' && c.data.length <= 2_000_000))
 
+/** Saves what this device changed and answers with what changed elsewhere. */
+export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  const found = await currentUser(request, env)
