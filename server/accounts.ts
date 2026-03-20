@@ -2,6 +2,7 @@ import type { Box } from '../box/worker'
 
 export interface Env {
   DB: D1Database
+  BOX: DurableObjectNamespace<Box>
   GOOGLE_CLIENT_ID: string
   GOOGLE_CLIENT_SECRET: string
   // Only set in tests, to stand in for Google
