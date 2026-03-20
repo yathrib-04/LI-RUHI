@@ -89,6 +89,7 @@ export async function note(keys: string[]) {
 export function saveDay(date: string, change: Change) {
   return db.transaction('rw', db.days, db.outbox, async () => {
     await db.days.put(change(await loadDay(date)))
+    await note([`day:${date}`])
   })
 }
 
