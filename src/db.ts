@@ -81,6 +81,10 @@ export const written = new EventTarget()
 /** Notes what has to go to the account, in the same transaction as the change itself. */
 export async function note(keys: string[]) {
   const there = await db.outbox.bulkGet(keys)
+  await db.outbox.bulkAdd(keys.filter((_, i) => !there[i]).map((key) => ({ key })))
+  written.dispatchEvent(new Event('change'))
+}
+
 /** Applies one change to the stored day, so nothing else in it can be lost. */
 export function saveDay(date: string, change: Change) {
   return db.transaction('rw', db.days, async () => {
