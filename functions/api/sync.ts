@@ -3,3 +3,8 @@ import { currentUser, type Env } from '../../server/accounts'
 
 const LARGEST = 10_000_000 // bytes in one request
 
+const whole = (n: unknown): n is number => Number.isSafeInteger(n) && (n as number) >= 0
+const isChange = (c: Partial<Doc> | null): c is Doc =>
+  !!c && typeof c.key === 'string' && /^[a-z]{1,20}:[\w-]{1,60}$/.test(c.key) && whole(c.rev) &&
+  (c.data === null || (typeof c.data === 'string' && c.data.length <= 2_000_000))
+
