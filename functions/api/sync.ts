@@ -14,3 +14,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!found) return new Response(null, { status: 401 })
   if (Number(request.headers.get('Content-Length')) > LARGEST) return new Response(null, { status: 413 })
   const body = await request.json<{ account?: unknown; since?: unknown; changes?: unknown }>().catch(() => null)
+  if (!body || !whole(body.since) || !Array.isArray(body.changes) || body.changes.length > 100 ||
+    !body.changes.every(isChange)) return new Response(null, { status: 400 })
+  // The device shows someone else's pages: never put those in this person's box
+  if (body.account !== found.user.id) return new Response(null, { status: 409 })
