@@ -1,3 +1,5 @@
+import type { Box } from '../box/worker'
+
 export interface Env {
   DB: D1Database
   GOOGLE_CLIENT_ID: string
