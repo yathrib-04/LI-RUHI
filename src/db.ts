@@ -101,6 +101,10 @@ export const addTodos = (items: Pick<Todo, 'text' | 'done'>[]) => db.transaction
   await db.todos.bulkAdd(added)
   await note(added.map((x) => `todo:${x.uid}`))
 })
+export const tickTodo = ({ id, uid }: Todo, done: boolean) => db.transaction('rw', db.todos, db.outbox, async () => {
+  if (await db.todos.update(id, { done })) await note([`todo:${uid}`])
+})
+export const removeTodo = ({ id, uid }: Todo) => db.transaction('rw', db.todos, db.outbox, async () => {
 
 /** The saved days from one date to another, both included. */
 export function daysFrom(first: string, last: string): Promise<Day[]> {
