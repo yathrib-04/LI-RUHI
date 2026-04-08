@@ -105,6 +105,10 @@ export const tickTodo = ({ id, uid }: Todo, done: boolean) => db.transaction('rw
   if (await db.todos.update(id, { done })) await note([`todo:${uid}`])
 })
 export const removeTodo = ({ id, uid }: Todo) => db.transaction('rw', db.todos, db.outbox, async () => {
+  await db.todos.delete(id)
+  await note([`todo:${uid}`])
+})
+
 
 /** The saved days from one date to another, both included. */
 export function daysFrom(first: string, last: string): Promise<Day[]> {
