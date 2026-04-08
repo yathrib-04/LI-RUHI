@@ -82,7 +82,7 @@ export async function restore(backup: Backup) {
     await db.days.bulkPut(backup.days)
     await note([...new Set(backup.days.map((d) => `day:${d.date}`))])
     const tasks = new Set((await db.todos.toArray()).map((x) => x.text))
-    await db.todos.bulkAdd(backup.todos.filter((x) => !tasks.has(x.text)))
+    await addTodos(backup.todos.filter((x) => !tasks.has(x.text)))
     const duas = new Set((await db.duas.toArray()).map((x) => x.text))
     await db.duas.bulkAdd(backup.duas.filter((x) => !duas.has(x.text)))
   })
