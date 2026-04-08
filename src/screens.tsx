@@ -222,11 +222,8 @@ function Todo() {
   const todos = useLiveQuery(allTodos) ?? []
   return (
     <>
-      <AddLine placeholder={t.newTask} add={(text) => db.todos.add({ text, done: false })} />
-      {todos.map(({ id, text, done }) => (
-        <div className="item" key={id}>
-          <TickRow on={done} set={(on) => void db.todos.update(id, { done: on })}>{text}</TickRow>
-          <Remove what={text} onClick={() => void db.todos.delete(id)} />
+      <AddLine placeholder={t.newTask} add={(text) => addTodos([{ text, done: false }])} />
+      {todos.map((x) => (
         </div>
       ))}
     </>
