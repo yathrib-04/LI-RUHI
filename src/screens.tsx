@@ -235,7 +235,7 @@ function Todo() {
 
 function Dua() {
   const t = useText()
-  const duas = useLiveQuery(() => db.duas.toArray()) ?? []
+  const duas = useLiveQuery(allDuas) ?? []
   return (
     <>
       <AddLine placeholder={t.askAllah} add={(text) => db.duas.add({ text })} />
