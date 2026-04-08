@@ -109,6 +109,9 @@ export const removeTodo = ({ id, uid }: Todo) => db.transaction('rw', db.todos, 
   await note([`todo:${uid}`])
 })
 
+export const allDuas = () => db.duas.orderBy('at').toArray()
+export const addDuas = (items: Pick<Dua, 'text'>[]) => db.transaction('rw', db.duas, db.outbox, async () => {
+  const added = listed(items)
 
 /** The saved days from one date to another, both included. */
 export function daysFrom(first: string, last: string): Promise<Day[]> {
