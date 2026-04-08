@@ -80,6 +80,7 @@ export async function restore(backup: Backup) {
   await keepCopy() // so this can be undone too
   await db.transaction('rw', db.days, db.todos, db.duas, db.outbox, async () => {
     await db.days.bulkPut(backup.days)
+    await note([...new Set(backup.days.map((d) => `day:${d.date}`))])
     const tasks = new Set((await db.todos.toArray()).map((x) => x.text))
     await db.todos.bulkAdd(backup.todos.filter((x) => !tasks.has(x.text)))
     const duas = new Set((await db.duas.toArray()).map((x) => x.text))
