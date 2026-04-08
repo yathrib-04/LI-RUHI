@@ -115,6 +115,10 @@ export const addDuas = (items: Pick<Dua, 'text'>[]) => db.transaction('rw', db.d
   await db.duas.bulkAdd(added)
   await note(added.map((x) => `dua:${x.uid}`))
 })
+export const removeDua = ({ id, uid }: Dua) => db.transaction('rw', db.duas, db.outbox, async () => {
+  await db.duas.delete(id)
+  await note([`dua:${uid}`])
+})
 
 /** The saved days from one date to another, both included. */
 export function daysFrom(first: string, last: string): Promise<Day[]> {
