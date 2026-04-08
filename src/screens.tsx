@@ -242,7 +242,7 @@ function Dua() {
       {duas.map((d) => (
         <div className="item" key={d.id}>
           <div className="row" dir="auto">{d.text}</div>
-          <Remove what={d.text} onClick={() => void db.duas.delete(d.id)} />
+          <Remove what={d.text} onClick={() => void removeDua(d)} />
         </div>
       ))}
     </>
