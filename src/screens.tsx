@@ -219,7 +219,7 @@ function Remove({ what, onClick }: { what: string; onClick: () => void }) {
 
 function Todo() {
   const t = useText()
-  const todos = useLiveQuery(() => db.todos.toArray()) ?? []
+  const todos = useLiveQuery(allTodos) ?? []
   return (
     <>
       <AddLine placeholder={t.newTask} add={(text) => db.todos.add({ text, done: false })} />
