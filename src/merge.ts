@@ -20,3 +20,9 @@ export function merge(base: unknown, mine: unknown, theirs: unknown, name = ''):
     return Object.fromEntries([...keysOf(theirs, mine)].map((k) =>
       [k, merge(isObject(base) ? base[k] : undefined, mine[k], theirs[k], k)]))
   }
+  if (typeof mine === 'boolean' || typeof theirs === 'boolean') return mine === true || theirs === true
+  if (typeof mine === 'number' && typeof theirs === 'number') return Math.max(mine, theirs)
+  if (LONG.has(name)) return mergeWords(String(base ?? ''), String(mine ?? ''), String(theirs ?? ''))
+  return mine || theirs
+}
+
