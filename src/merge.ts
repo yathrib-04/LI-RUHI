@@ -11,3 +11,7 @@ export function same(a: unknown, b: unknown): boolean {
   return [...keysOf(a, b)].every((k) => same(isObject(a) ? a[k] : null, isObject(b) ? b[k] : null))
 }
 
+const LONG = new Set(['grateful', 'reflection']) // written freely; other fields hold one short answer
+
+export function merge(base: unknown, mine: unknown, theirs: unknown, name = ''): unknown {
+  if (same(mine, base)) return theirs
