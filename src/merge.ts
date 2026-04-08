@@ -15,3 +15,8 @@ const LONG = new Set(['grateful', 'reflection']) // written freely; other fields
 
 export function merge(base: unknown, mine: unknown, theirs: unknown, name = ''): unknown {
   if (same(mine, base)) return theirs
+  if (same(theirs, base)) return mine
+  if (isObject(mine) && isObject(theirs)) {
+    return Object.fromEntries([...keysOf(theirs, mine)].map((k) =>
+      [k, merge(isObject(base) ? base[k] : undefined, mine[k], theirs[k], k)]))
+  }
