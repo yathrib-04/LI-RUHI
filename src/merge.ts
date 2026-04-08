@@ -5,3 +5,9 @@ type Loose = Record<string, unknown>
 const isObject = (v: unknown): v is Loose => !!v && typeof v === 'object'
 const keysOf = (...all: unknown[]) => new Set(all.flatMap((v) => (isObject(v) ? Object.keys(v) : [])))
 
+/** Not ticked, empty and missing all mean the same. */
+export function same(a: unknown, b: unknown): boolean {
+  if (!isObject(a) && !isObject(b)) return (a || null) === (b || null)
+  return [...keysOf(a, b)].every((k) => same(isObject(a) ? a[k] : null, isObject(b) ? b[k] : null))
+}
+
