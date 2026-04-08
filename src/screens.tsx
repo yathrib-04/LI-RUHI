@@ -238,7 +238,7 @@ function Dua() {
   const duas = useLiveQuery(allDuas) ?? []
   return (
     <>
-      <AddLine placeholder={t.askAllah} add={(text) => db.duas.add({ text })} />
+      <AddLine placeholder={t.askAllah} add={(text) => addDuas([{ text }])} />
       {duas.map((d) => (
         <div className="item" key={d.id}>
           <div className="row" dir="auto">{d.text}</div>
