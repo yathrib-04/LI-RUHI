@@ -224,6 +224,9 @@ function Todo() {
     <>
       <AddLine placeholder={t.newTask} add={(text) => addTodos([{ text, done: false }])} />
       {todos.map((x) => (
+        <div className="item" key={x.id}>
+          <TickRow on={x.done} set={(on) => void tickTodo(x, on)}>{x.text}</TickRow>
+          <Remove what={x.text} onClick={() => void removeTodo(x)} />
         </div>
       ))}
     </>
