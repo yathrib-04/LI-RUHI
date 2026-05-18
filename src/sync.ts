@@ -19,3 +19,8 @@ interface Kind {
 function list(name: 'todo' | 'dua'): Kind {
   const table = name === 'todo' ? db.todos : db.duas
   const find = (uid: string) => table.where('uid').equals(uid).first() as Promise<Todo | Dua | undefined>
+  return {
+    async read(uid) {
+      const { id: _, uid: __, ...content } = (await find(uid)) ?? {} as Partial<Todo>
+      return 'text' in content ? content : null
+    },
