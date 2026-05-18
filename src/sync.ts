@@ -42,3 +42,6 @@ function list(name: 'todo' | 'dua'): Kind {
 /** What can be saved. A kind this version does not know stays in `synced` for a newer one. */
 const KINDS: Record<string, Kind | undefined> = {
   day: {
+    read: async (date) => ((await db.days.get(date)) as Content | undefined) ?? null,
+    write: (date, content) => db.days.put({ ...emptyDay(date), ...content } as Day),
+  },
