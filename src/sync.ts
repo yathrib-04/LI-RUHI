@@ -8,3 +8,7 @@ import { isOn, turnOff } from './reminder'
 // Everything is written on this device first. This file carries it to the account and
 // brings in what was written elsewhere, whenever there is internet.
 
+type Content = Record<string, unknown> | null // null: removed
+interface Kind {
+  read: (id: string) => Promise<Content>
+  write: (id: string, content: Content) => Promise<unknown>
