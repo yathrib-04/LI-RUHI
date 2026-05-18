@@ -12,3 +12,7 @@ type Content = Record<string, unknown> | null // null: removed
 interface Kind {
   read: (id: string) => Promise<Content>
   write: (id: string, content: Content) => Promise<unknown>
+  /** The id of the same thing added here before this device knew the account. */
+  twin?: (content: Content) => Promise<string | undefined>
+}
+
