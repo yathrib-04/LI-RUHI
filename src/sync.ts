@@ -24,3 +24,8 @@ function list(name: 'todo' | 'dua'): Kind {
       const { id: _, uid: __, ...content } = (await find(uid)) ?? {} as Partial<Todo>
       return 'text' in content ? content : null
     },
+    async write(uid, content) {
+      const id = (await find(uid))?.id
+      if (content) await table.put({ ...(id && { id }), uid, ...content } as Todo)
+      else if (id) await table.delete(id)
+    },
