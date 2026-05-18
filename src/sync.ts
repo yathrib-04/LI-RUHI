@@ -32,3 +32,10 @@ function list(name: 'todo' | 'dua'): Kind {
     async twin(content) {
       for (const item of await table.filter((x) => x.text === content?.text).toArray()) {
         if (await db.synced.get(`${name}:${item.uid}`)) continue
+        await table.update(item.id, { at: content?.at as number })
+        return item.uid
+      }
+    },
+  }
+}
+
