@@ -40,3 +40,6 @@ function edit(base: string[], next: string[]) {
 /** Edits in different places are both applied. In the same place, both are kept, one under the other. */
 export function mergeWords(before: string, mine: string, theirs: string): string {
   if (mine.includes(theirs)) return mine
+  if (theirs.includes(mine)) return theirs
+  const base = split(before), m = edit(base, split(mine)), t = edit(base, split(theirs))
+  const text = (words: string[]) => words.join('')
