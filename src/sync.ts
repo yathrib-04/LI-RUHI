@@ -5,3 +5,6 @@ import { db, emptyDay, written, type Day, type Dua, type Todo } from './db'
 import { merge, same } from './merge'
 import { isOn, turnOff } from './reminder'
 
+// Everything is written on this device first. This file carries it to the account and
+// brings in what was written elsewhere, whenever there is internet.
+
