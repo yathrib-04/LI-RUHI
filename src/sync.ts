@@ -45,3 +45,6 @@ const KINDS: Record<string, Kind | undefined> = {
     read: async (date) => ((await db.days.get(date)) as Content | undefined) ?? null,
     write: (date, content) => db.days.put({ ...emptyDay(date), ...content } as Day),
   },
+  todo: list('todo'),
+  dua: list('dua'),
+}
