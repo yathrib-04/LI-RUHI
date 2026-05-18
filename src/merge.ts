@@ -37,3 +37,6 @@ function edit(base: string[], next: string[]) {
   return { start, end: base.length - end, words: next.slice(start, next.length - end) }
 }
 
+/** Edits in different places are both applied. In the same place, both are kept, one under the other. */
+export function mergeWords(before: string, mine: string, theirs: string): string {
+  if (mine.includes(theirs)) return mine
