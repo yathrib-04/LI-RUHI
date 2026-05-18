@@ -48,3 +48,7 @@ const KINDS: Record<string, Kind | undefined> = {
   todo: list('todo'),
   dua: list('dua'),
 }
+const kindOf = (key: string): [Kind | undefined, string] => {
+  const at = key.indexOf(':')
+  return [KINDS[key.slice(0, at)], key.slice(at + 1)]
+}
