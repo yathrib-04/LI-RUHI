@@ -16,3 +16,6 @@ interface Kind {
   twin?: (content: Content) => Promise<string | undefined>
 }
 
+function list(name: 'todo' | 'dua'): Kind {
+  const table = name === 'todo' ? db.todos : db.duas
+  const find = (uid: string) => table.where('uid').equals(uid).first() as Promise<Todo | Dua | undefined>
