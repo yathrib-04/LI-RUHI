@@ -48,3 +48,7 @@ export function mergeWords(before: string, mine: string, theirs: string): string
     return text([...base.slice(0, first.start), ...first.words, ...base.slice(first.end, second.start),
       ...second.words, ...base.slice(second.end)])
   }
+  const start = Math.min(m.start, t.start), end = Math.max(m.end, t.end)
+  const version = (e: typeof m) => text([...base.slice(start, e.start), ...e.words, ...base.slice(e.end, end)])
+  return text(base.slice(0, start)) + version(t).trimEnd() + '\n' + version(m).trimStart() + text(base.slice(end))
+}
