@@ -43,3 +43,8 @@ export function mergeWords(before: string, mine: string, theirs: string): string
   if (theirs.includes(mine)) return theirs
   const base = split(before), m = edit(base, split(mine)), t = edit(base, split(theirs))
   const text = (words: string[]) => words.join('')
+  if (m.end < t.start || t.end < m.start) {
+    const [first, second] = m.start < t.start ? [m, t] : [t, m]
+    return text([...base.slice(0, first.start), ...first.words, ...base.slice(first.end, second.start),
+      ...second.words, ...base.slice(second.end)])
+  }
