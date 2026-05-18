@@ -31,3 +31,9 @@ const split = (text: string) => text.match(/\s+|\S+/g) ?? []
 /** The part of `base` that became something else in `next`. */
 function edit(base: string[], next: string[]) {
   let start = 0, end = 0
+  const most = Math.min(base.length, next.length)
+  while (start < most && base[start] === next[start]) start++
+  while (end < most - start && base[base.length - 1 - end] === next[next.length - 1 - end]) end++
+  return { start, end: base.length - end, words: next.slice(start, next.length - end) }
+}
+
