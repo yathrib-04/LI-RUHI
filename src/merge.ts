@@ -26,3 +26,8 @@ export function merge(base: unknown, mine: unknown, theirs: unknown, name = ''):
   return mine || theirs
 }
 
+const split = (text: string) => text.match(/\s+|\S+/g) ?? []
+
+/** The part of `base` that became something else in `next`. */
+function edit(base: string[], next: string[]) {
+  let start = 0, end = 0
