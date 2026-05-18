@@ -29,3 +29,6 @@ function list(name: 'todo' | 'dua'): Kind {
       if (content) await table.put({ ...(id && { id }), uid, ...content } as Todo)
       else if (id) await table.delete(id)
     },
+    async twin(content) {
+      for (const item of await table.filter((x) => x.text === content?.text).toArray()) {
+        if (await db.synced.get(`${name}:${item.uid}`)) continue
