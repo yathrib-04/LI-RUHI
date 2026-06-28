@@ -120,3 +120,6 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
   const waiting = await db.outbox.get(key)
   const mine = await kind.read(id)
   let next = theirs
+  if (waiting) {
+    const base = waiting.sent === data ? theirs : parse(known?.data)
+    next = mine && theirs ? merge(base, mine, theirs) as Content : null // removing wins
