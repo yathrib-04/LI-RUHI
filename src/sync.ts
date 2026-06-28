@@ -104,3 +104,7 @@ async function ask(body: { since: number; changes: Doc[] }): Promise<Answer> {
 async function take({ key, rev, data }: Doc): Promise<boolean> {
   const known = await db.synced.get(key)
   if (known && known.rev >= rev) return false
+  await db.synced.put({ key, rev, data })
+  const [kind, id] = kindOf(key)
+  if (!kind) return false
+  const theirs = parse(data)
