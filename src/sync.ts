@@ -108,3 +108,5 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
   const [kind, id] = kindOf(key)
   if (!kind) return false
   const theirs = parse(data)
+  if (!known && theirs && kind.twin && !(await kind.read(id))) {
+    const twin = await kind.twin(theirs)
