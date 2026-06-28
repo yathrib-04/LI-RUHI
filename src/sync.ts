@@ -110,3 +110,6 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
   const theirs = parse(data)
   if (!known && theirs && kind.twin && !(await kind.read(id))) {
     const twin = await kind.twin(theirs)
+    if (twin) {
+      const name = key.slice(0, key.indexOf(':') + 1)
+      await db[name === 'todo:' ? 'todos' : 'duas'].where('uid').equals(twin).modify({ uid: id })
