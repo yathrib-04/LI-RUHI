@@ -123,3 +123,6 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
   if (waiting) {
     const base = waiting.sent === data ? theirs : parse(known?.data)
     next = mine && theirs ? merge(base, mine, theirs) as Content : null // removing wins
+    if (same(next, theirs)) await db.outbox.delete(key)
+    else await db.outbox.put({ key })
+  }
