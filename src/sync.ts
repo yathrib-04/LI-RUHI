@@ -113,3 +113,7 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
     if (twin) {
       const name = key.slice(0, key.indexOf(':') + 1)
       await db[name === 'todo:' ? 'todos' : 'duas'].where('uid').equals(twin).modify({ uid: id })
+      await db.outbox.delete(name + twin)
+      await db.outbox.put({ key })
+    }
+  }
