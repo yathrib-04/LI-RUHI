@@ -63,3 +63,7 @@ const CURSOR = 'syncCursor', READY = 'syncReady'
 const TABLES = [db.days, db.todos, db.duas, db.meta, db.outbox, db.synced]
 const BATCH = 100, BATCH_SIZE = 1_000_000 // letters in one request; a single page may not be longer
 
+/** True once everything the account had has arrived on this device. */
+export const isReady = async () => !!(await db.meta.get(READY))
+export const isWaiting = async () => (await db.outbox.count()) > 0
+
