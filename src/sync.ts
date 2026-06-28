@@ -77,3 +77,7 @@ function pack() {
     for (const row of await db.outbox.limit(BATCH).toArray()) {
       // What went out without an answer goes out again as it was: the server may have it already
       const data = row.sent === undefined ? await readData(row.key) : row.sent
+      const length = data?.length ?? 0
+      if (length > BATCH_SIZE) continue
+      if (size + length > BATCH_SIZE) break
+      size += length
