@@ -88,3 +88,6 @@ function pack() {
   })
 }
 
+async function ask(body: { since: number; changes: Doc[] }): Promise<Answer> {
+  const text = JSON.stringify({ account: account?.id, ...body })
+  const response = await fetch('/api/sync', {
