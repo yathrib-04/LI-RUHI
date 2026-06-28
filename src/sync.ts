@@ -67,3 +67,5 @@ const BATCH = 100, BATCH_SIZE = 1_000_000 // letters in one request; a single pa
 export const isReady = async () => !!(await db.meta.get(READY))
 export const isWaiting = async () => (await db.outbox.count()) > 0
 
+/** The next request: how far we are, and what changed here. */
+function pack() {
