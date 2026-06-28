@@ -81,3 +81,10 @@ function pack() {
       if (length > BATCH_SIZE) continue
       if (size + length > BATCH_SIZE) break
       size += length
+      changes.push({ key: row.key, rev: (await db.synced.get(row.key))?.rev ?? 0, data })
+      if (row.sent === undefined) await db.outbox.put({ key: row.key, sent: data })
+    }
+    return { since, changes }
+  })
+}
+
