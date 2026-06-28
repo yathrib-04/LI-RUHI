@@ -71,3 +71,6 @@ export const isWaiting = async () => (await db.outbox.count()) > 0
 function pack() {
   return db.transaction('rw', TABLES, async () => {
     const since = Number((await db.meta.get(CURSOR))?.value ?? 0)
+    const changes: Doc[] = []
+    if (!(await isReady())) return { since, changes } // first see what the account has
+    let size = 0
