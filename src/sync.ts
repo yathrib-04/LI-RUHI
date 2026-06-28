@@ -126,3 +126,8 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
     if (same(next, theirs)) await db.outbox.delete(key)
     else await db.outbox.put({ key })
   }
+  if (same(next, mine)) return false
+  await kind.write(id, next)
+  return true
+}
+
