@@ -100,3 +100,7 @@ async function ask(body: { since: number; changes: Doc[] }): Promise<Answer> {
   return response.json()
 }
 
+/** Takes in one version from the account. Returns true if something changed here. */
+async function take({ key, rev, data }: Doc): Promise<boolean> {
+  const known = await db.synced.get(key)
+  if (known && known.rev >= rev) return false
