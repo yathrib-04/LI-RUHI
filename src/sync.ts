@@ -52,3 +52,6 @@ const kindOf = (key: string): [Kind | undefined, string] => {
   const at = key.indexOf(':')
   return [KINDS[key.slice(0, at)], key.slice(at + 1)]
 }
+const readData = async (key: string) => {
+  const [kind, id] = kindOf(key)
+  const content = await kind?.read(id)
