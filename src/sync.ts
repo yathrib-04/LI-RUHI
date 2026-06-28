@@ -95,3 +95,8 @@ async function ask(body: { since: number; changes: Doc[] }): Promise<Answer> {
     keepalive: text.length < 20_000, // so closing the app does not stop it
     signal: AbortSignal.timeout(30_000),
   })
+  if (response.status === 401 || response.status === 409) await checkAccount() // signed out, or someone else
+  if (!response.ok) throw new Error(`Saving answered ${response.status}`)
+  return response.json()
+}
+
