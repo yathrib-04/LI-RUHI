@@ -91,3 +91,7 @@ function pack() {
 async function ask(body: { since: number; changes: Doc[] }): Promise<Answer> {
   const text = JSON.stringify({ account: account?.id, ...body })
   const response = await fetch('/api/sync', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text,
+    keepalive: text.length < 20_000, // so closing the app does not stop it
+    signal: AbortSignal.timeout(30_000),
+  })
