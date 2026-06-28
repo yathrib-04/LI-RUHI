@@ -74,3 +74,6 @@ function pack() {
     const changes: Doc[] = []
     if (!(await isReady())) return { since, changes } // first see what the account has
     let size = 0
+    for (const row of await db.outbox.limit(BATCH).toArray()) {
+      // What went out without an answer goes out again as it was: the server may have it already
+      const data = row.sent === undefined ? await readData(row.key) : row.sent
