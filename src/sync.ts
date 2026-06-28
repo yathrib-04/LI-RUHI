@@ -59,3 +59,7 @@ const readData = async (key: string) => {
 }
 const parse = (data: string | null | undefined): Content => (data ? JSON.parse(data) : null)
 
+const CURSOR = 'syncCursor', READY = 'syncReady'
+const TABLES = [db.days, db.todos, db.duas, db.meta, db.outbox, db.synced]
+const BATCH = 100, BATCH_SIZE = 1_000_000 // letters in one request; a single page may not be longer
+
