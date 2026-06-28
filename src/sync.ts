@@ -55,3 +55,7 @@ const kindOf = (key: string): [Kind | undefined, string] => {
 const readData = async (key: string) => {
   const [kind, id] = kindOf(key)
   const content = await kind?.read(id)
+  return content ? JSON.stringify(content) : null
+}
+const parse = (data: string | null | undefined): Content => (data ? JSON.parse(data) : null)
+
