@@ -117,3 +117,6 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
       await db.outbox.put({ key })
     }
   }
+  const waiting = await db.outbox.get(key)
+  const mine = await kind.read(id)
+  let next = theirs
