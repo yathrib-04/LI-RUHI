@@ -206,3 +206,7 @@ export function useSync() {
 /** Signs out and takes the pages off this device, but only once the account has all of them. */
 export async function leave() {
   await sync()
+  if (await isWaiting()) throw new Error('Not everything is saved yet')
+  if (await isOn()) await turnOff().catch(() => {})
+  await signOut(() => db.delete())
+}
