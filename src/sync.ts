@@ -162,3 +162,8 @@ async function everything() {
     const request = await pack()
     if (!more && !request.changes.length) return
     const answer = await ask(request)
+    await unpack(request.changes, answer)
+    more = answer.more
+  }
+}
+
