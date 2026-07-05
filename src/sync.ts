@@ -175,3 +175,6 @@ export function sync(): Promise<void> {
   return running
 }
 
+export function useSync() {
+  useEffect(() => {
+    let timer = 0
