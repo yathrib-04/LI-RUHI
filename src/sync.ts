@@ -178,3 +178,7 @@ export function sync(): Promise<void> {
 export function useSync() {
   useEffect(() => {
     let timer = 0
+    const now = () => {
+      clearTimeout(timer)
+      sync().catch(() => {}) // without internet: tried again later
+    }
