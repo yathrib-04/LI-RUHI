@@ -158,3 +158,7 @@ async function unpack(changes: Doc[], answer: Answer) {
 
 async function everything() {
   let more = true
+  for (let round = 0; round < 500; round++) {
+    const request = await pack()
+    if (!more && !request.changes.length) return
+    const answer = await ask(request)
