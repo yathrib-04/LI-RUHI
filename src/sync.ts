@@ -141,3 +141,6 @@ export function onArrived(action: () => void) {
 async function unpack(changes: Doc[], answer: Answer) {
   const changed = await db.transaction('rw', TABLES, async () => {
     const sent = new Map(changes.map((c) => [c.key, c.data]))
+    for (const [key, rev] of answer.saved) {
+      const data = sent.get(key) ?? null
+      await db.synced.put({ key, rev, data })
