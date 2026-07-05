@@ -144,3 +144,6 @@ async function unpack(changes: Doc[], answer: Answer) {
     for (const [key, rev] of answer.saved) {
       const data = sent.get(key) ?? null
       await db.synced.put({ key, rev, data })
+      if ((await readData(key)) === data) await db.outbox.delete(key)
+      else await db.outbox.put({ key }) // written on since
+    }
