@@ -156,3 +156,5 @@ async function unpack(changes: Doc[], answer: Answer) {
   if (changed) arrived.dispatchEvent(new Event('change'))
 }
 
+async function everything() {
+  let more = true
