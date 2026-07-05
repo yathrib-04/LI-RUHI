@@ -186,3 +186,6 @@ export function useSync() {
       clearTimeout(timer)
       timer = window.setTimeout(now, 3000)
     }
+    now()
+    written.addEventListener('change', soon)
+    addEventListener('online', now)
