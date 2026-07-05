@@ -182,3 +182,7 @@ export function useSync() {
       clearTimeout(timer)
       sync().catch(() => {}) // without internet: tried again later
     }
+    const soon = () => {
+      clearTimeout(timer)
+      timer = window.setTimeout(now, 3000)
+    }
