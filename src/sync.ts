@@ -138,3 +138,6 @@ export function onArrived(action: () => void) {
   return () => arrived.removeEventListener('change', action)
 }
 
+async function unpack(changes: Doc[], answer: Answer) {
+  const changed = await db.transaction('rw', TABLES, async () => {
+    const sent = new Map(changes.map((c) => [c.key, c.data]))
