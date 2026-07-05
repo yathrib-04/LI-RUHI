@@ -192,3 +192,5 @@ export function useSync() {
     addEventListener('focus', now)
     document.addEventListener('visibilitychange', now) // also when leaving, so the last words go out
     const often = setInterval(() => { if (!document.hidden) now() }, 300_000)
+    return () => {
+      clearTimeout(timer)
