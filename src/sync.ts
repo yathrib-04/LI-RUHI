@@ -151,3 +151,8 @@ async function unpack(changes: Doc[], answer: Answer) {
     for (const doc of answer.docs) some = (await take(doc)) || some
     await db.meta.put({ key: CURSOR, value: String(answer.cursor) })
     if (!answer.more) await db.meta.put({ key: READY, value: 'yes' })
+    return some
+  })
+  if (changed) arrived.dispatchEvent(new Event('change'))
+}
+
