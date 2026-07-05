@@ -147,3 +147,7 @@ async function unpack(changes: Doc[], answer: Answer) {
       if ((await readData(key)) === data) await db.outbox.delete(key)
       else await db.outbox.put({ key }) // written on since
     }
+    let some = false
+    for (const doc of answer.docs) some = (await take(doc)) || some
+    await db.meta.put({ key: CURSOR, value: String(answer.cursor) })
+    if (!answer.more) await db.meta.put({ key: READY, value: 'yes' })
