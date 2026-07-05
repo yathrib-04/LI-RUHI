@@ -194,3 +194,6 @@ export function useSync() {
     const often = setInterval(() => { if (!document.hidden) now() }, 300_000)
     return () => {
       clearTimeout(timer)
+      clearInterval(often)
+      written.removeEventListener('change', soon)
+      removeEventListener('online', now)
