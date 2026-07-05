@@ -203,3 +203,6 @@ export function useSync() {
   }, [])
 }
 
+/** Signs out and takes the pages off this device, but only once the account has all of them. */
+export async function leave() {
+  await sync()
