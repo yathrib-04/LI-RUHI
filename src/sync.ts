@@ -197,3 +197,9 @@ export function useSync() {
       clearInterval(often)
       written.removeEventListener('change', soon)
       removeEventListener('online', now)
+      removeEventListener('focus', now)
+      document.removeEventListener('visibilitychange', now)
+    }
+  }, [])
+}
+
