@@ -134,3 +134,7 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
 const arrived = new EventTarget()
 /** Tells when pages were changed by what came from the account. */
 export function onArrived(action: () => void) {
+  arrived.addEventListener('change', action)
+  return () => arrived.removeEventListener('change', action)
+}
+
