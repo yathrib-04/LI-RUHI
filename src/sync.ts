@@ -171,3 +171,7 @@ let running: Promise<void> | null = null
 /** Brings this device and the account together. One at a time, also across tabs. */
 export function sync(): Promise<void> {
   running ??= (navigator.locks ? navigator.locks.request(`sync-${db.name}`, everything) : everything())
+    .finally(() => { running = null })
+  return running
+}
+
