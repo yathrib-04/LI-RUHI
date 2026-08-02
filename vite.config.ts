@@ -12,3 +12,22 @@ export default defineConfig({
         importScripts: ['push.js'],
         globIgnores: ['404.html'],
       },
+      manifest: {
+        id: '/',
+        name: 'Li Ruhi',
+        short_name: 'Li Ruhi',
+        description: 'A quiet daily planner',
+        start_url: '/',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#FBF9F4',
+        theme_color: '#FBF9F4',
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+    }),
+  ],
+})
