@@ -17,3 +17,6 @@ const local = (key: string) => {
   return new Date(year, month - 1, day)
 }
 
+/** 0 is Sunday. */
+export const weekday = (key: string) => local(key).getDay()
+
