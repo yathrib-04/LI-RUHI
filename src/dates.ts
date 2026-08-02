@@ -1,3 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { Text } from './text'
 
+/** A calendar day on this device, as YYYY-MM-DD. */
+export function dayKey(d = new Date()): string {
+  const two = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`
+}
+
