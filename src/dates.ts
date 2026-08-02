@@ -12,3 +12,8 @@ export function parseKey(key: string) {
   return { year, month, day }
 }
 
+const local = (key: string) => {
+  const { year, month, day } = parseKey(key)
+  return new Date(year, month - 1, day)
+}
+
