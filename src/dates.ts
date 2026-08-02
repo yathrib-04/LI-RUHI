@@ -7,3 +7,8 @@ export function dayKey(d = new Date()): string {
   return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`
 }
 
+export function parseKey(key: string) {
+  const [year, month, day] = key.split('-').map(Number)
+  return { year, month, day }
+}
+
