@@ -1,0 +1,33 @@
+{
+  "name": "li-ruhi",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && tsc -p reminder && vite build",
+    "preview": "vite preview",
+    "reminder:setup": "node reminder/setup.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name li-ruhi --branch main"
+  },
+  "dependencies": {
+    "@fontsource/abyssinica-sil": "^6.0.0",
+    "@fontsource/amiri": "^6.0.0",
+    "@fontsource/architects-daughter": "^6.0.0",
+    "@fontsource/cinzel": "^6.0.0",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "wrangler": "^4.177.0"
+  }
+}
