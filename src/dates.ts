@@ -20,3 +20,8 @@ const local = (key: string) => {
 /** 0 is Sunday. */
 export const weekday = (key: string) => local(key).getDay()
 
+export function addDays(key: string, days: number): string {
+  const { year, month, day } = parseKey(key)
+  return dayKey(new Date(year, month - 1, day + days))
+}
+
