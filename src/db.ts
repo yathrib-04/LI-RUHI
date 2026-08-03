@@ -32,3 +32,17 @@ db.version(1).stores({ days: 'date', todos: '++id', duas: '++id', meta: 'key' })
 db.version(2).stores({ copies: 'at' })
 export { db }
 
+export function emptyDay(date: string): Day {
+  const place = () => ({ juz: '', surah: '', verse: '' })
+  return {
+    date,
+    prayer: {},
+    quran: { from: place(), to: place(), reflection: '' },
+    azkar: {},
+    habits: {},
+    sadaqah: { kind: null, birr: '', own: '' },
+    book: { read: false, page: '' },
+    grateful: '',
+  }
+}
+
