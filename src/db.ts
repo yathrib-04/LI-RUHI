@@ -66,3 +66,9 @@ export function daysFrom(first: string, last: string): Promise<Day[]> {
 export const monthDays = (date: string) => daysFrom(`${date.slice(0, 7)}-01`, `${date.slice(0, 7)}-31`)
 export const yearDays = (date: string) => daysFrom(`${date.slice(0, 4)}-01-01`, `${date.slice(0, 4)}-12-31`)
 
+/** The amount given on a day: only what the Sadaqah card shows as birr. */
+export function birrOf(day: Day): number {
+  if (!day.habits.sadaqah || day.sadaqah.kind !== 'birr') return 0
+  return Number(day.sadaqah.birr) || 0
+}
+
