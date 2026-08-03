@@ -42,3 +42,7 @@ export function daysInMonth(key: string): number {
   return new Date(year, month, 0).getDate()
 }
 
+export function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000)
+}
+
