@@ -19,3 +19,16 @@ export interface Dua { id: number; text: string }
 interface Meta { key: string; value: string | FileSystemDirectoryHandle }
 export interface Copy { at: string; data: string } // a whole backup file, kept in the app
 
+// To add something later (such as the Ramadan plan), add a version(3) with
+// the new table. Existing days are carried over untouched.
+const db = new Dexie('li-ruhi') as Dexie & {
+  days: EntityTable<Day, 'date'>
+  todos: EntityTable<Todo, 'id'>
+  duas: EntityTable<Dua, 'id'>
+  meta: EntityTable<Meta, 'key'>
+  copies: EntityTable<Copy, 'at'>
+}
+db.version(1).stores({ days: 'date', todos: '++id', duas: '++id', meta: 'key' })
+db.version(2).stores({ copies: 'at' })
+export { db }
+
