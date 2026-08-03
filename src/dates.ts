@@ -25,3 +25,9 @@ export function addDays(key: string, days: number): string {
   return dayKey(new Date(year, month - 1, day + days))
 }
 
+/** The first day of the month that is `months` away. */
+export function addMonths(key: string, months: number): string {
+  const { year, month } = parseKey(key)
+  return dayKey(new Date(year, month - 1 + months, 1))
+}
+
