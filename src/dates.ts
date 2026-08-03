@@ -37,3 +37,8 @@ export function longDate(key: string, t: Text, today: string): string {
   return `${t.weekdays[weekday(key)]} ${day} ${t.months[month - 1]}${otherYear}`
 }
 
+export function daysInMonth(key: string): number {
+  const { year, month } = parseKey(key)
+  return new Date(year, month, 0).getDate()
+}
+
