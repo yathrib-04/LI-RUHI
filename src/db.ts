@@ -46,3 +46,7 @@ export function emptyDay(date: string): Day {
   }
 }
 
+export async function loadDay(date: string): Promise<Day> {
+  return (await db.days.get(date)) ?? emptyDay(date)
+}
+
