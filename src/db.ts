@@ -50,3 +50,5 @@ export async function loadDay(date: string): Promise<Day> {
   return (await db.days.get(date)) ?? emptyDay(date)
 }
 
+export type Change = (day: Day) => Day
+
