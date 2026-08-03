@@ -72,3 +72,14 @@ export function birrOf(day: Day): number {
   return Number(day.sadaqah.birr) || 0
 }
 
+/** Notes today's visit; true if at least one whole day was missed before it. */
+export function visit(today: string): Promise<boolean> {
+  return db.transaction('rw', db.meta, async () => {
+    const last = (await db.meta.get('lastVisit'))?.value as string | undefined
+    if (last !== today) {
+      if (last && daysBetween(last, today) > 1) await db.meta.put({ key: 'welcomeBack', value: today })
+      await db.meta.put({ key: 'lastVisit', value: today })
+    }
+    return (await db.meta.get('welcomeBack'))?.value === today
+  })
+}
