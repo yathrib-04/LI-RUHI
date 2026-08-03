@@ -26,3 +26,6 @@ const en = {
   notSaved: 'This could not be saved on your device.',
   quietDay: 'A quiet day. You can still write on this page if you like.',
 
+  prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
+  columns: { qabliya: 'Qabliya', badiya: 'Ba’diya', khushoo: 'Khushoo', ontime: 'On time' },
+
