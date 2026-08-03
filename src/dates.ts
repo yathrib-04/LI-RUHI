@@ -31,3 +31,9 @@ export function addMonths(key: string, months: number): string {
   return dayKey(new Date(year, month - 1 + months, 1))
 }
 
+export function longDate(key: string, t: Text, today: string): string {
+  const { year, month, day } = parseKey(key)
+  const otherYear = year === parseKey(today).year ? '' : ` ${year}`
+  return `${t.weekdays[weekday(key)]} ${day} ${t.months[month - 1]}${otherYear}`
+}
+
