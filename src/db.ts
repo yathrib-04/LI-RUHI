@@ -59,3 +59,10 @@ export function saveDay(date: string, change: Change) {
   })
 }
 
+/** The saved days from one date to another, both included. */
+export function daysFrom(first: string, last: string): Promise<Day[]> {
+  return db.days.where('date').between(first, last, true, true).toArray()
+}
+export const monthDays = (date: string) => daysFrom(`${date.slice(0, 7)}-01`, `${date.slice(0, 7)}-31`)
+export const yearDays = (date: string) => daysFrom(`${date.slice(0, 4)}-01-01`, `${date.slice(0, 4)}-12-31`)
+
