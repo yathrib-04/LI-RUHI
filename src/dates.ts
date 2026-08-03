@@ -46,3 +46,17 @@ export function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000)
 }
 
+/** Today's key. Moves on by itself at midnight or when the app is reopened. */
+export function useToday(): string {
+  const [today, setToday] = useState(() => dayKey())
+  useEffect(() => {
+    const check = () => setToday(dayKey())
+    const timer = setInterval(check, 15_000)
+    document.addEventListener('visibilitychange', check)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', check)
+    }
+  }, [])
+  return today
+}
