@@ -20,3 +20,9 @@ const en = {
   addATask: 'Add a task',
   myWishes: 'My wishes',
 
+  back: 'Back', allCards: 'All cards', previous: 'Previous', next: 'Next', add: 'Add',
+  remove: (what: string) => `Remove ${what}`,
+  welcomeBack: 'Welcome back',
+  notSaved: 'This could not be saved on your device.',
+  quietDay: 'A quiet day. You can still write on this page if you like.',
+
