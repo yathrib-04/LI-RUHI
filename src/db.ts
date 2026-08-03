@@ -52,3 +52,10 @@ export async function loadDay(date: string): Promise<Day> {
 
 export type Change = (day: Day) => Day
 
+/** Applies one change to the stored day, so nothing else in it can be lost. */
+export function saveDay(date: string, change: Change) {
+  return db.transaction('rw', db.days, async () => {
+    await db.days.put(change(await loadDay(date)))
+  })
+}
+
