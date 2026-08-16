@@ -32,6 +32,7 @@ function useDay(date: string) {
     return () => { current = false }
   }, [date, round])
   const change = useCallback((c: Change) => {
+    saving.current++
     setDay((d) => (d?.date === date ? c(d) : d))
     saveDay(date, c).then(() => setFailed(false), () => setFailed(true))
   }, [date])
