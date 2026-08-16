@@ -8,7 +8,8 @@ import { useText } from './text'
 
 export function SettingsScreen({ dark, setDark, language, setLanguage }: Settings) {
   const t = useText()
-  const [failed, setFailed] = useState(false)
+  const [note, setNote] = useState('')
+  const saved = useLiveQuery(async () => (await isReady()) && !(await isWaiting()))
   return (
     <>
       <TickRow on={dark} set={setDark}>{t.darkMode}</TickRow>
