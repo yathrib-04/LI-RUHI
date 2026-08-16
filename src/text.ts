@@ -92,7 +92,8 @@ const en = {
   openInBrowser: (site: string) => `Google sign-in does not work inside this app. Please open ${site} in Chrome or Safari.`,
   account: 'Account',
   signOut: 'Sign out',
-  signOutHint: 'Your pages stay on this phone and open again when you sign in.',
+  signOutHint: 'Signing out takes your pages off this device and stops its reminder. They stay in your account.',
+  allSaved: 'Everything is saved in your account. Sign in on any phone or computer to open it.',
 
   saveBackup: 'Save backup',
   myFile: 'My backup file',
