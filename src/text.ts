@@ -94,6 +94,9 @@ const en = {
   signOut: 'Sign out',
   signOutHint: 'Signing out takes your pages off this device and stops its reminder. They stay in your account.',
   allSaved: 'Everything is saved in your account. Sign in on any phone or computer to open it.',
+  notAllSaved: 'Something is not in your account yet. It is saved when there is internet.',
+  pagesComing: 'Bringing your pages…',
+  pagesLater: 'Your pages come when there is internet.',
 
   saveBackup: 'Save backup',
   myFile: 'My backup file',
