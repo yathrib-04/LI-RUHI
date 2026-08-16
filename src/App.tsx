@@ -118,6 +118,8 @@ export function App() {
   const date = (onPage && route.date) || today
   const { day, change, failed, reload } = useDay(date)
   const folder = useAutoBackup(today)
+  const ready = useLiveQuery(isReady)
+  useSync()
   const [welcome, setWelcome] = useState(false)
 
   useEffect(() => {
