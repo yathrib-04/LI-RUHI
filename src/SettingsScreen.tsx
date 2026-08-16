@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { account } from './account'
 import { TickRow } from './screens'
 import type { Settings } from './settings'
+import { isReady, isWaiting, leave } from './sync'
 import { useText } from './text'
 
 export function SettingsScreen({ dark, setDark, language, setLanguage }: Settings) {
