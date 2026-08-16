@@ -13,6 +13,7 @@ import { useRoute, type Route } from './route'
 import { SCREENS } from './screens'
 import { SettingsScreen } from './SettingsScreen'
 import { useSettings } from './settings'
+import { isReady, onArrived, useSync } from './sync'
 import { LANGUAGES, TextContext, useText } from './text'
 
 function useDay(date: string) {
