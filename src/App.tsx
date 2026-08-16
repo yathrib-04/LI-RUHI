@@ -34,9 +34,10 @@ function useDay(date: string) {
   const change = useCallback((c: Change) => {
     saving.current++
     setDay((d) => (d?.date === date ? c(d) : d))
-    saveDay(date, c).then(() => setFailed(false), () => setFailed(true))
-  }, [date])
-  const reload = useCallback(() => setRound((n) => n + 1), [])
+    saveDay(date, c).then(() => setFailed(false), () => setFailed(true)).finally(() => {
+      if (!--saving.current) reload()
+    })
+  }, [date, reload])
   return { day: day?.date === date ? day : null, change, failed, reload }
 }
 
