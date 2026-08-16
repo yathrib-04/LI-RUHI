@@ -71,7 +71,7 @@ const cardsFor = (route: Route) => CARDS.filter((c) => !route.date || !c.list)
 
 function Cards({ route, day, open }: Pick<PageProps, 'route' | 'day' | 'open'>) {
   const t = useText()
-  const todos = useLiveQuery(() => db.todos.toArray()) ?? []
+  const todos = useLiveQuery(allTodos) ?? []
   return (
     <main className="cards">
       {cardsFor(route).map((c) => (
