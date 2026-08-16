@@ -21,6 +21,9 @@ export function SettingsScreen({ dark, setDark, language, setLanguage }: Setting
         <p className="hint left">{t.signOutHint}</p>
         <button className="button solid" onClick={() => {
           setNote(t.oneMoment)
+          leave().catch(() => setNote(t.noInternet))
+        }}>{t.signOut}</button>
+        <p className="ask" role="status">{note}</p>
       </section>
     </>
   )
