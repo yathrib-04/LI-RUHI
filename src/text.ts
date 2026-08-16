@@ -213,7 +213,8 @@ const am: Text = {
   openInBrowser: (site) => `በዚህ መተግበሪያ ውስጥ በGoogle መግባት አይቻልም። እባክዎ ${site} በChrome ወይም በSafari ይክፈቱ።`,
   account: 'መለያ',
   signOut: 'ውጣ',
-  signOutHint: 'ገጾችዎ በዚህ ስልክ ላይ ይቆያሉ፣ እንደገና ሲገቡ ይከፈታሉ።',
+  signOutHint: 'ሲወጡ ገጾችዎ ከዚህ መሣሪያ ላይ ይነሳሉ፣ ማስታወሻውም ይቆማል። በመለያዎ ውስጥ ግን ይቆያሉ።',
+  allSaved: 'ሁሉም በመለያዎ ውስጥ ተቀምጧል። ለመክፈት ከማንኛውም ስልክ ወይም ኮምፒውተር ይግቡ።',
 
   saveBackup: 'መጠባበቂያ አስቀምጥ',
   myFile: 'የመጠባበቂያ ፋይሌ',
