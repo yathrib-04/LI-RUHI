@@ -20,6 +20,9 @@ function useDay(date: string) {
   const [day, setDay] = useState<Day | null>(null)
   const [failed, setFailed] = useState(false)
   const [round, setRound] = useState(0)
+  const saving = useRef(0)
+  const reload = useCallback(() => setRound((n) => n + 1), [])
+  useEffect(() => onArrived(reload), [reload])
   useEffect(() => {
     let current = true
     loadDay(date).then((d) => current && setDay(d), () => setFailed(true))
