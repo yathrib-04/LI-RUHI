@@ -25,7 +25,10 @@ function useDay(date: string) {
   useEffect(() => onArrived(reload), [reload])
   useEffect(() => {
     let current = true
-    loadDay(date).then((d) => current && setDay(d), () => setFailed(true))
+    loadDay(date).then((d) => {
+      // While words are still being saved, what was read is already old. It is read again after.
+      if (current && !saving.current) setDay(d)
+    }, () => setFailed(true))
     return () => { current = false }
   }, [date, round])
   const change = useCallback((c: Change) => {
