@@ -17,6 +17,7 @@ export function SettingsScreen({ dark, setDark, language, setLanguage }: Setting
       <section>
         <h3>{t.account}</h3>
         <p>{account?.email}</p>
+        <p className="ask">{saved === undefined ? '' : saved ? t.allSaved : t.notAllSaved}</p>
         <p className="hint left">{t.signOutHint}</p>
         <button className="button solid" onClick={() => signOut().catch(() => setFailed(true))}>{t.signOut}</button>
         {failed && <p className="ask" role="status">{t.noInternet}</p>}
