@@ -162,6 +162,7 @@ export function App() {
     ]
     return (
       <>
+        {ready === false && <p className="quiet" role="status">{navigator.onLine ? t.pagesComing : t.pagesLater}</p>}
         <Cards route={route} day={day} open={open} />
         <footer>
           {links.map(([to, name]) => (
