@@ -29,3 +29,8 @@ const en = {
   prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
   columns: { qabliya: 'Qabliya', badiya: 'Ba’diya', khushoo: 'Khushoo', ontime: 'On time' },
 
+  from: 'From', to: 'To', juz: 'Juz', surah: 'Surah', verse: 'Verse',
+  ayah: 'Do not despair of the mercy of Allah',
+  ayahSource: 'From Qur’an 39:53',
+  myReflection: 'My reflection',
+
