@@ -80,3 +80,5 @@ const en = {
   blocked: 'Notifications are not allowed for Li Ruhi yet. You can allow them in your phone’s settings.',
   noReminder: 'Reminders do not work in this browser.',
 
+  darkMode: 'Dark mode',
+
