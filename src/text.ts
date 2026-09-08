@@ -106,3 +106,5 @@ const en = {
   open: 'Open',
 }
 
+export type Text = typeof en
+
