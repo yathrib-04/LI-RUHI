@@ -149,3 +149,13 @@ const am: Text = {
   },
   circleLabel: (month, n) => `${month}፦ ${num(n)} አዝካር`,
 
+  habits: {
+    tahajjud: 'ተሀጁድ', morning: 'የጠዋት አዝካር', evening: 'የማታ አዝካር',
+    quran: 'ቁርኣን', dua: 'ዱዓ', sadaqah: 'ሶደቃ',
+  },
+  kinds: { birr: 'ብር', melkam: 'መልካም ነገር', helping: 'ሰው መርዳት', own: 'የራሴ' },
+  whatKindToday: 'ዛሬ ምን ዓይነት?', whatKindThatDay: 'በዚያ ቀን ምን ዓይነት?',
+  howManyBirr: 'ስንት ብር?',
+  whatDidYouDo: 'ምን አደረጉ?',
+  thisMonthBirr: (n) => `በዚህ ወር፦ ${num(n)} ብር`,
+
