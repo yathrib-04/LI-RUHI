@@ -131,3 +131,6 @@ const am: Text = {
   notSaved: 'ይህ በስልክዎ ላይ ሊቀመጥ አልቻለም።',
   quietDay: 'ጸጥ ያለ ቀን። ከፈለጉ አሁንም በዚህ ገጽ ላይ መጻፍ ይችላሉ።',
 
+  prayers: { fajr: 'ፈጅር', dhuhr: 'ዙህር', asr: 'ዐስር', maghrib: 'መግሪብ', isha: 'ዒሻ' },
+  columns: { qabliya: 'ቀብሊያ', badiya: 'በዕዲያ', khushoo: 'ኹሹዕ', ontime: 'በሰዓቱ' },
+
