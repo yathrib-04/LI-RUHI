@@ -134,3 +134,8 @@ const am: Text = {
   prayers: { fajr: 'ፈጅር', dhuhr: 'ዙህር', asr: 'ዐስር', maghrib: 'መግሪብ', isha: 'ዒሻ' },
   columns: { qabliya: 'ቀብሊያ', badiya: 'በዕዲያ', khushoo: 'ኹሹዕ', ontime: 'በሰዓቱ' },
 
+  from: 'ከ', to: 'እስከ', juz: 'ጁዝ', surah: 'ሱራ', verse: 'አንቀጽ',
+  ayah: 'ከአላህ እዝነት ተስፋ አትቁረጡ',
+  ayahSource: 'ከቁርኣን 39:53',
+  myReflection: 'የእኔ ማስተንተን',
+
