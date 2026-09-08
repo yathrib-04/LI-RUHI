@@ -54,3 +54,7 @@ const en = {
   whatDidYouDo: 'What did you do?',
   thisMonthBirr: (n: number) => `This month: ${num(n)} birr`,
 
+  iRead: 'I read 10 pages', stoppedAt: 'I stopped at page',
+  thankful: 'Today I thank Allah for',
+  newTask: 'New task', askAllah: 'What I want to ask Allah',
+
