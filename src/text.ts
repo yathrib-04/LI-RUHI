@@ -114,3 +114,14 @@ const am: Text = {
   weekdays: ['እሑድ', 'ሰኞ', 'ማክሰኞ', 'ረቡዕ', 'ሐሙስ', 'ዓርብ', 'ቅዳሜ'],
   shortDays: ['እሑድ', 'ሰኞ', 'ማክሰ', 'ረቡዕ', 'ሐሙስ', 'ዓርብ', 'ቅዳሜ'],
 
+  cards: {
+    prayer: 'ሶላት', quran: 'ቁርኣን', azkar: 'አዝካር', habits: 'የሱና ልማዶች',
+    book: 'መጽሐፍ', grateful: 'አመስጋኝ ልብ', todo: 'የሚሠሩ', dua: 'ዱዓ',
+  },
+  outOf: (n, total) => `ከ${num(total)} ውስጥ ${num(n)}`,
+  readAndReflect: 'ንባብና ማስተንተን',
+  tenPages: '10 ገጽ',
+  writeALittle: 'ትንሽ መጻፍ',
+  addATask: 'ሥራ መጨመር',
+  myWishes: 'ምኞቶቼ',
+
