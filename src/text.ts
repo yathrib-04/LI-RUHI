@@ -139,3 +139,13 @@ const am: Text = {
   ayahSource: 'ከቁርኣን 39:53',
   myReflection: 'የእኔ ማስተንተን',
 
+  todayAzkar: (n) => `ዛሬ፦ ከ1,000 ውስጥ ${num(n)}`,
+  thatDayAzkar: (n) => `በዚህ ቀን፦ ከ1,000 ውስጥ ${num(n)}`,
+  tapAfter: 'በየ100 ካሉ በኋላ ይንኩ',
+  azkar: {
+    subhanallah: 'ሱብሓነላህ', alhamdulillah: 'አልሐምዱሊላህ', allahuakbar: 'አላሁ አክበር',
+    lailaha: 'ላ ኢላሃ ኢለላህ', astaghfirullah: 'አስተግፊሩላህ', salawat: 'ሶለዋት',
+    bihamdihi: 'ሱብሓነላሂ ወቢሐምዲሂ', lahawla: 'ላ ሐውለ ወላ ቁወተ ኢላ ቢላህ',
+  },
+  circleLabel: (month, n) => `${month}፦ ${num(n)} አዝካር`,
+
