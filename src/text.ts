@@ -44,3 +44,13 @@ const en = {
   },
   circleLabel: (month: string, n: number) => `${month}: ${num(n)} azkar`,
 
+  habits: {
+    tahajjud: 'Tahajjud', morning: 'Morning azkar', evening: 'Evening azkar',
+    quran: 'Qur’an', dua: 'Dua', sadaqah: 'Sadaqah',
+  },
+  kinds: { birr: 'Birr', melkam: 'Melkam neger', helping: 'Helping someone', own: 'My own' },
+  whatKindToday: 'What kind today?', whatKindThatDay: 'What kind that day?',
+  howManyBirr: 'How many birr?',
+  whatDidYouDo: 'What did you do?',
+  thisMonthBirr: (n: number) => `This month: ${num(n)} birr`,
+
