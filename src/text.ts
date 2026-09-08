@@ -69,3 +69,14 @@ const en = {
     birr: 'Sadaqah in birr',
   },
 
+  dailyReminder: 'Daily reminder', reminder: 'Reminder',
+  remindMe: 'Remind me every day at 21:10',
+  reminderWords: 'Time to tick your day',
+  reminderHint: 'Addis Ababa time. It also comes when the app is closed.',
+  sendTest: 'Send me a test',
+  testComing: 'It comes in 10 seconds. You can close the app now.',
+  oneMoment: 'One moment',
+  noInternet: 'That did not work. Please check your internet and try again.',
+  blocked: 'Notifications are not allowed for Li Ruhi yet. You can allow them in your phone’s settings.',
+  noReminder: 'Reminders do not work in this browser.',
+
