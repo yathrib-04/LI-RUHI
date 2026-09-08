@@ -82,3 +82,15 @@ const en = {
 
   darkMode: 'Dark mode',
 
+  saveBackup: 'Save backup',
+  myFile: 'My backup file',
+  fileHint: 'Everything you wrote, in one file. It is not locked, so keep it somewhere private.',
+  export: 'Save a file', import: 'Open a file',
+  found: (days: number, todos: number, duas: number) =>
+    `This backup has ${some(days, 'day')}, ${some(todos, 'task')} and ${some(duas, 'dua')}.`,
+  mergeHint: 'If a day is in both, the page from the backup is kept. Nothing else is removed.',
+  bringIn: 'Bring it in', cancel: 'Cancel',
+  broughtIn: 'Done. Your pages are back.',
+  notOurs: 'This is not a Li Ruhi backup file.',
+  newer: 'This file is from a newer Li Ruhi. Please update the app first.',
+  failed: 'That did not work. Nothing was changed.',
