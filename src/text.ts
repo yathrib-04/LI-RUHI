@@ -58,3 +58,14 @@ const en = {
   thankful: 'Today I thank Allah for',
   newTask: 'New task', askAllah: 'What I want to ask Allah',
 
+  calendar: 'Calendar', sevenDays: '7 days', totals: 'Totals', backup: 'Backup', settings: 'Settings',
+  calendarHint: 'Tap a day to open its page. Quiet days are part of the path too.',
+  weekHint: 'Tap a day to open its page. Every new day is a clean page.',
+  month: 'Month', year: 'Year',
+  nothingYet: 'Nothing here yet, and that is fine.',
+  totalRows: {
+    days: 'Days I wrote', prayers: 'Prayer ticks', azkar: 'Azkar', habits: 'Sunnah habits',
+    quran: 'Days with Qur’an', book: 'Days I read 10 pages', grateful: 'Days I gave thanks',
+    birr: 'Sadaqah in birr',
+  },
+
