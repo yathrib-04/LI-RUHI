@@ -94,3 +94,15 @@ const en = {
   notOurs: 'This is not a Li Ruhi backup file.',
   newer: 'This file is from a newer Li Ruhi. Please update the app first.',
   failed: 'That did not work. Nothing was changed.',
+  folder: 'Save by itself',
+  folderHint: 'Choose a folder on this phone. Li Ruhi keeps a fresh file there each time you write.',
+  chooseFolder: 'Choose a folder', otherFolder: 'Choose another folder',
+  folderSaved: (when: string) => `Last saved ${when}`,
+  folderAsks: 'Your phone asks for permission again before it can save.',
+  allowSaving: 'Allow saving',
+  copies: 'Copies in the app',
+  copiesHint: 'A copy is kept each day you open the app. They help after a mistake, but not if the phone is lost.',
+  noCopies: 'The first copy comes tomorrow.',
+  open: 'Open',
+}
+
