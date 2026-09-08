@@ -159,3 +159,7 @@ const am: Text = {
   whatDidYouDo: 'ምን አደረጉ?',
   thisMonthBirr: (n) => `በዚህ ወር፦ ${num(n)} ብር`,
 
+  iRead: '10 ገጽ አንብቤያለሁ', stoppedAt: 'ያቆምኩበት ገጽ',
+  thankful: 'ዛሬ አላህን የማመሰግንበት',
+  newTask: 'አዲስ ሥራ', askAllah: 'አላህን የምጠይቀው',
+
