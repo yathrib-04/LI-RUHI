@@ -125,3 +125,9 @@ const am: Text = {
   addATask: 'ሥራ መጨመር',
   myWishes: 'ምኞቶቼ',
 
+  back: 'ተመለስ', allCards: 'ሁሉም ካርዶች', previous: 'ያለፈው', next: 'ቀጣይ', add: 'ጨምር',
+  remove: (what) => `አስወግድ፦ ${what}`,
+  welcomeBack: 'እንኳን ደህና ተመለሱ',
+  notSaved: 'ይህ በስልክዎ ላይ ሊቀመጥ አልቻለም።',
+  quietDay: 'ጸጥ ያለ ቀን። ከፈለጉ አሁንም በዚህ ገጽ ላይ መጻፍ ይችላሉ።',
+
