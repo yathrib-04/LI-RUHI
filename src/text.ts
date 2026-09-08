@@ -34,3 +34,13 @@ const en = {
   ayahSource: 'From Qur’an 39:53',
   myReflection: 'My reflection',
 
+  todayAzkar: (n: number) => `Today: ${num(n)} of 1,000`,
+  thatDayAzkar: (n: number) => `This day: ${num(n)} of 1,000`,
+  tapAfter: 'Tap after each 100',
+  azkar: {
+    subhanallah: 'SubhanAllah', alhamdulillah: 'Alhamdulillah', allahuakbar: 'Allahu Akbar',
+    lailaha: 'La ilaha illallah', astaghfirullah: 'Astaghfirullah', salawat: 'Salawat',
+    bihamdihi: 'SubhanAllahi wa bihamdihi', lahawla: 'La hawla wa la quwwata illa billah',
+  },
+  circleLabel: (month: string, n: number) => `${month}: ${num(n)} azkar`,
+
