@@ -163,3 +163,14 @@ const am: Text = {
   thankful: 'ዛሬ አላህን የማመሰግንበት',
   newTask: 'አዲስ ሥራ', askAllah: 'አላህን የምጠይቀው',
 
+  calendar: 'ቀን መቁጠሪያ', sevenDays: '7 ቀናት', totals: 'ድምር', backup: 'መጠባበቂያ', settings: 'ቅንብሮች',
+  calendarHint: 'ገጹን ለመክፈት ቀኑን ይንኩ። ጸጥ ያሉ ቀናትም የጉዞው አካል ናቸው።',
+  weekHint: 'ገጹን ለመክፈት ቀኑን ይንኩ። እያንዳንዱ ቀን አዲስ ገጽ ነው።',
+  month: 'ወር', year: 'ዓመት',
+  nothingYet: 'እስካሁን ምንም የለም፣ ችግር የለውም።',
+  totalRows: {
+    days: 'የጻፍኩባቸው ቀናት', prayers: 'የሶላት ምልክቶች', azkar: 'አዝካር', habits: 'የሱና ልማዶች',
+    quran: 'ቁርኣን ያነበብኩባቸው ቀናት', book: '10 ገጽ ያነበብኩባቸው ቀናት', grateful: 'ያመሰገንኩባቸው ቀናት',
+    birr: 'ሶደቃ በብር',
+  },
+
