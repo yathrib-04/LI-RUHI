@@ -63,3 +63,5 @@ export const pictures = {
   ),
 } satisfies Record<string, ReactNode>
 
+export type CardId = keyof typeof pictures
+
