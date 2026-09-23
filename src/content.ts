@@ -62,3 +62,16 @@ export function totalsOf(days: Day[]): Record<keyof Text['totalRows'], number> {
   }
 }
 
+/** The small line under each card's name. */
+export function status(id: CardId, day: Day, todos: { done: boolean }[], t: Text): string {
+  switch (id) {
+    case 'prayer': return t.outOf(prayerTicks(day), 16)
+    case 'quran': return t.readAndReflect
+    case 'azkar': return t.outOf(azkarTotal(day), 1000)
+    case 'habits': return t.outOf(habitTicks(day), HABITS.length)
+    case 'book': return t.tenPages
+    case 'grateful': return t.writeALittle
+    case 'todo': return todos.length ? t.outOf(todos.filter((x) => x.done).length, todos.length) : t.addATask
+    case 'dua': return t.myWishes
+  }
+}
