@@ -185,3 +185,5 @@ const am: Text = {
   blocked: 'ለLi Ruhi ማሳወቂያ ገና አልተፈቀደም። በስልክዎ ቅንብሮች ውስጥ መፍቀድ ይችላሉ።',
   noReminder: 'በዚህ አሳሽ ላይ ማስታወሻ አይሠራም።',
 
+  darkMode: 'ጨለማ ገጽታ',
+
