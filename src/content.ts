@@ -49,3 +49,7 @@ export const didQuran = ({ quran: { from, to, reflection } }: Day) =>
 export const didBook = ({ book }: Day) => book.read || !!book.page
 export const didThank = (day: Day) => !!day.grateful.trim()
 
+/** True if anything at all was written or ticked that day. */
+export const isWritten = (day: Day) =>
+  prayerTicks(day) + habitTicks(day) + azkarTotal(day) > 0 || didQuran(day) || didBook(day) || didThank(day)
+
