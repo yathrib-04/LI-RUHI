@@ -41,3 +41,11 @@ export const SADAQAH = ['birr', 'melkam', 'helping', 'own'] as const
 
 const ticked = (ticks: Record<string, boolean>) => Object.values(ticks).filter(Boolean).length
 
+export const prayerTicks = (day: Day) => ticked(day.prayer)
+export const habitTicks = (day: Day) => ticked(day.habits)
+export const azkarTotal = (day: Day) => Object.values(day.azkar).reduce((a, b) => a + b, 0)
+export const didQuran = ({ quran: { from, to, reflection } }: Day) =>
+  [...Object.values(from), ...Object.values(to), reflection].some((s) => s.trim())
+export const didBook = ({ book }: Day) => book.read || !!book.page
+export const didThank = (day: Day) => !!day.grateful.trim()
+
