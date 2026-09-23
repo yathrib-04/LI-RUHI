@@ -211,3 +211,6 @@ const am: Text = {
   open: 'ክፈት',
 }
 
+export const LANGUAGES = { en, am }
+export type Language = keyof typeof LANGUAGES
+
