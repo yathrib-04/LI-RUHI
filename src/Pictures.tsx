@@ -47,3 +47,19 @@ export const pictures = {
       <path {...line} stroke={white} strokeWidth="2.2" d="M31.5 24.5Q32 17 39.5 16" />
     </>
   ),
+  todo: (
+    <>
+      <path fill={white} d="M25 5H74V55H25Z" />
+      <path {...line} stroke={deep} strokeWidth="2.2" d="M31 17.5 34.5 21 38.5 15M31 29.5 34.5 33 38.5 27" />
+      <path {...line} stroke={ink} strokeWidth="2.2" d="M42.5 18H64.5M42.5 30H64.5M42.5 42H59" />
+    </>
+  ),
+  dua: (
+    <>
+      <path fill={gold} d="M17.5 9.5H81V52.5H17.5Z" />
+      <path fill={pale} d="M18 10H80.5L49.2 33.5Z" />
+      <circle fill={accent} cx="49.2" cy="31.7" r="5.7" />
+    </>
+  ),
+} satisfies Record<string, ReactNode>
+
