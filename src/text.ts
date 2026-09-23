@@ -187,3 +187,15 @@ const am: Text = {
 
   darkMode: 'ጨለማ ገጽታ',
 
+  saveBackup: 'መጠባበቂያ አስቀምጥ',
+  myFile: 'የመጠባበቂያ ፋይሌ',
+  fileHint: 'የጻፉት ሁሉ በአንድ ፋይል። ፋይሉ አልተቆለፈም፣ ስለዚህ በግል ቦታ ያስቀምጡት።',
+  export: 'ፋይል አስቀምጥ', import: 'ፋይል ክፈት',
+  found: (days, todos, duas) =>
+    `ይህ መጠባበቂያ ${num(days)} ቀናት፣ ${num(todos)} ሥራዎች እና ${num(duas)} ዱዓዎች አሉት።`,
+  mergeHint: 'አንድ ቀን በሁለቱም ካለ፣ የመጠባበቂያው ገጽ ይቀመጣል። ሌላ ምንም አይጠፋም።',
+  bringIn: 'አስገባ', cancel: 'ይቅር',
+  broughtIn: 'ተጠናቋል። ገጾችዎ ተመልሰዋል።',
+  notOurs: 'ይህ የLi Ruhi መጠባበቂያ ፋይል አይደለም።',
+  newer: 'ይህ ፋይል ከአዲስ Li Ruhi የመጣ ነው። እባክዎ መጀመሪያ መተግበሪያውን ያድሱ።',
+  failed: 'አልተሳካም። ምንም አልተቀየረም።',
