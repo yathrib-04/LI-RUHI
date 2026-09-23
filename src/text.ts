@@ -214,3 +214,5 @@ const am: Text = {
 export const LANGUAGES = { en, am }
 export type Language = keyof typeof LANGUAGES
 
+export const TextContext = createContext<Text>(en)
+export const useText = () => useContext(TextContext)
