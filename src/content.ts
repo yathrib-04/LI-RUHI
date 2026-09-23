@@ -39,3 +39,5 @@ export const AZKAR = [
 export const HABITS = ['tahajjud', 'morning', 'evening', 'quran', 'dua', 'sadaqah'] as const
 export const SADAQAH = ['birr', 'melkam', 'helping', 'own'] as const
 
+const ticked = (ticks: Record<string, boolean>) => Object.values(ticks).filter(Boolean).length
+
