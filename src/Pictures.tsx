@@ -19,3 +19,18 @@ export const pictures = {
       <path {...line} stroke={white} strokeWidth="2" d="M49.5 16V53M23.5 24Q33 21 42 25.5M23.5 33Q33 30 42 35M57 25.5Q66 21 75.5 24M57 35Q66 30 75.5 33" />
     </>
   ),
+  azkar: (
+    <>
+      <path {...line} strokeLinecap="butt" stroke={string} strokeWidth="2.5" d="M49.5 45V56.5" />
+      {Array.from({ length: 12 }, (_, i) => {
+        const a = (i * Math.PI) / 6
+        return <circle key={i} fill={deep} r="3.4" cx={49.5 + 18 * Math.sin(a)} cy={26 - 18 * Math.cos(a)} />
+      })}
+    </>
+  ),
+  habits: (
+    <>
+      <path fill={gold} d="M27 28C38 28 48 34 49 45 37 45 28 38 27 28ZM71.5 28C60 28 50 34 49 45 61 45 70.5 38 71.5 28ZM27 9.5C38 9.5 48 15.5 49 26.5 37 26.5 28 19.5 27 9.5ZM71.5 9.5C60 9.5 50 15.5 49 26.5 61 26.5 70.5 19.5 71.5 9.5Z" />
+      <path {...line} stroke={accent} strokeWidth="2.5" d="M49 10V56" />
+    </>
+  ),
