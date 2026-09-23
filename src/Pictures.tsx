@@ -65,3 +65,6 @@ export const pictures = {
 
 export type CardId = keyof typeof pictures
 
+export function Picture({ of }: { of: CardId }) {
+  return <svg className="picture" viewBox="0 0 100 60" aria-hidden="true">{pictures[of]}</svg>
+}
