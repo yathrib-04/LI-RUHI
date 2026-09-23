@@ -53,3 +53,12 @@ export const didThank = (day: Day) => !!day.grateful.trim()
 export const isWritten = (day: Day) =>
   prayerTicks(day) + habitTicks(day) + azkarTotal(day) > 0 || didQuran(day) || didBook(day) || didThank(day)
 
+export function totalsOf(days: Day[]): Record<keyof Text['totalRows'], number> {
+  const sum = (f: (d: Day) => number | boolean) => days.reduce((n, d) => n + Number(f(d)), 0)
+  return {
+    days: sum(isWritten), prayers: sum(prayerTicks), azkar: sum(azkarTotal), habits: sum(habitTicks),
+    quran: sum((d) => didQuran(d) || !!d.habits.quran), book: sum((d) => d.book.read),
+    grateful: sum(didThank), birr: sum(birrOf),
+  }
+}
+
