@@ -34,3 +34,16 @@ export const pictures = {
       <path {...line} stroke={accent} strokeWidth="2.5" d="M49 10V56" />
     </>
   ),
+  book: (
+    <>
+      <path fill={gold} d="M23 18H68V29H23ZM21 43H77.5V54.5H21Z" />
+      <path fill={accent} d="M27 30H74V42H27Z" />
+      <path stroke={pale} strokeWidth="2" d="M33 18V29M62 43V54.5" />
+    </>
+  ),
+  grateful: (
+    <>
+      <path fill={deep} d="M49.5 54C36 47 23 36 23 23 23 13 30 7.5 37 7.5 43 7.5 48 11 49.5 17 51 11 56 7.5 61.5 7.5 69 7.5 75.5 13 75.5 23 75.5 36 62 47 49.5 54Z" />
+      <path {...line} stroke={white} strokeWidth="2.2" d="M31.5 24.5Q32 17 39.5 16" />
+    </>
+  ),
