@@ -18,3 +18,24 @@ export const CARDS: { id: CardId; soft?: boolean; nav?: boolean; list?: boolean 
 ]
 export const isCard = (id: string): id is CardId => CARDS.some((c) => c.id === id)
 
+export const PRAYER_COLUMNS = ['qabliya', 'badiya', 'khushoo', 'ontime'] as const
+export const PRAYERS = [
+  { id: 'fajr', without: 'badiya' },
+  { id: 'dhuhr', without: '' },
+  { id: 'asr', without: 'badiya' },
+  { id: 'maghrib', without: 'qabliya' },
+  { id: 'isha', without: 'qabliya' },
+] as const
+export const AZKAR = [
+  { id: 'subhanallah', target: 100 },
+  { id: 'alhamdulillah', target: 100 },
+  { id: 'allahuakbar', target: 100 },
+  { id: 'lailaha', target: 100 },
+  { id: 'astaghfirullah', target: 200 },
+  { id: 'salawat', target: 200 },
+  { id: 'bihamdihi', target: 100 },
+  { id: 'lahawla', target: 100 },
+] as const
+export const HABITS = ['tahajjud', 'morning', 'evening', 'quran', 'dua', 'sadaqah'] as const
+export const SADAQAH = ['birr', 'melkam', 'helping', 'own'] as const
+
