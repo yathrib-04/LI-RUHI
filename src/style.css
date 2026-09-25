@@ -105,3 +105,11 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .lines.eight { height: auto; min-height: 272px; margin-top: 8px; }
 .ask { display: block; margin-top: 14px; }
 
+/* Prayer */
+.prayer { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--cell); text-align: center; }
+.prayer th { font: clamp(10.5px, 3.2vw, 13px)/1.3 var(--title); padding: 0; }
+.prayer td { padding: 0; }
+.prayer thead tr { height: 41px; }
+.prayer tbody tr { height: 54px; }
+.prayer tbody td { border-top: 2px solid var(--paper); }
+
