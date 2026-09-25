@@ -8,3 +8,15 @@
   --muted: #6F6453;
   --border: #5C5142;
   --on-accent: #FFFFFF;
+  /* Outline of Prayer, Sunnah Habits, Book and Dua on the home screen.
+     The screenshots show none; use var(--border) to draw it. */
+  --card-line: transparent;
+  --title: 'Cinzel', 'Abyssinica SIL', serif;
+  --hand: 'Architects Daughter', 'Abyssinica SIL', 'Amiri', cursive;
+  --pic-accent: #8C6D1F;
+  --pic-gold: #C9AC5B;
+  --pic-pale: #F3E9CB;
+  --pic-deep: #A8893A;
+  --pic-string: #5E470F;
+  --pic-ink: #5E470F;
+  --pic-white: #FFFFFF;
