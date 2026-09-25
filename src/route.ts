@@ -8,3 +8,6 @@ export interface Route {
   year?: boolean // Totals: the whole year
 }
 
+const HOME: Route = { screen: 'home' }
+const current = (): Route => (history.state?.route as Route | undefined) ?? HOME
+
