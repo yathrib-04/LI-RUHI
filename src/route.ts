@@ -24,3 +24,17 @@ export function useRoute() {
     return () => removeEventListener('popstate', onPop)
   }, [])
 
+  const go = (how: 'pushState' | 'replaceState') => (next: Route) => {
+    if (closing.current) return
+    history[how]({ route: next }, '')
+    setRoute(next)
+  }
+  const close = () => {
+    if (closing.current) return // a double tap must not go back twice
+    closing.current = true
+    setTimeout(() => { closing.current = false }, 1000)
+    history.back()
+  }
+  /** `open` goes one step deeper; `turn` changes the page in place. */
+  return { route, open: go('pushState'), turn: go('replaceState'), close }
+}
