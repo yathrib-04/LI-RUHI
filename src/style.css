@@ -145,3 +145,9 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .item .row { flex: 1; min-width: 0; border: 0; }
 .remove { width: 44px; margin-right: -10px; color: var(--muted); font-size: 22px; }
 
+/* Reminder */
+footer { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; color: var(--muted); }
+footer .button { padding: 8px 2px; font-size: 14px; }
+footer .asks { color: var(--accent); }
+.hint.left { text-align: left; margin-bottom: 14px; }
+
