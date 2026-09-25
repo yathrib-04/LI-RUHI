@@ -113,3 +113,9 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .prayer tbody tr { height: 54px; }
 .prayer tbody td { border-top: 2px solid var(--paper); }
 
+/* Qur'an */
+.places { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ayah { background: var(--cell); text-align: center; margin: 20px 0 14px; padding: 10px 8px 14px; }
+.ayah .arabic { font-size: 28px; line-height: 1.8; }
+.ayah .source { color: var(--muted); font-size: 14px; }
+
