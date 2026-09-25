@@ -6,3 +6,5 @@ import { birrOf, db, monthDays, type Change, type Day, type Place } from './db'
 import type { CardId } from './Pictures'
 import { useText } from './text'
 
+interface Props { day: Day; isToday: boolean; change: (c: Change) => void }
+
