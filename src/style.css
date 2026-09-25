@@ -119,3 +119,18 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .ayah .arabic { font-size: 28px; line-height: 1.8; }
 .ayah .source { color: var(--muted); font-size: 14px; }
 
+/* Azkar */
+.today-total, .hint { text-align: center; }
+.hint { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.zikr { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; text-align: left; }
+.count { color: var(--muted); white-space: nowrap; }
+.count.done { color: var(--accent); }
+.circle { display: block; width: 100%; margin-top: 18px; }
+.cell { fill: var(--cell); }
+.cell-done { fill: var(--accent); }
+.circle text { text-anchor: middle; }
+.day { font-size: 18px; fill: var(--muted); }
+.day.today { font-size: 24px; fill: var(--accent); }
+.month { font: 23px var(--title); fill: var(--text); }
+.total { font: 30px var(--title); fill: var(--accent); }
+
