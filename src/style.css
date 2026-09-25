@@ -151,3 +151,24 @@ footer .button { padding: 8px 2px; font-size: 14px; }
 footer .asks { color: var(--accent); }
 .hint.left { text-align: left; margin-bottom: 14px; }
 
+/* Past days */
+.button:disabled { opacity: .35; cursor: default; }
+.day-back { margin: -6px 0 8px; }
+.quiet { color: var(--muted); margin-bottom: 14px; }
+.period { text-align: center; margin-bottom: 12px; }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 14px; text-align: center; }
+.weekday { font: 12px/2 var(--title); color: var(--muted); }
+.date { height: 42px; }
+.date.written { background: var(--cell); }
+.date[aria-current] { outline: 1px solid var(--accent); outline-offset: -1px; color: var(--accent); }
+.date:focus-visible { outline: 2px solid var(--accent); }
+.date:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.week { margin-bottom: 14px; font-size: 14px; }
+.week tbody tr { height: 46px; cursor: pointer; }
+.week .picture { width: 100%; max-width: 50px; height: auto; vertical-align: middle; }
+.week th button { width: 100%; min-height: 44px; font: inherit; }
+.week-tick { width: 24px; height: 24px; vertical-align: middle; fill: none; stroke: var(--accent); stroke-width: 2.4; }
+.kinds.middle { justify-content: center; margin: 0 0 14px; }
+.total-row { justify-content: space-between; min-height: 44px; padding: 8px 0; }
+.total-row .number { color: var(--accent); white-space: nowrap; }
+
