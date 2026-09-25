@@ -48,3 +48,14 @@ h1, h2, h3 { font-family: var(--title); font-weight: 400; }
 h2:focus { outline: none; }
 .arabic { font-family: 'Amiri', serif; }
 
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+}
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+header h1 { font-size: 29px; line-height: 1.25; }
+header p { color: var(--muted); }
+header .welcome { color: var(--accent); }
+header .arabic { color: var(--accent); font-size: 36px; line-height: 1.4; }
+
