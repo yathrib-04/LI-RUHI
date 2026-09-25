@@ -138,3 +138,10 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .month-birr { color: var(--accent); margin-top: 10px; }
 
+/* To Do and Dua */
+.add { display: flex; gap: 8px; }
+.add .line { flex: 1; min-width: 0; }
+.item { display: flex; align-items: stretch; border-bottom: 1px dashed var(--border); }
+.item .row { flex: 1; min-width: 0; border: 0; }
+.remove { width: 44px; margin-right: -10px; color: var(--muted); font-size: 22px; }
+
