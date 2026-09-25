@@ -172,3 +172,7 @@ footer .asks { color: var(--accent); }
 .total-row { justify-content: space-between; min-height: 44px; padding: 8px 0; }
 .total-row .number { color: var(--accent); white-space: nowrap; }
 
+/* Backup */
+section { margin-top: 28px; }
+.found { border: 1px solid var(--border); padding: 14px; margin-top: 14px; }
+.item .button { flex: none; }
