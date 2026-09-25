@@ -134,3 +134,7 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .month { font: 23px var(--title); fill: var(--text); }
 .total { font: 30px var(--title); fill: var(--accent); }
 
+/* Sunnah Habits */
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.month-birr { color: var(--accent); margin-top: 10px; }
+
