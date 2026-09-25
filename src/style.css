@@ -20,3 +20,21 @@
   --pic-string: #5E470F;
   --pic-ink: #5E470F;
   --pic-white: #FFFFFF;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #1C1812;
+  --paper: #241F17;
+  --soft: #3A3120;
+  --cell: #3B3324;
+  --accent: #D0B566;
+  --text: #EFE6D2;
+  --muted: #B9AC92;
+  --border: #8A7C62;
+  --on-accent: #1C1812;
+  --pic-accent: #A98A3C;
+  --pic-deep: #C9AC5B;
+  --pic-string: #A98A3C;
+  --pic-white: #F6EFDD;
+}
+
