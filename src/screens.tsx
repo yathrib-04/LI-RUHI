@@ -8,3 +8,6 @@ import { useText } from './text'
 
 interface Props { day: Day; isToday: boolean; change: (c: Change) => void }
 
+const digits = (s: string) => s.replace(/\D/g, '')
+const amount = (s: string) => s.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1')
+
