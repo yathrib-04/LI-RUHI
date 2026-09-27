@@ -8,3 +8,6 @@ const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 
 /** A new browser of this person. `before` runs on the sign-in page. */
 async function device(person, before) {
   const c = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true })
+  await c.addCookies([{ name: 'person', value: person, url: GOOGLE }])
+  const p = await c.newPage()
+  p.setDefaultTimeout(12_000)
