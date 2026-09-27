@@ -19,3 +19,7 @@ ok('empty means the same', same({ a: { b: false }, c: '' }, {}) && same(undefine
 // Many random cases: no word of either side disappears, and both devices end up with the same page
 const pick = (n) => Math.floor(Math.random() * n), word = () => 'w' + Math.random().toString(36).slice(2, 7)
 let lost = 0, apart = 0
+for (let i = 0; i < 5000; i++) {
+  const base = Array.from({ length: pick(6) }, word), added = []
+  const write = () => { const w = [...base]; for (let k = 0; k <= pick(3); k++) { const x = word(); added.push(x); w.splice(pick(w.length + 1), 0, x) } return w.join(pick(2) ? ' ' : '\n') }
+  const b = base.join(' '), first = write(), second = write(), joined = mergeWords(b, second, first)
