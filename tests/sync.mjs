@@ -14,3 +14,7 @@ async function device(person, before) {
   p.on('pageerror', (e) => ok(`page error (${person})`, false, e.message))
   await p.goto(U)
   await p.waitForSelector('.google')
+  if (before) await before(p)
+  await signIn(p)
+  return p
+}
