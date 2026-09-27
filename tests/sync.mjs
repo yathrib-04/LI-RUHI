@@ -11,3 +11,6 @@ async function device(person, before) {
   await c.addCookies([{ name: 'person', value: person, url: GOOGLE }])
   const p = await c.newPage()
   p.setDefaultTimeout(12_000)
+  p.on('pageerror', (e) => ok(`page error (${person})`, false, e.message))
+  await p.goto(U)
+  await p.waitForSelector('.google')
