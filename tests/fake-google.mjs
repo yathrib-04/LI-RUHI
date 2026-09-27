@@ -1,4 +1,5 @@
 // Stands in for Google in the tests. /mode sets who signs in and what goes wrong.
+// A browser with a `person` cookie signs in as that person instead.
 import http from 'http'
 let mode={sub:'g-a',email:'Amina@example.com'};const codes=new Map(),b=o=>Buffer.from(JSON.stringify(o)).toString('base64url')
 http.createServer((q,r)=>{const u=new URL(q.url,'http://x');if(u.pathname==='/mode'){mode=JSON.parse(u.searchParams.get('m'));return r.end('ok')}
