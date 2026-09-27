@@ -5,3 +5,6 @@ const ok = (n, c, x = '') => console.log(`${c ? 'PASS' : 'FAIL'} ${n} ${c ? '' :
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' })
 const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 
+/** A new browser of this person. `before` runs on the sign-in page. */
+async function device(person, before) {
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true })
