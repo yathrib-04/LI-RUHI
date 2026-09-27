@@ -18,3 +18,6 @@ async function device(person, before) {
   await signIn(p)
   return p
 }
+async function signIn(p) { await p.locator('.google').click(); await p.waitForSelector('footer button >> nth=5') }
+const rows = (p, store) => p.evaluate((store) => new Promise(async (done, no) => {
+  const id = JSON.parse(localStorage.account).id, name = localStorage.owner === id ? 'li-ruhi' : `li-ruhi-${id}`
