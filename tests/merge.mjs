@@ -23,3 +23,7 @@ for (let i = 0; i < 5000; i++) {
   const base = Array.from({ length: pick(6) }, word), added = []
   const write = () => { const w = [...base]; for (let k = 0; k <= pick(3); k++) { const x = word(); added.push(x); w.splice(pick(w.length + 1), 0, x) } return w.join(pick(2) ? ' ' : '\n') }
   const b = base.join(' '), first = write(), second = write(), joined = mergeWords(b, second, first)
+  if (added.some((w) => !joined.includes(w)) || base.some((w) => !joined.includes(w))) lost++
+  if (merge(first, first, joined) !== joined) apart++
+}
+is('5,000 random pairs lose nothing', [lost, apart], [0, 0])
