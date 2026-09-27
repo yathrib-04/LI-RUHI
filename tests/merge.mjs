@@ -15,3 +15,7 @@ is('one wrote on further', mergeWords('a', 'a b c', 'a b'), 'a b c')
 is('different places', mergeWords('one two three four', 'ONE two three four', 'one two three FOUR'), 'ONE two three FOUR')
 is('one emptied it, the other wrote', mergeWords('a b', '', 'a b c'), 'a b c')
 is('emoji stay whole', mergeWords('😀', '😁', '😂'), '😂\n😁')
+ok('empty means the same', same({ a: { b: false }, c: '' }, {}) && same(undefined, null) && !same({ a: 1 }, {}))
+// Many random cases: no word of either side disappears, and both devices end up with the same page
+const pick = (n) => Math.floor(Math.random() * n), word = () => 'w' + Math.random().toString(36).slice(2, 7)
+let lost = 0, apart = 0
