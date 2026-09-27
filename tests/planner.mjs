@@ -8,6 +8,7 @@ const login = async (p) => { await p.goto(U); await p.locator('.google').click()
 const make = async (at = '2026-12-25T10:00', width = 390, stored = {}) => {
   const c = await b.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 1.5, acceptDownloads: true })
   await c.addInitScript((l) => { for (const k in l) if (!localStorage.getItem(k)) localStorage.setItem(k, l[k]) }, stored)
+  await c.addCookies([{ name: 'person', value: 'p' + Math.random().toString(36).slice(2), url: GOOGLE }]) // each browser is its own person
   const p = await c.newPage()
   p.on('pageerror', (e) => ok('page error', false, e.message))
   await p.clock.setFixedTime(new Date(at))
