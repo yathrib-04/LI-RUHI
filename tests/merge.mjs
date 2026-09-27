@@ -12,3 +12,6 @@ is('short answers are not joined', merge({ page: '1' }, { page: '20' }, { page: 
 is('an emptied short answer keeps the other', merge({ page: '1' }, { page: '' }, { page: '30' }).page, '30')
 is('both wrote on', mergeWords('I thank', 'I thank for sun', 'I thank for rain'), 'I thank for rain\nfor sun')
 is('one wrote on further', mergeWords('a', 'a b c', 'a b'), 'a b c')
+is('different places', mergeWords('one two three four', 'ONE two three four', 'one two three FOUR'), 'ONE two three FOUR')
+is('one emptied it, the other wrote', mergeWords('a b', '', 'a b c'), 'a b c')
+is('emoji stay whole', mergeWords('😀', '😁', '😂'), '😂\n😁')
