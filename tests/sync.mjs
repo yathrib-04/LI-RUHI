@@ -1,3 +1,7 @@
 // Pages in the account: two devices, no internet, lost answers, signing out, and what was written before accounts.
 import { chromium } from 'playwright-core'
 const [U, GOOGLE] = process.argv.slice(2)
+const ok = (n, c, x = '') => console.log(`${c ? 'PASS' : 'FAIL'} ${n} ${c ? '' : typeof x === 'string' ? x : JSON.stringify(x)}`)
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' })
+const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+
