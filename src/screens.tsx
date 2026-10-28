@@ -173,3 +173,16 @@ function Book({ day, change }: Props) {
   )
 }
 
+function Grateful({ day, change }: Props) {
+  const t = useText()
+  return (
+    <label className="ask">{t.thankful}
+      <textarea className="lines eight" value={day.grateful}
+        onChange={(e) => {
+          const grateful = e.target.value
+          change((d) => ({ ...d, grateful }))
+        }} />
+    </label>
+  )
+}
+
