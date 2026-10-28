@@ -11,3 +11,13 @@ interface Props { day: Day; isToday: boolean; change: (c: Change) => void }
 const digits = (s: string) => s.replace(/\D/g, '')
 const amount = (s: string) => s.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1')
 
+function Tick({ on, label, set }: { on: boolean; label: string; set: (on: boolean) => void }) {
+  return (
+    <button className="tick" role="checkbox" aria-checked={on} aria-label={label} onClick={() => set(!on)}>
+      <span className="ring">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 13.5 11.3 17.5 19 9.5" /></svg>
+      </span>
+    </button>
+  )
+}
+
