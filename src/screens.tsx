@@ -37,3 +37,25 @@ function Prayer({ day, change }: Props) {
       <thead>
         <tr><td />{PRAYER_COLUMNS.map((c) => <th key={c} scope="col">{t.columns[c]}</th>)}</tr>
       </thead>
+      <tbody>
+        {PRAYERS.map((p) => (
+          <tr key={p.id}>
+            <th scope="row">{t.prayers[p.id]}</th>
+            {PRAYER_COLUMNS.map((c) => {
+              const key = `${p.id}.${c}`
+              return (
+                <td key={c}>
+                  {p.without === c ? '–' : (
+                    <Tick on={!!day.prayer[key]} label={`${t.prayers[p.id]} ${t.columns[c]}`}
+                      set={(on) => change((d) => ({ ...d, prayer: { ...d.prayer, [key]: on } }))} />
+                  )}
+                </td>
+              )
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
