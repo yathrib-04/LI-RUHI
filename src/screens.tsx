@@ -246,3 +246,7 @@ function Dua() {
   )
 }
 
+export const SCREENS: Record<CardId, (props: Props) => ReactNode> = {
+  prayer: Prayer, quran: Quran, azkar: Azkar, habits: Habits,
+  book: Book, grateful: Grateful, todo: Todo, dua: Dua,
+}
