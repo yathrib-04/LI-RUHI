@@ -230,3 +230,19 @@ function Todo() {
   )
 }
 
+function Dua() {
+  const t = useText()
+  const duas = useLiveQuery(() => db.duas.toArray()) ?? []
+  return (
+    <>
+      <AddLine placeholder={t.askAllah} add={(text) => db.duas.add({ text })} />
+      {duas.map((d) => (
+        <div className="item" key={d.id}>
+          <div className="row" dir="auto">{d.text}</div>
+          <Remove what={d.text} onClick={() => void db.duas.delete(d.id)} />
+        </div>
+      ))}
+    </>
+  )
+}
+
