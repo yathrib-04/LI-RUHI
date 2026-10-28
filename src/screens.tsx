@@ -214,3 +214,19 @@ function Remove({ what, onClick }: { what: string; onClick: () => void }) {
   return <button className="remove" aria-label={t.remove(what)} onClick={onClick}>×</button>
 }
 
+function Todo() {
+  const t = useText()
+  const todos = useLiveQuery(() => db.todos.toArray()) ?? []
+  return (
+    <>
+      <AddLine placeholder={t.newTask} add={(text) => db.todos.add({ text, done: false })} />
+      {todos.map(({ id, text, done }) => (
+        <div className="item" key={id}>
+          <TickRow on={done} set={(on) => void db.todos.update(id, { done: on })}>{text}</TickRow>
+          <Remove what={text} onClick={() => void db.todos.delete(id)} />
+        </div>
+      ))}
+    </>
+  )
+}
+
