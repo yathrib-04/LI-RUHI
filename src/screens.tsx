@@ -146,3 +146,16 @@ function Habits({ day, isToday, change }: Props) {
               </label>
               <p className="month-birr">{t.thisMonthBirr(total)}</p>
             </>
+          )}
+          {kind === 'own' && (
+            <label className="ask">{t.whatDidYouDo}
+              <input className="line" autoComplete="off" value={own}
+                onChange={(e) => sadaqah({ own: e.target.value })} />
+            </label>
+          )}
+        </>
+      )}
+    </>
+  )
+}
+
