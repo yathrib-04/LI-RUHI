@@ -186,3 +186,6 @@ function Grateful({ day, change }: Props) {
   )
 }
 
+function AddLine({ placeholder, add }: { placeholder: string; add: (text: string) => Promise<unknown> }) {
+  const t = useText()
+  const [text, setText] = useState('')
