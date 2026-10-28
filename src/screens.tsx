@@ -116,3 +116,16 @@ function Azkar({ day, isToday, change }: Props) {
   )
 }
 
+function Habits({ day, isToday, change }: Props) {
+  const t = useText()
+  const month = useLiveQuery(() => monthDays(day.date), [day.date]) ?? []
+  const total = month.reduce((sum, d) => sum + birrOf(d), 0)
+  const { kind, birr, own } = day.sadaqah
+  const sadaqah = (part: Partial<Day['sadaqah']>) =>
+    change((d) => ({ ...d, sadaqah: { ...d.sadaqah, ...part } }))
+  return (
+    <>
+      {HABITS.map((id) => (
+        <TickRow key={id} on={!!day.habits[id]}
+          set={(on) => change((d) => ({ ...d, habits: { ...d.habits, [id]: on } }))}>{t.habits[id]}</TickRow>
+      ))}
