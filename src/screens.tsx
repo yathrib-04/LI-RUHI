@@ -159,3 +159,17 @@ function Habits({ day, isToday, change }: Props) {
   )
 }
 
+function Book({ day, change }: Props) {
+  const t = useText()
+  const book = (part: Partial<Day['book']>) => change((d) => ({ ...d, book: { ...d.book, ...part } }))
+  return (
+    <>
+      <TickRow on={day.book.read} set={(read) => book({ read })}>{t.iRead}</TickRow>
+      <label className="ask">{t.stoppedAt}
+        <input className="line" inputMode="numeric" autoComplete="off" value={day.book.page}
+          onChange={(e) => book({ page: digits(e.target.value) })} />
+      </label>
+    </>
+  )
+}
+
