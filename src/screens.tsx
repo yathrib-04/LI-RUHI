@@ -90,3 +90,10 @@ function Quran({ day, change }: Props) {
   )
 }
 
+function Azkar({ day, isToday, change }: Props) {
+  const t = useText()
+  const total = azkarTotal(day)
+  return (
+    <>
+      <p className="today-total">{isToday ? t.todayAzkar(total) : t.thatDayAzkar(total)}</p>
+      <p className="hint">{t.tapAfter}</p>
