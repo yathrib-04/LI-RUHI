@@ -21,3 +21,12 @@ function Tick({ on, label, set }: { on: boolean; label: string; set: (on: boolea
   )
 }
 
+export function TickRow({ on, set, children }: { on: boolean; set: (on: boolean) => void; children: string }) {
+  return (
+    <div className="row" onClick={() => set(!on)}>
+      <span onClick={(e) => e.stopPropagation()}><Tick on={on} label={children} set={set} /></span>
+      <span>{children}</span>
+    </div>
+  )
+}
+
