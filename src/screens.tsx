@@ -30,3 +30,10 @@ export function TickRow({ on, set, children }: { on: boolean; set: (on: boolean)
   )
 }
 
+function Prayer({ day, change }: Props) {
+  const t = useText()
+  return (
+    <table className="prayer">
+      <thead>
+        <tr><td />{PRAYER_COLUMNS.map((c) => <th key={c} scope="col">{t.columns[c]}</th>)}</tr>
+      </thead>
