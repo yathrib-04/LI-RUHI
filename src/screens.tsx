@@ -129,3 +129,20 @@ function Habits({ day, isToday, change }: Props) {
         <TickRow key={id} on={!!day.habits[id]}
           set={(on) => change((d) => ({ ...d, habits: { ...d.habits, [id]: on } }))}>{t.habits[id]}</TickRow>
       ))}
+      {day.habits.sadaqah && (
+        <>
+          <p className="ask">{isToday ? t.whatKindToday : t.whatKindThatDay}</p>
+          <div className="kinds">
+            {SADAQAH.map((s) => (
+              <button key={s} className={kind === s ? 'button solid' : 'button'}
+                aria-pressed={kind === s} onClick={() => sadaqah({ kind: s })}>{t.kinds[s]}</button>
+            ))}
+          </div>
+          {kind === 'birr' && (
+            <>
+              <label className="ask">{t.howManyBirr}
+                <input className="line" inputMode="decimal" autoComplete="off" value={birr}
+                  onChange={(e) => sadaqah({ birr: amount(e.target.value) })} />
+              </label>
+              <p className="month-birr">{t.thisMonthBirr(total)}</p>
+            </>
