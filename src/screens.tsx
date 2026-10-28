@@ -209,3 +209,8 @@ function AddLine({ placeholder, add }: { placeholder: string; add: (text: string
   )
 }
 
+function Remove({ what, onClick }: { what: string; onClick: () => void }) {
+  const t = useText()
+  return <button className="remove" aria-label={t.remove(what)} onClick={onClick}>×</button>
+}
+
