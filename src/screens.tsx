@@ -72,3 +72,21 @@ function Quran({ day, change }: Props) {
     )
     return <div><h3>{title}</h3>{field('juz', t.juz)}{field('surah', t.surah)}{field('verse', t.verse)}</div>
   }
+  return (
+    <>
+      <div className="places">{place('from', t.from)}{place('to', t.to)}</div>
+      <div className="ayah">
+        <p className="arabic" lang="ar" dir="rtl">لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ</p>
+        <p>{t.ayah}</p>
+        <p className="source">{t.ayahSource}</p>
+      </div>
+      <h3>{t.myReflection}</h3>
+      <textarea className="lines four" aria-label={t.myReflection} value={day.quran.reflection}
+        onChange={(e) => {
+          const reflection = e.target.value
+          change((d) => ({ ...d, quran: { ...d.quran, reflection } }))
+        }} />
+    </>
+  )
+}
+
