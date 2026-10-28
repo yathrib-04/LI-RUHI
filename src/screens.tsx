@@ -59,3 +59,16 @@ function Prayer({ day, change }: Props) {
   )
 }
 
+function Quran({ day, change }: Props) {
+  const t = useText()
+  const place = (side: 'from' | 'to', title: string) => {
+    const field = (key: keyof Place, name: string) => (
+      <input className="line" placeholder={name} aria-label={`${title} ${name}`} autoComplete="off"
+        inputMode={key === 'surah' ? 'text' : 'numeric'} value={day.quran[side][key]}
+        onChange={(e) => {
+          const value = key === 'surah' ? e.target.value : digits(e.target.value)
+          change((d) => ({ ...d, quran: { ...d.quran, [side]: { ...d.quran[side], [key]: value } } }))
+        }} />
+    )
+    return <div><h3>{title}</h3>{field('juz', t.juz)}{field('surah', t.surah)}{field('verse', t.verse)}</div>
+  }
