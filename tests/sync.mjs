@@ -28,3 +28,5 @@ const rows = (p, store) => p.evaluate((store) => new Promise(async (done, no) =>
 const nudge = (p) => p.evaluate(() => window.dispatchEvent(new Event('focus')))
 const until = async (n, test) => { for (let i = 0; i < 60; i++) { if (await test()) return true; await new Promise((r) => setTimeout(r, 150)) } ok(n, false, 'waited too long'); return false }
 const settled = async (p) => { await Promise.all([p.waitForResponse(/api\/sync/, { timeout: 3000 }).catch(() => {}), nudge(p)]); return until('saving finishes', async () => (await rows(p, 'meta')).some((m) => m.key === 'syncReady') && !(await rows(p, 'outbox')).length) }
+/** Both devices hear from the account until neither has anything new. */
+const meet = async (...all) => { for (let i = 0; i < 2; i++) for (const p of all) await settled(p); await new Promise((r) => setTimeout(r, 300)); for (const p of all) await settled(p) }
