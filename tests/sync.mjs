@@ -76,3 +76,6 @@ const parts = {
     await phone.getByRole('button', { name: 'Sign out' }).click(); await phone.getByText('That did not work').waitFor(); ok('no signing out before everything is saved', await phone.locator('.google').count() === 0); await home(phone)
     for (const p of [phone, laptop]) await p.context().setOffline(false)
     await meet(phone, laptop)
+    const [x, y] = [await page(phone), await page(laptop)]
+    eq('ticks of both are kept', [Object.keys(x.prayer).length, Object.keys(y.prayer).length], [3, 3])
+    ok('words of both are kept, the same everywhere', x.grateful === y.grateful && x.grateful.includes('For my mother') && x.grateful.includes('For the rain') && x.grateful.split('\n').length === 2, [x.grateful, y.grateful])
