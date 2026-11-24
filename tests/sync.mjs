@@ -33,3 +33,7 @@ const meet = async (...all) => { for (let i = 0; i < 2; i++) for (const p of all
 const card = (p, i) => p.locator('.card').nth(i), home = async (p) => { await p.goBack(); await p.waitForSelector('footer') }
 const inCard = async (p, i, action) => { await card(p, i).click(); await action(); await p.waitForTimeout(100); await home(p) }
 const tick = (p, n) => inCard(p, 0, () => p.getByRole('checkbox').nth(n).click())
+const write = (p, i, words) => inCard(p, i, () => p.locator('textarea').fill(words))
+const add = (p, i, words) => inCard(p, i, async () => { for (const w of words) { await p.locator('.add input').fill(w); await p.keyboard.press('Enter'); await p.getByText(w, { exact: true }).waitFor() } })
+const page = async (p) => (await rows(p, 'days')).find((d) => d.date === today)
+const names = async (p, store) => (await rows(p, store)).sort((x, y) => x.at - y.at).map((x) => x.text)
