@@ -56,3 +56,7 @@ const parts = {
       }
       open.onsuccess = () => { open.result.close(); done() }
     }), today))
+    ok('old pages stay after the update', await says(old, 0, '1 of 16') && await says(old, 6, '1 of 3'))
+    await settled(old)
+    const second = await device('older')
+    ok('old pages open on a second device', await says(second, 0, '1 of 16') && await says(second, 2, '200 of 1,000'))
