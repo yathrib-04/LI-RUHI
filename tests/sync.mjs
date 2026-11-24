@@ -90,3 +90,6 @@ const parts = {
     await tick(phone, 5); await settled(phone)
     const typing = box.pressSequentially('Bismillah, I am still writing here', { delay: 25 }); for (let i = 0; i < 5; i++) { await nudge(laptop); await laptop.waitForTimeout(150) } await typing
     ok('typing is not disturbed by what arrives', await box.inputValue() === 'Bismillah, I am still writing here', await box.inputValue())
+    // Faster than the storage can follow
+    const fast = Array.from({ length: 150 }, (_, i) => ' ' + i).join('')
+    const got = await box.evaluate(async (el, fast) => {
