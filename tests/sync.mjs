@@ -85,3 +85,5 @@ const parts = {
     await inCard(phone, 6, () => phone.getByRole('checkbox').first().click()); await inCard(laptop, 6, () => laptop.locator('.remove').first().click())
     for (const p of [phone, laptop]) await p.context().setOffline(false)
     await meet(phone, laptop); eq('removed stays removed', [await names(phone, 'todos'), await names(laptop, 'todos')], [['Pay rent'], ['Pay rent']])
+    // Typing while something arrives
+    await card(laptop, 1).click(); const box = laptop.locator('textarea'); await box.focus()
