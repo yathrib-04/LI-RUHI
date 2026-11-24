@@ -60,3 +60,7 @@ const parts = {
     await settled(old)
     const second = await device('older')
     ok('old pages open on a second device', await says(second, 0, '1 of 16') && await says(second, 2, '200 of 1,000'))
+    await settled(second)
+    eq('old lists open there in the same order', [await names(second, 'todos'), await names(second, 'duas'), (await rows(second, 'days')).length], [['one', 'two', 'three'], ['اللهم اغفر لي'], 2])
+  },
+
