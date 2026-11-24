@@ -54,3 +54,5 @@ const parts = {
         for (const text of ['one', 'two', 'three']) todos.put({ text, done: text === 'two' })
         duas.put({ text: 'اللهم اغفر لي' })
       }
+      open.onsuccess = () => { open.result.close(); done() }
+    }), today))
