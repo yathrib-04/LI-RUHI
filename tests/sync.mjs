@@ -87,3 +87,6 @@ const parts = {
     await meet(phone, laptop); eq('removed stays removed', [await names(phone, 'todos'), await names(laptop, 'todos')], [['Pay rent'], ['Pay rent']])
     // Typing while something arrives
     await card(laptop, 1).click(); const box = laptop.locator('textarea'); await box.focus()
+    await tick(phone, 5); await settled(phone)
+    const typing = box.pressSequentially('Bismillah, I am still writing here', { delay: 25 }); for (let i = 0; i < 5; i++) { await nudge(laptop); await laptop.waitForTimeout(150) } await typing
+    ok('typing is not disturbed by what arrives', await box.inputValue() === 'Bismillah, I am still writing here', await box.inputValue())
