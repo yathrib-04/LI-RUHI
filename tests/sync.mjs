@@ -41,3 +41,6 @@ const says = (p, i, words) => card(p, i).filter({ hasText: words }).waitFor().th
 const eq = (n, got, want) => ok(n, JSON.stringify(got) === JSON.stringify(want), got)
 const post = (p, body, path = '/api/sync') => p.evaluate(([body, path]) => fetch(path, { method: 'POST', body: JSON.stringify({ account: JSON.parse(localStorage.account).id, ...body }) }).then(async (r) => ({ status: r.status, body: r.ok ? await r.json() : null })), [body, path])
 
+const parts = {
+  // A phone with pages from the version that is live today (database 2), then a second device
+  async before() {
