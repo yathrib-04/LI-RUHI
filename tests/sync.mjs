@@ -68,3 +68,6 @@ const parts = {
     const [phone, laptop] = [await device('amina'), await device('amina')]
     await tick(phone, 0); await settled(phone); await nudge(laptop)
     ok('a tick on the phone shows on the laptop', await says(laptop, 0, '1 of 16'))
+    // Both without internet, on the same page
+    for (const p of [phone, laptop]) await p.context().setOffline(true)
+    await tick(phone, 1); await write(phone, 5, 'For my mother'); await add(phone, 6, ['Call home', 'Pay rent'])
