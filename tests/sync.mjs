@@ -37,3 +37,7 @@ const write = (p, i, words) => inCard(p, i, () => p.locator('textarea').fill(wor
 const add = (p, i, words) => inCard(p, i, async () => { for (const w of words) { await p.locator('.add input').fill(w); await p.keyboard.press('Enter'); await p.getByText(w, { exact: true }).waitFor() } })
 const page = async (p) => (await rows(p, 'days')).find((d) => d.date === today)
 const names = async (p, store) => (await rows(p, store)).sort((x, y) => x.at - y.at).map((x) => x.text)
+const says = (p, i, words) => card(p, i).filter({ hasText: words }).waitFor().then(() => true, () => false)
+const eq = (n, got, want) => ok(n, JSON.stringify(got) === JSON.stringify(want), got)
+const post = (p, body, path = '/api/sync') => p.evaluate(([body, path]) => fetch(path, { method: 'POST', body: JSON.stringify({ account: JSON.parse(localStorage.account).id, ...body }) }).then(async (r) => ({ status: r.status, body: r.ok ? await r.json() : null })), [body, path])
+
