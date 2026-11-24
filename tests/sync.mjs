@@ -46,3 +46,7 @@ const parts = {
   async before() {
     const old = await device('older', (p) => p.evaluate((today) => new Promise((done) => {
       const open = indexedDB.open('li-ruhi', 20)
+      open.onupgradeneeded = () => {
+        const d = open.result, place = { juz: '', surah: '', verse: '' }
+        const days = d.createObjectStore('days', { keyPath: 'date' }), todos = d.createObjectStore('todos', { keyPath: 'id', autoIncrement: true }), duas = d.createObjectStore('duas', { keyPath: 'id', autoIncrement: true })
+        d.createObjectStore('meta', { keyPath: 'key' }); d.createObjectStore('copies', { keyPath: 'at' })
