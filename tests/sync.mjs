@@ -93,3 +93,7 @@ const parts = {
     // Faster than the storage can follow
     const fast = Array.from({ length: 150 }, (_, i) => ' ' + i).join('')
     const got = await box.evaluate(async (el, fast) => {
+      const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set
+      for (const letter of fast) { set.call(el, el.value + letter); el.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((r) => setTimeout(r, Math.random() * 4)) }
+      return el.value
+    }, fast)
