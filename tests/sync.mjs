@@ -71,3 +71,6 @@ const parts = {
     // Both without internet, on the same page
     for (const p of [phone, laptop]) await p.context().setOffline(true)
     await tick(phone, 1); await write(phone, 5, 'For my mother'); await add(phone, 6, ['Call home', 'Pay rent'])
+    await tick(laptop, 2); await write(laptop, 5, 'For the rain'); await add(laptop, 7, ['Shifa for all'])
+    await phone.locator('footer button').nth(5).click(); await phone.getByText('Something is not in your account yet').waitFor(); ok('says when something is not saved yet', true)
+    await phone.getByRole('button', { name: 'Sign out' }).click(); await phone.getByText('That did not work').waitFor(); ok('no signing out before everything is saved', await phone.locator('.google').count() === 0); await home(phone)
