@@ -79,3 +79,6 @@ const parts = {
     const [x, y] = [await page(phone), await page(laptop)]
     eq('ticks of both are kept', [Object.keys(x.prayer).length, Object.keys(y.prayer).length], [3, 3])
     ok('words of both are kept, the same everywhere', x.grateful === y.grateful && x.grateful.includes('For my mother') && x.grateful.includes('For the rain') && x.grateful.split('\n').length === 2, [x.grateful, y.grateful])
+    ok('lists of both are kept', await says(laptop, 6, '0 of 2') && (await names(phone, 'duas')).length === 1)
+    // One ticks a task, the other removes it
+    for (const p of [phone, laptop]) await p.context().setOffline(true)
