@@ -97,3 +97,8 @@ const parts = {
       for (const letter of fast) { set.call(el, el.value + letter); el.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((r) => setTimeout(r, Math.random() * 4)) }
       return el.value
     }, fast)
+    ok('fast typing loses no letter', got.endsWith(fast), got.slice(-60)); await box.fill('Bismillah, I am still writing here')
+    await laptop.waitForTimeout(200); await home(laptop); ok('and it did arrive', await says(laptop, 0, '4 of 16')); await meet(phone, laptop)
+    ok('those words reach the phone', (await page(phone)).quran.reflection === 'Bismillah, I am still writing here')
+    // Settings, signing out, coming back
+    await phone.locator('footer button').nth(5).click(); await phone.getByText('Everything is saved in your account').waitFor(); ok('says when all is saved', true)
