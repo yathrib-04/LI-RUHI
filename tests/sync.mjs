@@ -64,3 +64,7 @@ const parts = {
     eq('old lists open there in the same order', [await names(second, 'todos'), await names(second, 'duas'), (await rows(second, 'days')).length], [['one', 'two', 'three'], ['اللهم اغفر لي'], 2])
   },
 
+  async together() {
+    const [phone, laptop] = [await device('amina'), await device('amina')]
+    await tick(phone, 0); await settled(phone); await nudge(laptop)
+    ok('a tick on the phone shows on the laptop', await says(laptop, 0, '1 of 16'))
