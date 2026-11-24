@@ -50,3 +50,7 @@ const parts = {
         const d = open.result, place = { juz: '', surah: '', verse: '' }
         const days = d.createObjectStore('days', { keyPath: 'date' }), todos = d.createObjectStore('todos', { keyPath: 'id', autoIncrement: true }), duas = d.createObjectStore('duas', { keyPath: 'id', autoIncrement: true })
         d.createObjectStore('meta', { keyPath: 'key' }); d.createObjectStore('copies', { keyPath: 'at' })
+        for (const date of ['2026-03-02', today]) days.put({ date, prayer: { 'fajr.qabliya': true }, quran: { from: place, to: place, reflection: '' }, azkar: { salawat: 200 }, habits: {}, sadaqah: { kind: null, birr: '', own: '' }, book: { read: false, page: '' }, grateful: 'old words' })
+        for (const text of ['one', 'two', 'three']) todos.put({ text, done: text === 'two' })
+        duas.put({ text: 'اللهم اغفر لي' })
+      }
