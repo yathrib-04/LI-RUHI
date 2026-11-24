@@ -44,3 +44,5 @@ const post = (p, body, path = '/api/sync') => p.evaluate(([body, path]) => fetch
 const parts = {
   // A phone with pages from the version that is live today (database 2), then a second device
   async before() {
+    const old = await device('older', (p) => p.evaluate((today) => new Promise((done) => {
+      const open = indexedDB.open('li-ruhi', 20)
