@@ -82,3 +82,6 @@ const parts = {
     ok('lists of both are kept', await says(laptop, 6, '0 of 2') && (await names(phone, 'duas')).length === 1)
     // One ticks a task, the other removes it
     for (const p of [phone, laptop]) await p.context().setOffline(true)
+    await inCard(phone, 6, () => phone.getByRole('checkbox').first().click()); await inCard(laptop, 6, () => laptop.locator('.remove').first().click())
+    for (const p of [phone, laptop]) await p.context().setOffline(false)
+    await meet(phone, laptop); eq('removed stays removed', [await names(phone, 'todos'), await names(laptop, 'todos')], [['Pay rent'], ['Pay rent']])
