@@ -21,3 +21,7 @@ async function device(person, before) {
 async function signIn(p) { await p.locator('.google').click(); await p.waitForSelector('footer button >> nth=5') }
 const rows = (p, store) => p.evaluate((store) => new Promise(async (done, no) => {
   const id = JSON.parse(localStorage.account).id, name = localStorage.owner === id ? 'li-ruhi' : `li-ruhi-${id}`
+  const open = indexedDB.open(name)
+  open.onerror = () => no(open.error)
+  open.onsuccess = () => { const all = open.result.transaction(store).objectStore(store).getAll(); all.onsuccess = () => { open.result.close(); done(all.result) } }
+}), store)
