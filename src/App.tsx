@@ -99,3 +99,15 @@ function OpenCard({ id, route, day, today, change, turn, close }: Omit<PageProps
   )
 }
 
+export function App() {
+  const settings = useSettings()
+  const t = LANGUAGES[settings.language]
+  const today = useToday()
+  const { route, open, turn, close } = useRoute()
+  const { screen } = route
+  const onPage = screen === 'day' || isCard(screen)
+  const date = (onPage && route.date) || today
+  const { day, change, failed, reload } = useDay(date)
+  const folder = useAutoBackup(today)
+  const [welcome, setWelcome] = useState(false)
+
