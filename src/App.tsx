@@ -77,3 +77,25 @@ function Cards({ route, day, open }: Pick<PageProps, 'route' | 'day' | 'open'>) 
   )
 }
 
+function OpenCard({ id, route, day, today, change, turn, close }: Omit<PageProps, 'open'> & { id: CardId }) {
+  const t = useText()
+  const cards = cardsFor(route)
+  const at = cards.findIndex((c) => c.id === id)
+  const nav = cards[at]?.nav
+  const Screen = SCREENS[id]
+  const step = (by: number) =>
+    turn({ ...route, screen: cards[(at + by + cards.length) % cards.length].id })
+  return (
+    <Paper title={t.cards[id]} close={close}>
+      <Screen day={day} isToday={day.date === today} change={change} />
+      {nav && (
+        <nav>
+          <button className="button" onClick={() => step(-1)}>{t.previous}</button>
+          <button className="button solid" onClick={close}>{t.allCards}</button>
+          <button className="button" onClick={() => step(1)}>{t.next}</button>
+        </nav>
+      )}
+    </Paper>
+  )
+}
+
