@@ -60,3 +60,20 @@ interface PageProps {
 /** The cards of today, or of a past day. The lasting lists are only on today's. */
 const cardsFor = (route: Route) => CARDS.filter((c) => !route.date || !c.list)
 
+function Cards({ route, day, open }: Pick<PageProps, 'route' | 'day' | 'open'>) {
+  const t = useText()
+  const todos = useLiveQuery(() => db.todos.toArray()) ?? []
+  return (
+    <main className="cards">
+      {cardsFor(route).map((c) => (
+        <button key={c.id} className={c.soft ? 'card soft' : 'card'}
+          onClick={() => open({ screen: c.id, date: route.date })}>
+          <Picture of={c.id} />
+          <span className="name">{t.cards[c.id]}</span>
+          <span>{status(c.id, day, todos, t)}</span>
+        </button>
+      ))}
+    </main>
+  )
+}
+
