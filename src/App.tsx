@@ -57,3 +57,6 @@ interface PageProps {
   close: () => void
 }
 
+/** The cards of today, or of a past day. The lasting lists are only on today's. */
+const cardsFor = (route: Route) => CARDS.filter((c) => !route.date || !c.list)
+
