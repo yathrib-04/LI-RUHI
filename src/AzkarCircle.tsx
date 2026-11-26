@@ -31,3 +31,24 @@ export function AzkarCircle({ date, mark }: { date: string; mark: boolean }) {
   const total = saved.reduce((sum, d) => sum + azkarTotal(d), 0)
   const name = t.months[month - 1]
 
+  return (
+    <svg className="circle" viewBox="-222 -216 444 432" role="img"
+      aria-label={t.circleLabel(name, total)}>
+      {Array.from({ length: count }, (_, i) => i + 1).map((day) => {
+        const [x, y] = point(199, (day - 0.5) * step).split(' ')
+        return (
+          <g key={day}>
+            {AZKAR.map((zikr, ring) => {
+              const share = (byDay.get(day)?.azkar[zikr.id] ?? 0) / zikr.target
+              const d = cell(day, ring, step)
+              return (
+                <g key={zikr.id}>
+                  <path className="cell" d={d} />
+                  {share > 0 && <path className="cell-done" d={d} opacity={share >= 1 ? 1 : 0.5} />}
+                </g>
+              )
+            })}
+            {(day === 1 || day % 5 === 0 || day === marked) && (
+              <text className={day === marked ? 'day today' : 'day'} x={x} y={y} dy=".35em">{day}</text>
+            )}
+          </g>
