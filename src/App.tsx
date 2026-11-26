@@ -49,3 +49,11 @@ function Paper({ title, close, children }: { title: string; close: () => void; c
   )
 }
 
+interface PageProps {
+  route: Route; day: Day; today: string
+  change: (c: Change) => void
+  open: (r: Route) => void
+  turn: (r: Route) => void
+  close: () => void
+}
+
