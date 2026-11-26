@@ -143,3 +143,22 @@ export function App() {
           <Cards route={route} day={day} open={open} />
         </>
       )
+    }
+    const links: [Route['screen'], string][] = [
+      ['calendar', t.calendar], ['week', t.sevenDays], ['totals', t.totals],
+      ...(hasReminder ? [['reminder', t.dailyReminder] as [Route['screen'], string]] : []),
+      ['backup', folder === 'asks' ? t.saveBackup : t.backup], ['settings', t.settings],
+    ]
+    return (
+      <>
+        <Cards route={route} day={day} open={open} />
+        <footer>
+          {links.map(([to, name]) => (
+            <button key={to} className={to === 'backup' && folder === 'asks' ? 'button asks' : 'button'}
+              onClick={() => open({ screen: to })}>{name}</button>
+          ))}
+        </footer>
+      </>
+    )
+  }
+
