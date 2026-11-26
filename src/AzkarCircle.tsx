@@ -19,3 +19,15 @@ function cell(day: number, ring: number, step: number): string {
     `L${point(inner, to - i)}A${inner} ${inner} 0 0 0 ${point(inner, from + i)}Z`
 }
 
+/** One month: a ring for each zikr, a part for each day. `mark` points out the day itself. */
+export function AzkarCircle({ date, mark }: { date: string; mark: boolean }) {
+  const t = useText()
+  const saved = useLiveQuery(() => monthDays(date), [date]) ?? []
+  const byDay = new Map(saved.map((d) => [parseKey(d.date).day, d]))
+  const { month, day: shown } = parseKey(date)
+  const marked = mark ? shown : 0
+  const count = daysInMonth(date)
+  const step = ((SPAN / count) * Math.PI) / 180
+  const total = saved.reduce((sum, d) => sum + azkarTotal(d), 0)
+  const name = t.months[month - 1]
+
