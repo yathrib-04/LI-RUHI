@@ -162,3 +162,20 @@ export function App() {
     )
   }
 
+  return (
+    <TextContext.Provider value={t}>
+      <div className="page">
+        <header>
+          <div>
+            <h1>Li Ruhi</h1>
+            <p>{longDate(date, t, today)}</p>
+            {welcome && screen === 'home' && <p className="welcome">{t.welcomeBack}</p>}
+          </div>
+          <span className="arabic" lang="ar" dir="rtl">لروحي</span>
+        </header>
+        {failed && <p role="alert">{t.notSaved}</p>}
+        {content()}
+      </div>
+    </TextContext.Provider>
+  )
+}
