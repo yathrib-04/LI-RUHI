@@ -32,3 +32,20 @@ function useDay(date: string) {
   return { day: day?.date === date ? day : null, change, failed, reload }
 }
 
+/** The white box every opened screen sits in. */
+function Paper({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+  const t = useText()
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    scrollTo(0, 0)
+    heading.current?.focus({ preventScroll: true })
+  }, [])
+  return (
+    <main className="paper">
+      <button className="button" onClick={close}>← {t.back}</button>
+      <h2 ref={heading} tabIndex={-1}>{title}</h2>
+      {children}
+    </main>
+  )
+}
+
