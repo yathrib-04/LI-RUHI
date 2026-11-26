@@ -124,3 +124,22 @@ export function App() {
   const paper = (title: string, children: ReactNode) =>
     <Paper key={screen} title={title} close={close}>{children}</Paper>
 
+  const content = () => {
+    switch (screen) {
+      case 'calendar': return paper(t.calendar, <Calendar {...page} />)
+      case 'week': return paper(t.sevenDays, <Week {...page} />)
+      case 'totals': return paper(t.totals, <Totals {...page} />)
+      case 'reminder': return paper(t.reminder, <ReminderScreen today={today} />)
+      case 'backup': return paper(t.backup, <BackupScreen today={today} folder={folder} onRestored={reload} />)
+      case 'settings': return paper(t.settings, <SettingsScreen {...settings} />)
+    }
+    if (!day) return null
+    if (isCard(screen)) return <OpenCard key={screen + date} id={screen} day={day} {...page} />
+    if (screen === 'day') {
+      return (
+        <>
+          <button className="button day-back" onClick={close}>← {t.back}</button>
+          {!isWritten(day) && date !== today && <p className="quiet">{t.quietDay}</p>}
+          <Cards route={route} day={day} open={open} />
+        </>
+      )
