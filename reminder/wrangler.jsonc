@@ -1,0 +1,13 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "li-ruhi-reminder",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  // Cloudflare counts in UTC. 18:10 UTC is 21:10 in Addis Ababa all year.
+  "triggers": { "crons": ["10 18 * * *"] },
+  // The phones that asked for the reminder
+  "kv_namespaces": [{ "binding": "DEVICES", "id": "b09d6b56456c46d99d4dd64be0ac17c1" }],
+  "secrets": { "required": ["VAPID_KEY"] },
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
