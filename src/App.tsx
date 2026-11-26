@@ -111,3 +111,12 @@ export function App() {
   const folder = useAutoBackup(today)
   const [welcome, setWelcome] = useState(false)
 
+  useEffect(() => {
+    visit(today).then(setWelcome, () => {})
+    keepOn(today).catch(() => {}) // offline: tried again next time
+  }, [today])
+  useEffect(() => {
+    // Ask the phone not to clear our storage when it runs low on space
+    navigator.storage?.persist?.().catch(() => {})
+  }, [])
+
