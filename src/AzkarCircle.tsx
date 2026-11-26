@@ -52,3 +52,10 @@ export function AzkarCircle({ date, mark }: { date: string; mark: boolean }) {
               <text className={day === marked ? 'day today' : 'day'} x={x} y={y} dy=".35em">{day}</text>
             )}
           </g>
+        )
+      })}
+      <text className="month" y="-8">{name}</text>
+      <text className="total" y="22">{total.toLocaleString('en')}</text>
+    </svg>
+  )
+}
