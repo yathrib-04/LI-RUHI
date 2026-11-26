@@ -15,3 +15,20 @@ import { SettingsScreen } from './SettingsScreen'
 import { useSettings } from './settings'
 import { LANGUAGES, TextContext, useText } from './text'
 
+function useDay(date: string) {
+  const [day, setDay] = useState<Day | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [round, setRound] = useState(0)
+  useEffect(() => {
+    let current = true
+    loadDay(date).then((d) => current && setDay(d), () => setFailed(true))
+    return () => { current = false }
+  }, [date, round])
+  const change = useCallback((c: Change) => {
+    setDay((d) => (d?.date === date ? c(d) : d))
+    saveDay(date, c).then(() => setFailed(false), () => setFailed(true))
+  }, [date])
+  const reload = useCallback(() => setRound((n) => n + 1), [])
+  return { day: day?.date === date ? day : null, change, failed, reload }
+}
+
