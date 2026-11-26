@@ -120,3 +120,7 @@ export function App() {
     navigator.storage?.persist?.().catch(() => {})
   }, [])
 
+  const page = { route, today, change, open, turn, close }
+  const paper = (title: string, children: ReactNode) =>
+    <Paper key={screen} title={title} close={close}>{children}</Paper>
+
