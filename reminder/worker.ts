@@ -89,3 +89,10 @@ async function readDevice(request: Request): Promise<Device | null> {
   }
 }
 
+export default {
+  async fetch(request, env, ctx) {
+    if (request.method === 'OPTIONS') return reply(204)
+    const route = `${request.method} ${new URL(request.url).pathname}`
+    if (route === 'GET /key') return reply(200, env.VAPID_KEY.split('.')[0])
+    if (!['POST /devices', 'DELETE /devices', 'POST /test'].includes(route)) return reply(404)
+
