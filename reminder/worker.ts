@@ -96,3 +96,14 @@ export default {
     if (route === 'GET /key') return reply(200, env.VAPID_KEY.split('.')[0])
     if (!['POST /devices', 'DELETE /devices', 'POST /test'].includes(route)) return reply(404)
 
+    const device = await readDevice(request)
+    if (!device) return reply(400)
+    if (route === 'POST /devices') await env.DEVICES.put(await idOf(device.endpoint), JSON.stringify(device))
+    if (route === 'DELETE /devices') await env.DEVICES.delete(await idOf(device.endpoint))
+    if (route === 'POST /test') {
+      ctx.waitUntil(sleep(TEST_DELAY).then(() => push(env, device)).then((r) => console.log('test', r)))
+      return reply(202)
+    }
+    return reply(204)
+  },
+
