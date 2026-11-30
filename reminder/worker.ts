@@ -23,3 +23,9 @@ const cors = {
 const reply = (status: number, body: string | null = null) => new Response(body, { status, headers: cors })
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
+const toBase64url = (bytes: Uint8Array) =>
+  btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
+const fromBase64url = (s: string) =>
+  Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
+const utf8 = (s: string) => new TextEncoder().encode(s)
+
