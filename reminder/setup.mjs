@@ -28,3 +28,14 @@ if (deploy.status !== 0) {
   process.exit(1)
 }
 
+const url = readFileSync(output, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line))
+  .filter((entry) => entry.type === 'deploy').flatMap((entry) => entry.targets ?? [])
+  .map((target) => target.match(/https:\/\/\S+/)?.[0]).find(Boolean)
+if (!url) {
+  console.error('\nIt is deployed, but I could not read its address. Copy the https://… address above into .env as\nVITE_REMINDER_URL=<address>')
+  process.exit(1)
+}
+const other = existsSync(envFile)
+  ? readFileSync(envFile, 'utf8').split('\n').filter((l) => l && !l.startsWith('VITE_REMINDER_URL=')) : []
+writeFileSync(envFile, [...other, `VITE_REMINDER_URL=${url}`, ''].join('\n'))
+console.log(`\nThe reminder is at ${url}\nNow run "npm run deploy" to publish the app with it.`)
