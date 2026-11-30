@@ -74,3 +74,7 @@ async function push(env: Env, device: Device): Promise<'sent' | 'gone' | 'failed
   }
 }
 
+async function idOf(endpoint: string): Promise<string> {
+  return toBase64url(new Uint8Array(await crypto.subtle.digest('SHA-256', utf8(endpoint))))
+}
+
