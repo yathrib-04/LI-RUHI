@@ -12,3 +12,6 @@ interface Device { endpoint: string; origin: string }
 const UNTIL_MIDNIGHT = 10_200 // seconds after 21:10; a later reminder is no use
 const TEST_DELAY = 10_000 // time to close the app first
 
+// Only real push services, so this cannot be used to call other sites
+const PUSH_HOSTS = /(^|\.)(googleapis\.com|google\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)$/
+
