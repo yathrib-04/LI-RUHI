@@ -19,3 +19,12 @@ if (!existsSync(keyFile)) {
   console.log('Made a new key in reminder/.dev.vars. Keep a copy of it, and never share it.')
 }
 
+const output = join(mkdtempSync(join(tmpdir(), 'li-ruhi-')), 'deploy.ndjson')
+const deploy = spawnSync('npx',
+  ['wrangler', 'deploy', '--config', 'reminder/wrangler.jsonc', '--secrets-file', 'reminder/.dev.vars'],
+  { cwd: root, stdio: 'inherit', env: { ...process.env, WRANGLER_OUTPUT_FILE_PATH: output } })
+if (deploy.status !== 0) {
+  console.error('\nCloudflare did not accept it. If you are not logged in, run "npx wrangler login" and try again.')
+  process.exit(1)
+}
+
