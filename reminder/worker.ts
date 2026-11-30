@@ -15,3 +15,11 @@ const TEST_DELAY = 10_000 // time to close the app first
 // Only real push services, so this cannot be used to call other sites
 const PUSH_HOSTS = /(^|\.)(googleapis\.com|google\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)$/
 
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, DELETE',
+  'Access-Control-Allow-Headers': 'Content-Type',
+}
+const reply = (status: number, body: string | null = null) => new Response(body, { status, headers: cors })
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
