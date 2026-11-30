@@ -29,3 +29,22 @@ const fromBase64url = (s: string) =>
   Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
 const utf8 = (s: string) => new TextEncoder().encode(s)
 
+/** Proves to the push service that the reminder comes from us (RFC 8292). */
+async function authorization(env: Env, { endpoint, origin }: Device): Promise<string> {
+  const [publicKey, d] = env.VAPID_KEY.split('.')
+  const point = fromBase64url(publicKey) // 0x04, x, y
+  const key = await crypto.subtle.importKey(
+    'jwk',
+    { kty: 'EC', crv: 'P-256', x: toBase64url(point.slice(1, 33)), y: toBase64url(point.slice(33)), d },
+    { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign'],
+  )
+  const part = (value: object) => toBase64url(utf8(JSON.stringify(value)))
+  const unsigned = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({
+    aud: new URL(endpoint).origin,
+    exp: Math.floor(Date.now() / 1000) + 12 * 3600,
+    sub: origin, // the app's own address
+  })}`
+  const signature = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, utf8(unsigned))
+  return `vapid t=${unsigned}.${toBase64url(new Uint8Array(signature))}, k=${publicKey}`
+}
+
