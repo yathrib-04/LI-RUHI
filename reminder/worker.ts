@@ -9,3 +9,6 @@ interface Env {
 }
 interface Device { endpoint: string; origin: string }
 
+const UNTIL_MIDNIGHT = 10_200 // seconds after 21:10; a later reminder is no use
+const TEST_DELAY = 10_000 // time to close the app first
+
