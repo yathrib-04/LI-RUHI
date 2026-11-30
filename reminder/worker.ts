@@ -48,3 +48,20 @@ async function authorization(env: Env, { endpoint, origin }: Device): Promise<st
   return `vapid t=${unsigned}.${toBase64url(new Uint8Array(signature))}, k=${publicKey}`
 }
 
+/** Sends one push, trying again if the push service is busy. */
+async function push(env: Env, device: Device): Promise<'sent' | 'gone' | 'failed'> {
+  for (let attempt = 1; ; attempt++) {
+    let status = 0
+    try {
+      const response = await fetch(device.endpoint, {
+        method: 'POST',
+        headers: {
+          Authorization: await authorization(env, device),
+          TTL: String(UNTIL_MIDNIGHT),
+          Urgency: 'high', // reaches a sleeping phone at once
+        },
+      })
+      status = response.status
+      if (response.ok) return 'sent'
+      if (status === 404 || status === 410) return 'gone'
+      console.error('push refused', status, await response.text())
