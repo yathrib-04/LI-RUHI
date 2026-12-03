@@ -9,3 +9,12 @@ export const canRemind = () =>
 
 const ON = 'reminder', SENT = 'reminderSent'
 
+async function call(method: string, path: string, endpoint?: string): Promise<Response> {
+  const response = await fetch(backend + path, {
+    method,
+    ...(endpoint && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint }) }),
+  })
+  if (!response.ok) throw new Error(`Reminder backend answered ${response.status}`)
+  return response
+}
+
