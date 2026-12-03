@@ -15,3 +15,15 @@ interface Props {
   close: () => void
 }
 
+/** Previous / All cards / Next, as on the cards. There is no next past today. */
+function Turn({ earlier, later, close }: { earlier: () => void; later: (() => void) | null; close: () => void }) {
+  const t = useText()
+  return (
+    <nav>
+      <button className="button" onClick={earlier}>{t.previous}</button>
+      <button className="button solid" onClick={close}>{t.allCards}</button>
+      <button className="button" disabled={!later} onClick={later ?? undefined}>{t.next}</button>
+    </nav>
+  )
+}
+
