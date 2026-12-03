@@ -35,3 +35,13 @@ export function ReminderScreen({ today }: { today: string }) {
     return t.testComing
   })
 
+  return (
+    <>
+      <TickRow on={on} set={set}>{t.remindMe}</TickRow>
+      <p className="ask">“{t.reminderWords}”</p>
+      <p className="hint left">{t.reminderHint}</p>
+      {on && <button className="button solid" onClick={test}>{t.sendTest}</button>}
+      <p className="ask" role="status">{note}</p>
+    </>
+  )
+}
