@@ -43,3 +43,7 @@ async function register(today: string) {
   await db.meta.bulkPut([{ key: ON, value: 'on' }, { key: SENT, value: today }])
 }
 
+export async function isOn(): Promise<boolean> {
+  return canRemind() && Notification.permission === 'granted' && (await db.meta.get(ON))?.value === 'on'
+}
+
