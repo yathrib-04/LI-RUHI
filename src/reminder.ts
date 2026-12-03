@@ -67,3 +67,8 @@ export async function sendTest() {
   await call('POST', '/test', (await subscribe()).endpoint)
 }
 
+/** Once a day, makes sure the backend still has this phone's address. */
+export async function keepOn(today: string) {
+  if (!hasReminder || !(await isOn()) || (await db.meta.get(SENT))?.value === today) return
+  await register(today)
+}
