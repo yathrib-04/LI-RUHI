@@ -54,3 +54,12 @@ export async function turnOn(today: string): Promise<boolean> {
   return true
 }
 
+export async function turnOff() {
+  await db.meta.delete(ON)
+  const subscription = await (await worker()).pushManager.getSubscription()
+  if (!subscription) return
+  // Ending it here is enough: the backend drops an address that has ended
+  await subscription.unsubscribe()
+  await call('DELETE', '/devices', subscription.endpoint).catch(() => {})
+}
+
