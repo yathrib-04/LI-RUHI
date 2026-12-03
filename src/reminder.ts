@@ -47,3 +47,10 @@ export async function isOn(): Promise<boolean> {
   return canRemind() && Notification.permission === 'granted' && (await db.meta.get(ON))?.value === 'on'
 }
 
+/** Returns false if notifications were not allowed. */
+export async function turnOn(today: string): Promise<boolean> {
+  if ((await Notification.requestPermission()) !== 'granted') return false
+  await register(today)
+  return true
+}
+
