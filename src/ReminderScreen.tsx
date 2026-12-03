@@ -15,3 +15,23 @@ export function ReminderScreen({ today }: { today: string }) {
   if (!canRemind()) return <p className="ask">{t.noReminder}</p>
   if (on === null) return null
 
+  const run = async (action: () => Promise<string>) => {
+    if (busy) return
+    setBusy(true)
+    setNote(t.oneMoment)
+    setNote(await action().catch(() => t.noInternet))
+    setOn(await isOn())
+    setBusy(false)
+  }
+  const set = (want: boolean) => run(async () => {
+    if (!want) {
+      await turnOff()
+      return ''
+    }
+    return (await turnOn(today)) ? '' : t.blocked
+  })
+  const test = () => run(async () => {
+    await sendTest()
+    return t.testComing
+  })
+
