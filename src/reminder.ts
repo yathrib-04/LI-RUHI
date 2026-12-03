@@ -63,3 +63,7 @@ export async function turnOff() {
   await call('DELETE', '/devices', subscription.endpoint).catch(() => {})
 }
 
+export async function sendTest() {
+  await call('POST', '/test', (await subscribe()).endpoint)
+}
+
