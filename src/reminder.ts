@@ -18,3 +18,9 @@ async function call(method: string, path: string, endpoint?: string): Promise<Re
   return response
 }
 
+function worker(): Promise<ServiceWorkerRegistration> {
+  const late = new Promise<never>((_, reject) =>
+    setTimeout(() => reject(new Error('No service worker')), 10_000))
+  return Promise.race([navigator.serviceWorker.ready, late])
+}
+
