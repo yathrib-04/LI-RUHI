@@ -38,3 +38,8 @@ async function subscribe(): Promise<PushSubscription> {
   return pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
 }
 
+async function register(today: string) {
+  await call('POST', '/devices', (await subscribe()).endpoint)
+  await db.meta.bulkPut([{ key: ON, value: 'on' }, { key: SENT, value: today }])
+}
+
