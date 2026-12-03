@@ -24,3 +24,17 @@ function worker(): Promise<ServiceWorkerRegistration> {
   return Promise.race([navigator.serviceWorker.ready, late])
 }
 
+/** This phone's push address, made again if the backend's key has changed. */
+async function subscribe(): Promise<PushSubscription> {
+  const text = await (await call('GET', '/key')).text()
+  const key = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))
+  const { pushManager } = await worker()
+  const old = await pushManager.getSubscription()
+  if (old) {
+    const oldKey = new Uint8Array(old.options.applicationServerKey ?? new ArrayBuffer(0))
+    if (oldKey.length === key.length && oldKey.every((byte, i) => byte === key[i])) return old
+    await old.unsubscribe()
+  }
+  return pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
+}
+
