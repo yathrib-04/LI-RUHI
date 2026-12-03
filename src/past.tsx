@@ -7,3 +7,11 @@ import { Picture, type CardId } from './Pictures'
 import type { Route } from './route'
 import { useText } from './text'
 
+interface Props {
+  route: Route
+  today: string
+  open: (r: Route) => void
+  turn: (r: Route) => void
+  close: () => void
+}
+
