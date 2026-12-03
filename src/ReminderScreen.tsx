@@ -12,3 +12,6 @@ export function ReminderScreen({ today }: { today: string }) {
     isOn().then(setOn, () => setOn(false))
   }, [])
 
+  if (!canRemind()) return <p className="ask">{t.noReminder}</p>
+  if (on === null) return null
+
