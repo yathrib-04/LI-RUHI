@@ -27,3 +27,12 @@ function Turn({ earlier, later, close }: { earlier: () => void; later: (() => vo
   )
 }
 
+export function Calendar({ route, today, open, turn, close }: Props) {
+  const t = useText()
+  const shown = route.date ?? today
+  const days = useLiveQuery(() => monthDays(shown), [shown]) ?? []
+  const written = new Set(days.filter(isWritten).map((d) => d.date))
+  const { year, month } = parseKey(shown)
+  const first = `${shown.slice(0, 7)}-01`
+  const dates = Array.from({ length: daysInMonth(shown) }, (_, i) => addDays(first, i))
+  const to = (months: number) => turn({ ...route, date: addMonths(shown, months) })
