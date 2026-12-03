@@ -7,3 +7,5 @@ export const hasReminder = !!backend
 export const canRemind = () =>
   'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
 
+const ON = 'reminder', SENT = 'reminderSent'
+
