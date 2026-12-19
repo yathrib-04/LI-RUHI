@@ -22,3 +22,5 @@ export async function makeBackup(): Promise<Backup> {
   }))
 }
 
+// ---- Reading a file. It may have been changed by hand, so only known parts are taken.
+
