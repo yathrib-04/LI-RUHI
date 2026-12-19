@@ -36,3 +36,22 @@ export function Calendar({ route, today, open, turn, close }: Props) {
   const first = `${shown.slice(0, 7)}-01`
   const dates = Array.from({ length: daysInMonth(shown) }, (_, i) => addDays(first, i))
   const to = (months: number) => turn({ ...route, date: addMonths(shown, months) })
+  return (
+    <>
+      <h3 className="period">{t.months[month - 1]} {year}</h3>
+      <div className="calendar">
+        {t.shortDays.map((d) => <span key={d} className="weekday">{d}</span>)}
+        {dates.map((date, i) => (
+          <button key={date} disabled={date > today} aria-label={longDate(date, t, today)}
+            aria-current={date === today ? 'date' : undefined}
+            className={written.has(date) ? 'date written' : 'date'}
+            style={i === 0 ? { gridColumnStart: weekday(first) + 1 } : undefined}
+            onClick={() => open({ screen: 'day', date })}>{i + 1}</button>
+        ))}
+      </div>
+      <p className="hint left">{t.calendarHint}</p>
+      <Turn earlier={() => to(-1)} later={addMonths(shown, 1) <= today ? () => to(1) : null} close={close} />
+    </>
+  )
+}
+
