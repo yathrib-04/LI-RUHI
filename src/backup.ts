@@ -107,3 +107,5 @@ async function dailyCopy(today: string) {
   await db.meta.put({ key: 'lastCopy', value: today })
 }
 
+// ---- A folder on the phone, where the browser allows it
+
