@@ -67,3 +67,21 @@ const WEEK: { id: CardId; show: (d: Day) => number | boolean }[] = [
   { id: 'grateful', show: didThank },
 ]
 
+export function Week({ route, today, open, turn, close }: Props) {
+  const t = useText()
+  const last = route.date ?? today
+  const first = addDays(last, -6)
+  const saved = useLiveQuery(() => daysFrom(first, last), [first, last]) ?? []
+  const byDate = new Map(saved.map((d) => [d.date, d]))
+  const dates = Array.from({ length: 7 }, (_, i) => addDays(first, i))
+  const short = (date: string) => `${parseKey(date).day} ${t.months[parseKey(date).month - 1]}`
+  return (
+    <>
+      <h3 className="period">{short(first)} – {short(last)}</h3>
+      <table className="prayer week">
+        <thead>
+          <tr>
+            <td />
+            {WEEK.map(({ id }) => <th key={id} scope="col" aria-label={t.cards[id]}><Picture of={id} /></th>)}
+          </tr>
+        </thead>
