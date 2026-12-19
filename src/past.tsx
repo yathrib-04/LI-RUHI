@@ -109,3 +109,12 @@ export function Week({ route, today, open, turn, close }: Props) {
   )
 }
 
+export function Totals({ route, today, turn, close }: Props) {
+  const t = useText()
+  const shown = route.date ?? today
+  const whole = !!route.year
+  const days = useLiveQuery(() => (whole ? yearDays(shown) : monthDays(shown)), [whole, shown])
+  const { year, month } = parseKey(shown)
+  const totals = totalsOf(days ?? [])
+  const step = whole ? 12 : 1
+  const nextStart = whole ? `${year + 1}-01-01` : addMonths(shown, 1)
