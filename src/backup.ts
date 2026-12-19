@@ -119,3 +119,5 @@ export const canUseFolder = () => 'showDirectoryPicker' in picker
 
 export type FolderState = 'none' | 'ready' | 'asks'
 
+const folder = async () => (await db.meta.get('folder'))?.value as Folder | undefined
+
