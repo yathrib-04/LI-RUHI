@@ -109,3 +109,11 @@ async function dailyCopy(today: string) {
 
 // ---- A folder on the phone, where the browser allows it
 
+type Permission = { mode: 'readwrite' }
+type Folder = FileSystemDirectoryHandle & {
+  queryPermission(p: Permission): Promise<PermissionState>
+  requestPermission(p: Permission): Promise<PermissionState>
+}
+const picker = (globalThis as { showDirectoryPicker?: (o: object) => Promise<FileSystemDirectoryHandle> })
+export const canUseFolder = () => 'showDirectoryPicker' in picker
+
