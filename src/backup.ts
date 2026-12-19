@@ -13,3 +13,12 @@ export interface Backup {
   duas: { text: string }[]
 }
 
+export async function makeBackup(): Promise<Backup> {
+  return db.transaction('r', db.days, db.todos, db.duas, async () => ({
+    app: 'li-ruhi', version: 1, savedAt: new Date().toISOString(),
+    days: await db.days.toArray(),
+    todos: (await db.todos.toArray()).map(({ text, done }) => ({ text, done })),
+    duas: (await db.duas.toArray()).map(({ text }) => ({ text })),
+  }))
+}
+
