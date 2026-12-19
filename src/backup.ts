@@ -58,3 +58,20 @@ function readDay(raw: Loose): Day | null {
   }
 }
 
+export function readBackup(json: string): Backup {
+  let raw: Loose
+  try {
+    raw = object(JSON.parse(json))
+  } catch {
+    throw new NotOurs()
+  }
+  if (raw.app !== 'li-ruhi' || !Array.isArray(raw.days)) throw new NotOurs()
+  if (typeof raw.version !== 'number' || raw.version > 1) throw new Newer()
+  return {
+    app: 'li-ruhi', version: 1, savedAt: text(raw.savedAt),
+    days: list(raw.days).map(readDay).filter((d) => d !== null),
+    todos: list(raw.todos).map((x) => ({ text: text(x.text), done: x.done === true })).filter((x) => x.text),
+    duas: list(raw.duas).map((x) => ({ text: text(x.text) })).filter((x) => x.text),
+  }
+}
+
