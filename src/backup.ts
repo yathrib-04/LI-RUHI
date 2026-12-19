@@ -40,3 +40,21 @@ const place = (v: unknown): Place => {
   return { juz: text(p.juz), surah: text(p.surah), verse: text(p.verse) }
 }
 
+function readDay(raw: Loose): Day | null {
+  const date = text(raw.date)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) return null
+  const quran = object(raw.quran), sadaqah = object(raw.sadaqah), book = object(raw.book)
+  return {
+    ...emptyDay(date),
+    prayer: ticks(raw.prayer),
+    quran: { from: place(quran.from), to: place(quran.to), reflection: text(quran.reflection) },
+    azkar: counts(raw.azkar),
+    habits: ticks(raw.habits),
+    sadaqah: {
+      kind: SADAQAH.find((k) => k === sadaqah.kind) ?? null, birr: text(sadaqah.birr), own: text(sadaqah.own),
+    },
+    book: { read: book.read === true, page: text(book.page) },
+    grateful: text(raw.grateful),
+  }
+}
+
