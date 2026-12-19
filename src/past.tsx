@@ -118,3 +118,17 @@ export function Totals({ route, today, turn, close }: Props) {
   const totals = totalsOf(days ?? [])
   const step = whole ? 12 : 1
   const nextStart = whole ? `${year + 1}-01-01` : addMonths(shown, 1)
+  return (
+    <>
+      <div className="kinds middle">
+        {[false, true].map((y) => (
+          <button key={String(y)} className={whole === y ? 'button solid' : 'button'} aria-pressed={whole === y}
+            onClick={() => turn({ ...route, year: y })}>{y ? t.year : t.month}</button>
+        ))}
+      </div>
+      <h3 className="period">{whole ? year : `${t.months[month - 1]} ${year}`}</h3>
+      {(Object.keys(t.totalRows) as (keyof typeof totals)[]).map((key) => (
+        <div className="row total-row" key={key}>
+          <span>{t.totalRows[key]}</span>
+          <span className="number">{totals[key].toLocaleString('en', { maximumFractionDigits: 2 })}</span>
+        </div>
