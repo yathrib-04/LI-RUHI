@@ -117,3 +117,5 @@ type Folder = FileSystemDirectoryHandle & {
 const picker = (globalThis as { showDirectoryPicker?: (o: object) => Promise<FileSystemDirectoryHandle> })
 export const canUseFolder = () => 'showDirectoryPicker' in picker
 
+export type FolderState = 'none' | 'ready' | 'asks'
+
