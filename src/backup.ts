@@ -89,3 +89,5 @@ export async function restore(backup: Backup) {
 
 // ---- Copies inside the app
 
+const KEEP = 14
+
