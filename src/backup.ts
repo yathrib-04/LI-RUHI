@@ -101,3 +101,9 @@ export async function keepCopy() {
   })
 }
 
+async function dailyCopy(today: string) {
+  if ((await db.meta.get('lastCopy'))?.value === today) return
+  await keepCopy()
+  await db.meta.put({ key: 'lastCopy', value: today })
+}
+
