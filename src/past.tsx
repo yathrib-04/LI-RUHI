@@ -55,3 +55,15 @@ export function Calendar({ route, today, open, turn, close }: Props) {
   )
 }
 
+const Done = () => (
+  <svg className="week-tick" viewBox="0 0 26 26" aria-label="✓"><path d="M7 13.5 11.3 17.5 19 9.5" /></svg>
+)
+const WEEK: { id: CardId; show: (d: Day) => number | boolean }[] = [
+  { id: 'prayer', show: prayerTicks },
+  { id: 'quran', show: (d) => didQuran(d) || !!d.habits.quran },
+  { id: 'azkar', show: azkarTotal },
+  { id: 'habits', show: habitTicks },
+  { id: 'book', show: didBook },
+  { id: 'grateful', show: didThank },
+]
+
