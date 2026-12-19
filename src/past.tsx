@@ -132,3 +132,14 @@ export function Totals({ route, today, turn, close }: Props) {
           <span>{t.totalRows[key]}</span>
           <span className="number">{totals[key].toLocaleString('en', { maximumFractionDigits: 2 })}</span>
         </div>
+      ))}
+      {days && totals.days === 0 && <p className="ask">{t.nothingYet}</p>}
+      {!whole && <AzkarCircle date={shown} mark={shown === today} />}
+      <Turn close={close} earlier={() => turn({ ...route, date: addMonths(shown, -step) })}
+        later={nextStart <= today ? () => {
+          const next = addMonths(shown, step)
+          turn({ ...route, date: next.slice(0, 7) >= today.slice(0, 7) ? undefined : next })
+        } : null} />
+    </>
+  )
+}
