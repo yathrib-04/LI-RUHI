@@ -91,3 +91,13 @@ export async function restore(backup: Backup) {
 
 const KEEP = 14
 
+export async function keepCopy() {
+  const backup = await makeBackup()
+  if (!backup.days.length && !backup.todos.length && !backup.duas.length) return
+  await db.transaction('rw', db.copies, async () => {
+    await db.copies.put({ at: backup.savedAt, data: JSON.stringify(backup) })
+    const all = await db.copies.orderBy('at').primaryKeys()
+    await db.copies.bulkDelete(all.slice(0, -KEEP))
+  })
+}
+
