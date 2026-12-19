@@ -75,3 +75,15 @@ export function readBackup(json: string): Backup {
   }
 }
 
+/** Brings a backup in. Days in it replace the same days here; nothing else is removed. */
+export async function restore(backup: Backup) {
+  await keepCopy() // so this can be undone too
+  await db.transaction('rw', db.days, db.todos, db.duas, async () => {
+    await db.days.bulkPut(backup.days)
+    const tasks = new Set((await db.todos.toArray()).map((x) => x.text))
+    await db.todos.bulkAdd(backup.todos.filter((x) => !tasks.has(x.text)))
+    const duas = new Set((await db.duas.toArray()).map((x) => x.text))
+    await db.duas.bulkAdd(backup.duas.filter((x) => !duas.has(x.text)))
+  })
+}
+
