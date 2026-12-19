@@ -27,3 +27,16 @@ export async function makeBackup(): Promise<Backup> {
 export class NotOurs extends Error {}
 export class Newer extends Error {}
 
+type Loose = Record<string, unknown>
+const object = (v: unknown): Loose => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Loose) : {})
+const list = (v: unknown): Loose[] => (Array.isArray(v) ? v.map(object) : [])
+const text = (v: unknown) => (typeof v === 'string' ? v : '')
+const ticks = (v: unknown) =>
+  Object.fromEntries(Object.entries(object(v)).filter((e): e is [string, boolean] => typeof e[1] === 'boolean'))
+const counts = (v: unknown) =>
+  Object.fromEntries(Object.entries(object(v)).filter((e): e is [string, number] => Number.isFinite(e[1])))
+const place = (v: unknown): Place => {
+  const p = object(v)
+  return { juz: text(p.juz), surah: text(p.surah), verse: text(p.verse) }
+}
+
