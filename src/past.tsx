@@ -101,3 +101,11 @@ export function Week({ route, today, open, turn, close }: Props) {
             )
           })}
         </tbody>
+      </table>
+      <p className="hint left">{t.weekHint}</p>
+      <Turn close={close} earlier={() => turn({ ...route, date: addDays(last, -7) })}
+        later={last < today ? () => turn({ ...route, date: addDays(last, 7) < today ? addDays(last, 7) : undefined }) : null} />
+    </>
+  )
+}
+
