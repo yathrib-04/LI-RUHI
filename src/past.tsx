@@ -85,3 +85,19 @@ export function Week({ route, today, open, turn, close }: Props) {
             {WEEK.map(({ id }) => <th key={id} scope="col" aria-label={t.cards[id]}><Picture of={id} /></th>)}
           </tr>
         </thead>
+        <tbody>
+          {dates.map((date) => {
+            const day = byDate.get(date)
+            return (
+              <tr key={date} onClick={() => open({ screen: 'day', date })}>
+                <th scope="row">
+                  <button aria-label={longDate(date, t, today)}>{t.shortDays[weekday(date)]} {parseKey(date).day}</button>
+                </th>
+                {WEEK.map(({ id, show }) => {
+                  const value = day ? show(day) : 0
+                  return <td key={id}>{value === true ? <Done /> : value ? value.toLocaleString('en') : '–'}</td>
+                })}
+              </tr>
+            )
+          })}
+        </tbody>
