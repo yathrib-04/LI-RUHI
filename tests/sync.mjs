@@ -137,3 +137,8 @@ const parts = {
     await tick(third, 0); await third.locator('footer button').nth(2).click(); await third.getByText('Totals').first().waitFor()
   },
 
+  async safe() {
+    const p = await device('safe'), other = await device('stranger')
+    await tick(p, 0); await settled(p)
+    const id = await p.evaluate(() => JSON.parse(localStorage.account).id)
+    eq('nobody else’s pages come', (await post(other, { since: 0, changes: [] })).body.docs, [])
