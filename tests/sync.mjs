@@ -147,3 +147,6 @@ const parts = {
     // Someone else signs in in another tab: the first tab must not save into their box
     await tick(p, 1); await p.context().addCookies((await other.context().cookies(U)).filter((x) => x.name === '__Host-session'))
     await nudge(p); await p.waitForSelector('.card'); ok('pages follow who is signed in', await says(p, 0, '0 of 16'))
+    eq('nothing crossed over', (await post(other, { since: 0, changes: [] })).body.docs.length, 0)
+    // Something only a newer version knows, such as the Ramadan plan
+    await post(other, { since: 0, changes: [{ key: 'ramadan:2027', rev: 0, data: '{"fast":1}' }] }); await settled(other)
