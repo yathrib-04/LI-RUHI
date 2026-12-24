@@ -102,3 +102,8 @@ const parts = {
     ok('those words reach the phone', (await page(phone)).quran.reflection === 'Bismillah, I am still writing here')
     // Settings, signing out, coming back
     await phone.locator('footer button').nth(5).click(); await phone.getByText('Everything is saved in your account').waitFor(); ok('says when all is saved', true)
+    await phone.getByRole('button', { name: 'Sign out' }).click(); await phone.waitForSelector('.google')
+    eq('signing out takes the pages off the device', await phone.evaluate(() => indexedDB.databases().then((all) => all.map((d) => d.name))), [])
+    await signIn(phone); ok('signing in brings them back', await says(phone, 0, '4 of 16') && await says(phone, 6, '0 of 1'))
+  },
+
