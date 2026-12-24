@@ -1,4 +1,5 @@
-// npm test: starts the app twice and the reminder backend once, each with its own database, and runs all tests.
+// npm test: starts the app three times and the reminder backend once, each with its own database, and runs all tests.
+// node tests/run.mjs sync: only that one, on the last build.
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
