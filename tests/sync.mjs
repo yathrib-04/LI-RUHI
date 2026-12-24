@@ -150,3 +150,6 @@ const parts = {
     eq('nothing crossed over', (await post(other, { since: 0, changes: [] })).body.docs.length, 0)
     // Something only a newer version knows, such as the Ramadan plan
     await post(other, { since: 0, changes: [{ key: 'ramadan:2027', rev: 0, data: '{"fast":1}' }] }); await settled(other)
+    ok('what a newer version saved is kept', await until('it arrives', async () => (await rows(other, 'synced')).some((x) => x.key === 'ramadan:2027' && x.data === '{"fast":1}')))
+    // A session that ended elsewhere: back to the sign-in page, and what was written waits
+    await inCard(other, 0, () => other.getByRole('checkbox').nth(7).click()); await other.context().clearCookies({ name: '__Host-session' }); await nudge(other); await other.waitForSelector('.google')
