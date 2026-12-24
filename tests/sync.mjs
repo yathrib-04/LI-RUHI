@@ -118,3 +118,7 @@ const parts = {
     eq('a lost answer never doubles words', [(await page(p)).grateful, (await page(other)).grateful, await names(other, 'todos')], ['Al hamdu lillah for everything', 'Al hamdu lillah for everything', ['Read']])
     // Two tabs of one browser
     const tab = await p.context().newPage(); await tab.goto(U); await tab.waitForSelector('.card')
+    await Promise.all([tick(p, 3), tick(tab, 4)]); await meet(p, tab, other)
+    eq('two tabs save together', Object.keys((await page(other)).prayer).length, 2)
+  },
+
