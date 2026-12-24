@@ -129,3 +129,7 @@ const parts = {
     const bring = async (p) => { await p.locator('footer button').nth(4).click(); await p.locator('input[type=file]').setInputFiles(file); await p.locator('.found .solid').click(); await p.getByText('Done. Your pages are back.').waitFor(); await home(p) }
     const p = await device('yusuf'), other = await device('yusuf')
     await p.context().setOffline(true); await other.context().setOffline(true); await Promise.all([bring(p), bring(other)])
+    await p.context().setOffline(false); await settled(p); await other.context().setOffline(false); await meet(p, other)
+    eq('the same list on two devices is not doubled', [await names(p, 'todos'), await names(other, 'todos'), await names(p, 'duas')], [['Same', 'Task'], ['Same', 'Task'], ['Dua']])
+    const from = Date.now(), third = await device('yusuf'); await settled(third); const took = Date.now() - from
+    const days = await rows(third, 'days'); ok(`${many} days open on a new device`, days.length === many && days[many - 1].grateful.startsWith(`day ${many - 1} `), days.length)
