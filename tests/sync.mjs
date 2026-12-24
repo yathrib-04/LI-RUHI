@@ -125,3 +125,7 @@ const parts = {
   // The same backup opened on two devices, and years of pages
   async years() {
     const day = (i) => new Date(Date.UTC(2023, 0, 1 + i)).toISOString().slice(0, 10), many = 1300
+    const file = { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'li-ruhi', version: 1, savedAt: '', todos: [{ text: 'Same', done: true }, { text: 'Task', done: false }], duas: [{ text: 'Dua' }], days: Array.from({ length: many }, (_, i) => ({ date: day(i), prayer: { 'fajr.qabliya': true }, grateful: `day ${i} ` + 'word '.repeat(80) })) })) }
+    const bring = async (p) => { await p.locator('footer button').nth(4).click(); await p.locator('input[type=file]').setInputFiles(file); await p.locator('.found .solid').click(); await p.getByText('Done. Your pages are back.').waitFor(); await home(p) }
+    const p = await device('yusuf'), other = await device('yusuf')
+    await p.context().setOffline(true); await other.context().setOffline(true); await Promise.all([bring(p), bring(other)])
