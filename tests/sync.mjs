@@ -153,3 +153,8 @@ const parts = {
     ok('what a newer version saved is kept', await until('it arrives', async () => (await rows(other, 'synced')).some((x) => x.key === 'ramadan:2027' && x.data === '{"fast":1}')))
     // A session that ended elsewhere: back to the sign-in page, and what was written waits
     await inCard(other, 0, () => other.getByRole('checkbox').nth(7).click()); await other.context().clearCookies({ name: '__Host-session' }); await nudge(other); await other.waitForSelector('.google')
+    await signIn(other); ok('words wait for the next sign-in', await says(other, 0, '1 of 16') && await settled(other))
+    const slow = await b.newContext(); await slow.addCookies([{ name: 'person', value: 'safe', url: GOOGLE }]); const q = await slow.newPage(); await q.route('**/api/sync', async (r) => { await new Promise((x) => setTimeout(x, 1500)); await r.continue() })
+    await q.goto(U); await signIn(q); await q.getByText('Bringing your pages…').waitFor(); ok('says when pages are on their way', true); await q.getByText('Bringing your pages…').waitFor({ state: 'detached' }); ok('and then they are there', await says(q, 0, '1 of 16') || await says(q, 0, '2 of 16'))
+  },
+}
