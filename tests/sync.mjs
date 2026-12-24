@@ -142,3 +142,8 @@ const parts = {
     await tick(p, 0); await settled(p)
     const id = await p.evaluate(() => JSON.parse(localStorage.account).id)
     eq('nobody else’s pages come', (await post(other, { since: 0, changes: [] })).body.docs, [])
+    eq('refused: another account, bad input', [(await post(other, { account: id, since: 0, changes: [] })).status, ...await Promise.all([{ since: -1, changes: [] }, { since: 0 }, { since: 0, changes: [{ key: '../x', rev: 0, data: '' }] }, { since: 0, changes: [{ key: 'day:x', rev: 'a', data: '' }] }, { since: 0, changes: Array(101).fill({ key: 'day:x', rev: 0, data: null }) }].map(async (x) => (await post(other, x)).status))], [409, 400, 400, 400, 400, 400])
+    eq('refused: not signed in, another site', await Promise.all([{ Origin: U.slice(0, -1) }, { Origin: 'https://evil.example' }].map((headers) => fetch(U + 'api/sync', { method: 'POST', headers, body: '{}' }).then((r) => r.status))), [401, 403])
+    // Someone else signs in in another tab: the first tab must not save into their box
+    await tick(p, 1); await p.context().addCookies((await other.context().cookies(U)).filter((x) => x.name === '__Host-session'))
+    await nudge(p); await p.waitForSelector('.card'); ok('pages follow who is signed in', await says(p, 0, '0 of 16'))
