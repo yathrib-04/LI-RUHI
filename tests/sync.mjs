@@ -122,3 +122,6 @@ const parts = {
     eq('two tabs save together', Object.keys((await page(other)).prayer).length, 2)
   },
 
+  // The same backup opened on two devices, and years of pages
+  async years() {
+    const day = (i) => new Date(Date.UTC(2023, 0, 1 + i)).toISOString().slice(0, 10), many = 1300
