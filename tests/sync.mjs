@@ -107,3 +107,6 @@ const parts = {
     await signIn(phone); ok('signing in brings them back', await says(phone, 0, '4 of 16') && await says(phone, 6, '0 of 1'))
   },
 
+  // The answer is lost on the way back, and the person writes on
+  async lost() {
+    const [p, other] = [await device('bilal'), await device('bilal')]
