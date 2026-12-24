@@ -110,3 +110,7 @@ const parts = {
   // The answer is lost on the way back, and the person writes on
   async lost() {
     const [p, other] = [await device('bilal'), await device('bilal')]
+    await settled(p); let lose = 2
+    await p.route('**/api/sync', async (r) => { if (lose > 0) { lose--; await r.fetch(); await r.abort() } else await r.continue() })
+    await write(p, 5, 'Alhamdulillah'); await add(p, 6, ['Read']); await nudge(p); await until('the first answer is lost', () => lose < 2); await p.waitForTimeout(300)
+    await write(p, 5, 'Alhamdulillah for all'); await nudge(p); await until('the second answer is lost', () => lose < 1); await p.waitForTimeout(300)
