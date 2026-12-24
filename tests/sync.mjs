@@ -158,3 +158,5 @@ const parts = {
     await q.goto(U); await signIn(q); await q.getByText('Bringing your pages…').waitFor(); ok('says when pages are on their way', true); await q.getByText('Bringing your pages…').waitFor({ state: 'detached' }); ok('and then they are there', await says(q, 0, '1 of 16') || await says(q, 0, '2 of 16'))
   },
 }
+await Promise.all(Object.entries(parts).map(([name, run]) => run().catch((e) => ok(name, false, e.stack.slice(0, 600)))))
+await b.close()
