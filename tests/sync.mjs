@@ -114,3 +114,7 @@ const parts = {
     await p.route('**/api/sync', async (r) => { if (lose > 0) { lose--; await r.fetch(); await r.abort() } else await r.continue() })
     await write(p, 5, 'Alhamdulillah'); await add(p, 6, ['Read']); await nudge(p); await until('the first answer is lost', () => lose < 2); await p.waitForTimeout(300)
     await write(p, 5, 'Alhamdulillah for all'); await nudge(p); await until('the second answer is lost', () => lose < 1); await p.waitForTimeout(300)
+    await write(p, 5, 'Al hamdu lillah for everything'); await meet(p, other)
+    eq('a lost answer never doubles words', [(await page(p)).grateful, (await page(other)).grateful, await names(other, 'todos')], ['Al hamdu lillah for everything', 'Al hamdu lillah for everything', ['Read']])
+    // Two tabs of one browser
+    const tab = await p.context().newPage(); await tab.goto(U); await tab.waitForSelector('.card')
