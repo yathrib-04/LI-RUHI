@@ -133,3 +133,7 @@ const parts = {
     eq('the same list on two devices is not doubled', [await names(p, 'todos'), await names(other, 'todos'), await names(p, 'duas')], [['Same', 'Task'], ['Same', 'Task'], ['Dua']])
     const from = Date.now(), third = await device('yusuf'); await settled(third); const took = Date.now() - from
     const days = await rows(third, 'days'); ok(`${many} days open on a new device`, days.length === many && days[many - 1].grateful.startsWith(`day ${many - 1} `), days.length)
+    ok('within 10 seconds', took < 10_000, String(took))
+    await tick(third, 0); await third.locator('footer button').nth(2).click(); await third.getByText('Totals').first().waitFor()
+  },
+
