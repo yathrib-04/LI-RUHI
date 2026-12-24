@@ -47,7 +47,11 @@ async function run(name, port) {
   await check(name, [app, google, dir])
 }
 try {
-  await Promise.all([run('signin', 8790), run('planner', 8791), runReminder(8792)])
+  const all = {
+    merge: () => check('merge', []), signin: () => run('signin', 8790), planner: () => run('planner', 8791),
+    reminder: () => runReminder(8792), sync: () => run('sync', 8793),
+  }
+  await Promise.all(process.argv[2] ? [all[process.argv[2]]()] : Object.values(all).map((test) => test()))
 } finally {
   for (const s of started) s.kill()
   rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
