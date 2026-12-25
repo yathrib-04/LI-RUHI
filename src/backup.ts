@@ -168,3 +168,13 @@ export function useAutoBackup(today: string): FolderState {
       if (!keys.some((k) => /\/(days|todos|duas)\//.test(k))) return
       clearTimeout(timer)
       timer = window.setTimeout(save, 3000)
+    }
+    Dexie.on('storagemutated', changed)
+    return () => {
+      clearTimeout(timer)
+      Dexie.on.storagemutated.unsubscribe(changed)
+    }
+  }, [today])
+  return state
+}
+
