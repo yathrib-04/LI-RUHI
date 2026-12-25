@@ -127,3 +127,10 @@ export async function folderState(): Promise<FolderState> {
   return (await chosen.queryPermission({ mode: 'readwrite' })) === 'granted' ? 'ready' : 'asks'
 }
 
+export async function chooseFolder() {
+  const chosen = await picker.showDirectoryPicker!({ id: 'li-ruhi', mode: 'readwrite' })
+  await db.meta.put({ key: 'folder', value: chosen })
+  await db.meta.delete('folderSaved')
+  await saveToFolder()
+}
+
