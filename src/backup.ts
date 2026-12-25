@@ -121,3 +121,9 @@ export type FolderState = 'none' | 'ready' | 'asks'
 
 const folder = async () => (await db.meta.get('folder'))?.value as Folder | undefined
 
+export async function folderState(): Promise<FolderState> {
+  const chosen = canUseFolder() ? await folder() : undefined
+  if (!chosen) return 'none'
+  return (await chosen.queryPermission({ mode: 'readwrite' })) === 'granted' ? 'ready' : 'asks'
+}
+
