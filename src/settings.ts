@@ -19,3 +19,12 @@ export function useSettings() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', page)
   }, [dark])
 
+  useEffect(() => {
+    write('language', language)
+    document.documentElement.lang = language
+    // public/push.js reads the reminder's words from here while the app is closed
+    globalThis.caches?.open('li-ruhi-words')
+      .then((words) => words.put('/reminder-words', new Response(LANGUAGES[language].reminderWords)))
+      .catch(() => {})
+  }, [language])
+
