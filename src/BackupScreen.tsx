@@ -30,3 +30,16 @@ export function BackupScreen({ today, folder, onRestored }: {
       setNote(e instanceof NotOurs ? t.notOurs : e instanceof Newer ? t.newer : t.failed)
     })
   }
+  const look = (json: string) => {
+    setFound(readBackup(json))
+    requestAnimationFrame(() => answer.current?.scrollIntoView({ block: 'nearest' }))
+  }
+  const download = () => run(async () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(await makeBackup())], { type: 'application/json' }))
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `li-ruhi-${today}.json`
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  })
+
