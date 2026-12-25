@@ -94,3 +94,20 @@ export function BackupScreen({ today, folder, onRestored }: {
         </section>
       )}
 
+      <section>
+        <h3>{t.copies}</h3>
+        <p className="hint left">{t.copiesHint}</p>
+        {copies.length === 0 && <p>{t.noCopies}</p>}
+        {copies.map((at) => (
+          <div className="item" key={at}>
+            <div className="row">{when(at)}</div>
+            <button className="button" aria-label={`${t.open}: ${when(at)}`} onClick={() => run(async () => {
+              const copy = await db.copies.get(at)
+              if (copy) look(copy.data)
+            })}>{t.open}</button>
+          </div>
+        ))}
+      </section>
+    </>
+  )
+}
