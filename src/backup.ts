@@ -134,3 +134,9 @@ export async function chooseFolder() {
   await saveToFolder()
 }
 
+export async function allowFolder(): Promise<boolean> {
+  if ((await (await folder())?.requestPermission({ mode: 'readwrite' })) !== 'granted') return false
+  await saveToFolder()
+  return true
+}
+
