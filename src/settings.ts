@@ -28,3 +28,6 @@ export function useSettings() {
       .catch(() => {})
   }, [language])
 
+  return { dark, setDark, language, setLanguage }
+}
+export type Settings = ReturnType<typeof useSettings>
