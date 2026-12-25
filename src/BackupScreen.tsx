@@ -43,3 +43,17 @@ export function BackupScreen({ today, folder, onRestored }: {
     setTimeout(() => URL.revokeObjectURL(url), 60_000)
   })
 
+  return (
+    <>
+      <h3>{t.myFile}</h3>
+      <p className="hint left">{t.fileHint}</p>
+      <div className="kinds">
+        <button className="button solid" onClick={download}>{t.export}</button>
+        <button className="button" onClick={() => input.current?.click()}>{t.import}</button>
+      </div>
+      <input ref={input} type="file" hidden aria-label={t.import} onChange={(e) => {
+        const file = e.target.files?.[0]
+        e.target.value = '' // so the same file can be chosen again
+        setFound(null)
+        if (file) run(async () => look(await file.text()))
+      }} />
