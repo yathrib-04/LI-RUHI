@@ -19,3 +19,14 @@ export function BackupScreen({ today, folder, onRestored }: {
   const copies = useLiveQuery(() => db.copies.orderBy('at').reverse().primaryKeys()) ?? []
   const saved = useLiveQuery(() => db.meta.get('folderSaved'))?.value as string | undefined
 
+  const when = (iso: string) => {
+    const at = new Date(iso)
+    return `${longDate(dayKey(at), t, today)}, ${at.toTimeString().slice(0, 5)}`
+  }
+  const run = (action: () => Promise<void>) => {
+    setNote('')
+    action().catch((e) => {
+      if (e instanceof DOMException && e.name === 'AbortError') return // the picker was closed
+      setNote(e instanceof NotOurs ? t.notOurs : e instanceof Newer ? t.newer : t.failed)
+    })
+  }
