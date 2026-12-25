@@ -154,3 +154,17 @@ async function saveToFolder() {
   await db.meta.put({ key: 'folderSaved', value: backup.savedAt })
 }
 
+/** Keeps the daily copy and the folder up to date. Tells if the folder needs permission again. */
+export function useAutoBackup(today: string): FolderState {
+  const [state, setState] = useState<FolderState>('none')
+  useEffect(() => {
+    let timer = 0
+    const save = () => saveToFolder().catch(() => {}).then(folderState).then(setState).catch(() => {})
+    dailyCopy(today).catch(() => {})
+    save()
+    const changed = (parts: object) => {
+      const keys = Object.keys(parts)
+      if (keys.some((k) => k.includes('/meta/'))) folderState().then(setState, () => {})
+      if (!keys.some((k) => /\/(days|todos|duas)\//.test(k))) return
+      clearTimeout(timer)
+      timer = window.setTimeout(save, 3000)
