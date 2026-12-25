@@ -76,3 +76,21 @@ export function BackupScreen({ today, folder, onRestored }: {
         {note && <p className="ask">{note}</p>}
       </div>
 
+      {canUseFolder() && (
+        <section>
+          <h3>{t.folder}</h3>
+          <p className="hint left">{folder === 'asks' ? t.folderAsks : t.folderHint}</p>
+          {folder !== 'none' && saved && <p className="hint left">{t.folderSaved(when(saved))}</p>}
+          <div className="kinds">
+            {folder === 'asks' && (
+              <button className="button solid" onClick={() => run(async () => void (await allowFolder()))}>
+                {t.allowSaving}
+              </button>
+            )}
+            <button className={folder === 'none' ? 'button solid' : 'button'} onClick={() => run(chooseFolder)}>
+              {folder === 'none' ? t.chooseFolder : t.otherFolder}
+            </button>
+          </div>
+        </section>
+      )}
+
