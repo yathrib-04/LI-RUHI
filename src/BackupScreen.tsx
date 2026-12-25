@@ -8,3 +8,14 @@ import { dayKey, longDate } from './dates'
 import { db } from './db'
 import { useText } from './text'
 
+export function BackupScreen({ today, folder, onRestored }: {
+  today: string; folder: FolderState; onRestored: () => void
+}) {
+  const t = useText()
+  const [found, setFound] = useState<Backup | null>(null)
+  const [note, setNote] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const answer = useRef<HTMLDivElement>(null)
+  const copies = useLiveQuery(() => db.copies.orderBy('at').reverse().primaryKeys()) ?? []
+  const saved = useLiveQuery(() => db.meta.get('folderSaved'))?.value as string | undefined
+
