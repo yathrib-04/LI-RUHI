@@ -140,3 +140,5 @@ export async function allowFolder(): Promise<boolean> {
   return true
 }
 
+const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
+
