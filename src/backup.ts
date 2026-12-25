@@ -142,3 +142,15 @@ export async function allowFolder(): Promise<boolean> {
 
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday']
 
+/** One file for each weekday, so a damaged file never costs more than a day. */
+async function saveToFolder() {
+  if ((await folderState()) !== 'ready') return
+  const backup = await makeBackup()
+  const local = new Date()
+  const name = `li-ruhi-${DAYS[local.getDay()]}.json`
+  const file = await (await (await folder())!.getFileHandle(name, { create: true })).createWritable()
+  await file.write(JSON.stringify(backup))
+  await file.close()
+  await db.meta.put({ key: 'folderSaved', value: backup.savedAt })
+}
+
