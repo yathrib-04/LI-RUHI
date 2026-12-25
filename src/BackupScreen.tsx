@@ -57,3 +57,22 @@ export function BackupScreen({ today, folder, onRestored }: {
         setFound(null)
         if (file) run(async () => look(await file.text()))
       }} />
+      <div ref={answer} role="status">
+        {found && (
+          <div className="found">
+            <p>{t.found(found.days.length, found.todos.length, found.duas.length)}</p>
+            <p className="hint left">{t.mergeHint}</p>
+            <div className="kinds">
+              <button className="button solid" onClick={() => run(async () => {
+                await restore(found)
+                setFound(null)
+                setNote(t.broughtIn)
+                onRestored()
+              })}>{t.bringIn}</button>
+              <button className="button" onClick={() => setFound(null)}>{t.cancel}</button>
+            </div>
+          </div>
+        )}
+        {note && <p className="ask">{note}</p>}
+      </div>
+
