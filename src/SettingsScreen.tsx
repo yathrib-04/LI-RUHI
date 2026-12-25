@@ -2,3 +2,12 @@ import { TickRow } from './screens'
 import type { Settings } from './settings'
 import { useText } from './text'
 
+export function SettingsScreen({ dark, setDark, language, setLanguage }: Settings) {
+  const t = useText()
+  return (
+    <>
+      <TickRow on={dark} set={setDark}>{t.darkMode}</TickRow>
+      <TickRow on={language === 'am'} set={(on) => setLanguage(on ? 'am' : 'en')}>አማርኛ</TickRow>
+    </>
+  )
+}
