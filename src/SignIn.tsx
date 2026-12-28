@@ -51,6 +51,7 @@ export function SignIn() {
       <footer className="one">
         <button className="button" lang={language === 'am' ? 'en' : 'am'}
           onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}>{language === 'am' ? 'English' : 'አማርኛ'}</button>
+        <a className="button" href="/privacy">{t.howKept}</a>
       </footer>
     </div>
   )

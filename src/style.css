@@ -76,6 +76,7 @@ header .arabic { color: var(--accent); font-size: 36px; line-height: 1.4; }
 .paper h3 { font-size: 16px; }
 .button { min-height: 44px; padding: 8px 17px; border-radius: 8px; font-size: 15px; }
 .button.solid { background: var(--accent); color: var(--on-accent); }
+a.button { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
 nav { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 8px; margin-top: 26px; }
 nav .button { min-height: 52px; padding: 8px 4px; }
 
@@ -163,6 +164,7 @@ footer .asks { color: var(--accent); }
 }
 .google svg { width: 20px; height: 20px; }
 footer.one { grid-template-columns: 1fr; }
+footer.one .button { justify-content: center; }
 
 /* Past days */
 .button:disabled { opacity: .35; cursor: default; }
@@ -189,3 +191,6 @@ footer.one { grid-template-columns: 1fr; }
 section { margin-top: 28px; }
 .found { border: 1px solid var(--border); padding: 14px; margin-top: 14px; }
 .item .button { flex: none; }
+/* Privacy */
+.privacy section { margin-top: 18px; }
+.privacy .hint { margin: 22px 0 0; }

@@ -34,6 +34,7 @@ export function SettingsScreen({ today, dark, setDark, language, setLanguage }: 
         <p className="hint left">{t.myDataHint}</p>
         <div className="kinds">
           <button className="button solid" onClick={() => run('data', () => downloadData(today), t.dataSaved)}>{t.downloadData}</button>
+          <a className="button" href="/privacy">{t.privacy}</a>
         </div>
         {says('data')}
       </section>
