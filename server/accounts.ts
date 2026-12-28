@@ -41,12 +41,51 @@ export async function findOrAddGoogleUser(env: Env, googleId: string, email: str
   return user!
 }
 
+const passwordHash = (salt: string, key: string) => fingerprint(`${salt}.${key}`)
+
+/** Returns null if there is already an account with this email, of either kind. */
+export async function addWithPassword(env: Env, email: string, key: string): Promise<User | null> {
+  if (await env.DB.prepare('SELECT 1 FROM users WHERE email = ? LIMIT 1').bind(email).first()) return null
+  const user = { id: crypto.randomUUID(), email }, salt = randomKey()
+  try {
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO users (id, email, created_at) VALUES (?, ?, ?)').bind(user.id, email, now()),
+      env.DB.prepare('INSERT INTO passwords (email, user_id, salt, hash) VALUES (?, ?, ?, ?)')
+        .bind(email, user.id, salt, await passwordHash(salt, key)),
+    ])
+  } catch (error) {
+    if (String(error).includes('UNIQUE')) return null // made twice at the same moment
+    throw error
+  }
+  return user
+}
+
+export async function checkPassword(env: Env, email: string, key: string): Promise<User | null> {
+  const row = await env.DB.prepare('SELECT user_id, salt, hash FROM passwords WHERE email = ?').bind(email)
+    .first<{ user_id: string; salt: string; hash: string }>()
+  const bytes = (text: string) => new TextEncoder().encode(text)
+  const hash = await passwordHash(row?.salt ?? '', key)
+  const right = crypto.subtle.timingSafeEqual(bytes(hash), bytes(row?.hash ?? hash.replace(/./g, '-')))
+  return row && right ? { id: row.user_id, email } : null
+}
+
+/** Counts a try. False once there were more than `most` within `seconds`. */
+export async function allow(env: Env, what: string, most: number, seconds: number): Promise<boolean> {
+  const count = await env.DB.prepare(
+    `INSERT INTO tries (id, count, until) VALUES (?1, 1, ?2 + ?3) ON CONFLICT (id) DO UPDATE SET
+     count = iif(until < ?2, 1, count + 1), until = iif(until < ?2, ?2 + ?3, until) RETURNING count`,
+  ).bind(await fingerprint(what), now(), seconds).first<number>('count')
+  return count! <= most
+}
+export const forgive = async (env: Env, what: string) =>
+  void await env.DB.prepare('DELETE FROM tries WHERE id = ?').bind(await fingerprint(what)).run()
 /** Signs this device in. Returns the cookie to send. */
 export async function startSession(env: Env, user: User): Promise<string> {
   const key = randomKey()
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now()),
     env.DB.prepare('DELETE FROM ended WHERE until < ?').bind(now()),
+    env.DB.prepare('DELETE FROM tries WHERE until < ?').bind(now()),
     env.DB.prepare('INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)')
       .bind(await fingerprint(key), user.id, now() + STAY),
   ])
@@ -88,6 +127,7 @@ export async function removeUser(env: Env, user: User): Promise<void> {
   await env.DB.batch([
     env.DB.prepare('INSERT INTO ended (id, user_id, until) SELECT id, user_id, expires_at FROM sessions WHERE user_id = ?'),
     env.DB.prepare('DELETE FROM sessions WHERE user_id = ?'),
+    env.DB.prepare('DELETE FROM passwords WHERE user_id = ?'),
     env.DB.prepare('DELETE FROM users WHERE id = ?'),
   ].map((step) => step.bind(user.id)))
 }
