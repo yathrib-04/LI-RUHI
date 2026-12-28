@@ -29,12 +29,18 @@ createRoot(document.getElementById('root')!).render(
 )
 
 // An installed app can stay open for days. Look for a new version whenever it is
-// opened again, and change over while it is out of sight. Every word is already saved.
+// opened again, and change over at once if nobody has touched the page yet, otherwise
+// while it is out of sight, so that nothing jumps under someone's fingers.
 const workers = navigator.serviceWorker
 if (workers) {
   const updating = !!workers.controller
   let fresh = false
-  workers.addEventListener('controllerchange', () => { fresh = updating })
+  let touched = false
+  for (const touch of ['pointerdown', 'keydown', 'input']) addEventListener(touch, () => { touched = true }, { capture: true, once: true })
+  workers.addEventListener('controllerchange', () => {
+    fresh = updating
+    if (fresh && (!touched || document.hidden)) location.reload()
+  })
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && fresh) location.reload()
     if (!document.hidden) workers.getRegistration().then((r) => r?.update()).catch(() => {})

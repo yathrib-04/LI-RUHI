@@ -49,7 +49,7 @@ async function run(name, port) {
 }
 try {
   const all = {
-    merge: () => check('merge', []), signin: () => run('signin', 8790), planner: () => run('planner', 8791),
+    merge: () => check('merge', []), update: () => check('update', ['8996']), signin: () => run('signin', 8790), planner: () => run('planner', 8791),
     reminder: () => runReminder(8792), sync: () => run('sync', 8793), account: () => run('account', 8794), email: () => run('email', 8795),
   }
   await Promise.all(process.argv[2] ? [all[process.argv[2]]()] : Object.values(all).map((test) => test()))
