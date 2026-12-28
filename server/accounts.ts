@@ -33,11 +33,28 @@ export function readCookie(request: Request, name: string): string | undefined {
   return request.headers.get('Cookie')?.split('; ').find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1)
 }
 
-export async function findOrAddGoogleUser(env: Env, googleId: string, email: string): Promise<User> {
+/**
+ * `confirmed` means that Google itself runs this email address, so the person really owns it.
+ * If someone made an account with it and a password, it is theirs: they get it, and the
+ * password and every device signed in with it stop working, in case it was not them.
+ */
+export async function findOrAddGoogleUser(env: Env, googleId: string, address: string, confirmed: boolean): Promise<User> {
+  const email = address.toLowerCase()
+  const known = await env.DB.prepare('SELECT id FROM users WHERE google_id = ?').bind(googleId).first('id')
+  const theirs = !known && confirmed &&
+    await env.DB.prepare('SELECT user_id FROM passwords WHERE email = ?').bind(email).first<string>('user_id')
+  if (theirs) {
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM passwords WHERE user_id = ?').bind(theirs),
+      env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(theirs),
+      env.DB.prepare('UPDATE users SET google_id = ? WHERE id = ?').bind(googleId, theirs),
+    ])
+    return { id: theirs, email }
+  }
   const user = await env.DB.prepare(
     `INSERT INTO users (id, google_id, email, created_at) VALUES (?, ?, ?, ?)
      ON CONFLICT (google_id) DO UPDATE SET email = excluded.email RETURNING id, email`,
-  ).bind(crypto.randomUUID(), googleId, email.toLowerCase(), now()).first<User>()
+  ).bind(crypto.randomUUID(), googleId, email, now()).first<User>()
   return user!
 }
 
@@ -79,6 +96,7 @@ export async function allow(env: Env, what: string, most: number, seconds: numbe
 }
 export const forgive = async (env: Env, what: string) =>
   void await env.DB.prepare('DELETE FROM tries WHERE id = ?').bind(await fingerprint(what)).run()
+
 /** Signs this device in. Returns the cookie to send. */
 export async function startSession(env: Env, user: User): Promise<string> {
   const key = randomKey()
@@ -113,6 +131,7 @@ export async function endSession(request: Request, env: Env): Promise<string> {
   if (key) await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(await fingerprint(key)).run()
   return cookie(SESSION, '', 0)
 }
+
 /** What is kept about someone besides their pages. */
 export async function aboutUser(env: Env, user: User) {
   const row = await env.DB.prepare(
@@ -121,6 +140,7 @@ export async function aboutUser(env: Env, user: User) {
   ).bind(user.id).first<{ created_at: number; google: number; devices: number }>()
   return { email: user.email, signsInWith: row!.google ? 'Google' : 'password', since: new Date(row!.created_at * 1000).toISOString(), devicesSignedIn: row!.devices }
 }
+
 /** Deletes someone and all their pages. If a step fails, asking again finishes it. */
 export async function removeUser(env: Env, user: User): Promise<void> {
   await env.BOX.getByName(user.id).remove()
