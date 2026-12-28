@@ -1,45 +1,5 @@
 // Pages in the account: two devices, no internet, lost answers, signing out, and what was written before accounts.
-import { chromium } from 'playwright-core'
-const [U, GOOGLE] = process.argv.slice(2)
-const ok = (n, c, x = '') => console.log(`${c ? 'PASS' : 'FAIL'} ${n} ${c ? '' : typeof x === 'string' ? x : JSON.stringify(x)}`)
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' })
-const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-
-/** A new browser of this person. `before` runs on the sign-in page. */
-async function device(person, before) {
-  const c = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true })
-  await c.addCookies([{ name: 'person', value: person, url: GOOGLE }])
-  const p = await c.newPage()
-  p.setDefaultTimeout(12_000)
-  p.on('pageerror', (e) => ok(`page error (${person})`, false, e.message))
-  await p.goto(U)
-  await p.waitForSelector('.google')
-  if (before) await before(p)
-  await signIn(p)
-  return p
-}
-async function signIn(p) { await p.locator('.google').click(); await p.waitForSelector('footer button >> nth=5') }
-const rows = (p, store) => p.evaluate((store) => new Promise(async (done, no) => {
-  const id = JSON.parse(localStorage.account).id, name = localStorage.owner === id ? 'li-ruhi' : `li-ruhi-${id}`
-  const open = indexedDB.open(name)
-  open.onerror = () => no(open.error)
-  open.onsuccess = () => { const all = open.result.transaction(store).objectStore(store).getAll(); all.onsuccess = () => { open.result.close(); done(all.result) } }
-}), store)
-const nudge = (p) => p.evaluate(() => window.dispatchEvent(new Event('focus')))
-const until = async (n, test) => { for (let i = 0; i < 60; i++) { if (await test()) return true; await new Promise((r) => setTimeout(r, 150)) } ok(n, false, 'waited too long'); return false }
-const settled = async (p) => { await Promise.all([p.waitForResponse(/api\/sync/, { timeout: 3000 }).catch(() => {}), nudge(p)]); return until('saving finishes', async () => (await rows(p, 'meta')).some((m) => m.key === 'syncReady') && !(await rows(p, 'outbox')).length) }
-/** Both devices hear from the account until neither has anything new. */
-const meet = async (...all) => { for (let i = 0; i < 2; i++) for (const p of all) await settled(p); await new Promise((r) => setTimeout(r, 300)); for (const p of all) await settled(p) }
-const card = (p, i) => p.locator('.card').nth(i), home = async (p) => { await p.goBack(); await p.waitForSelector('footer') }
-const inCard = async (p, i, action) => { await card(p, i).click(); await action(); await p.waitForTimeout(100); await home(p) }
-const tick = (p, n) => inCard(p, 0, () => p.getByRole('checkbox').nth(n).click())
-const write = (p, i, words) => inCard(p, i, () => p.locator('textarea').fill(words))
-const add = (p, i, words) => inCard(p, i, async () => { for (const w of words) { await p.locator('.add input').fill(w); await p.keyboard.press('Enter'); await p.getByText(w, { exact: true }).waitFor() } })
-const page = async (p) => (await rows(p, 'days')).find((d) => d.date === today)
-const names = async (p, store) => (await rows(p, store)).sort((x, y) => x.at - y.at).map((x) => x.text)
-const says = (p, i, words) => card(p, i).filter({ hasText: words }).waitFor().then(() => true, () => false)
-const eq = (n, got, want) => ok(n, JSON.stringify(got) === JSON.stringify(want), got)
-const post = (p, body, path = '/api/sync') => p.evaluate(([body, path]) => fetch(path, { method: 'POST', body: JSON.stringify({ account: JSON.parse(localStorage.account).id, ...body }) }).then(async (r) => ({ status: r.status, body: r.ok ? await r.json() : null })), [body, path])
+import { U, GOOGLE, home, ok, b, device, signIn, rows, nudge, until, settled, meet, card, inCard, tick, write, add, page, names, says, eq, post, today, runAll } from './devices.mjs'
 
 const parts = {
   // A phone with pages from the version that is live today (database 2), then a second device
@@ -158,5 +118,4 @@ const parts = {
     await q.goto(U); await signIn(q); await q.getByText('Bringing your pages…').waitFor(); ok('says when pages are on their way', true); await q.getByText('Bringing your pages…').waitFor({ state: 'detached' }); ok('and then they are there', await says(q, 0, '1 of 16') || await says(q, 0, '2 of 16'))
   },
 }
-await Promise.all(Object.entries(parts).map(([name, run]) => run().catch((e) => ok(name, false, e.stack.slice(0, 600)))))
-await b.close()
+await runAll(parts)
