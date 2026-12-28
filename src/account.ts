@@ -44,8 +44,10 @@ export async function checkAccount(): Promise<void> {
   else throw new Error(`Account check answered ${response.status}`)
 }
 
-export async function signOut(): Promise<void> {
+/** `clear` takes this person's pages off the device, once the server has let go of it. */
+export async function signOut(clear: () => Promise<void>): Promise<void> {
   const response = await fetch('/api/auth/signout', { method: 'POST' })
   if (!response.ok) throw new Error(`Sign out answered ${response.status}`)
+  await clear().catch(() => {})
   change(null)
 }

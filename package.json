@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && tsc -p reminder && tsc -p functions && vite build",
-    "preview": "wrangler d1 migrations apply li-ruhi --local && wrangler pages dev",
+    "build": "tsc --noEmit && tsc -p reminder && tsc -p functions && tsc -p box && vite build",
+    "preview": "wrangler d1 migrations apply li-ruhi --local && wrangler pages dev -c wrangler.jsonc -c box/wrangler.jsonc",
     "reminder:setup": "node reminder/setup.mjs",
-    "deploy": "npm run build && wrangler d1 migrations apply li-ruhi --remote && wrangler pages deploy --branch main",
+    "deploy": "npm run build && wrangler d1 migrations apply li-ruhi --remote && wrangler deploy -c box/wrangler.jsonc && wrangler pages deploy --branch main",
     "test": "npm run build && node tests/run.mjs"
   },
   "dependencies": {

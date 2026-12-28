@@ -2,7 +2,10 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useState, type ReactNode } from 'react'
 import { AzkarCircle } from './AzkarCircle'
 import { AZKAR, azkarTotal, HABITS, PRAYER_COLUMNS, PRAYERS, SADAQAH } from './content'
-import { birrOf, db, monthDays, type Change, type Day, type Place } from './db'
+import {
+  addDuas, addTodos, allDuas, allTodos, birrOf, monthDays, removeDua, removeTodo, tickTodo,
+  type Change, type Day, type Place,
+} from './db'
 import type { CardId } from './Pictures'
 import { useText } from './text'
 
@@ -216,14 +219,14 @@ function Remove({ what, onClick }: { what: string; onClick: () => void }) {
 
 function Todo() {
   const t = useText()
-  const todos = useLiveQuery(() => db.todos.toArray()) ?? []
+  const todos = useLiveQuery(allTodos) ?? []
   return (
     <>
-      <AddLine placeholder={t.newTask} add={(text) => db.todos.add({ text, done: false })} />
-      {todos.map(({ id, text, done }) => (
-        <div className="item" key={id}>
-          <TickRow on={done} set={(on) => void db.todos.update(id, { done: on })}>{text}</TickRow>
-          <Remove what={text} onClick={() => void db.todos.delete(id)} />
+      <AddLine placeholder={t.newTask} add={(text) => addTodos([{ text, done: false }])} />
+      {todos.map((x) => (
+        <div className="item" key={x.id}>
+          <TickRow on={x.done} set={(on) => void tickTodo(x, on)}>{x.text}</TickRow>
+          <Remove what={x.text} onClick={() => void removeTodo(x)} />
         </div>
       ))}
     </>
@@ -232,14 +235,14 @@ function Todo() {
 
 function Dua() {
   const t = useText()
-  const duas = useLiveQuery(() => db.duas.toArray()) ?? []
+  const duas = useLiveQuery(allDuas) ?? []
   return (
     <>
-      <AddLine placeholder={t.askAllah} add={(text) => db.duas.add({ text })} />
+      <AddLine placeholder={t.askAllah} add={(text) => addDuas([{ text }])} />
       {duas.map((d) => (
         <div className="item" key={d.id}>
           <div className="row" dir="auto">{d.text}</div>
-          <Remove what={d.text} onClick={() => void db.duas.delete(d.id)} />
+          <Remove what={d.text} onClick={() => void removeDua(d)} />
         </div>
       ))}
     </>

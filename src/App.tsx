@@ -4,7 +4,7 @@ import { BackupScreen } from './BackupScreen'
 import { useAutoBackup } from './backup'
 import { CARDS, isCard, isWritten, status } from './content'
 import { longDate, useToday } from './dates'
-import { db, loadDay, saveDay, visit, type Change, type Day } from './db'
+import { allTodos, loadDay, saveDay, visit, type Change, type Day } from './db'
 import { Calendar, Totals, Week } from './past'
 import { Picture, type CardId } from './Pictures'
 import { hasReminder, keepOn } from './reminder'
@@ -13,22 +13,31 @@ import { useRoute, type Route } from './route'
 import { SCREENS } from './screens'
 import { SettingsScreen } from './SettingsScreen'
 import { useSettings } from './settings'
+import { isReady, onArrived, useSync } from './sync'
 import { LANGUAGES, TextContext, useText } from './text'
 
 function useDay(date: string) {
   const [day, setDay] = useState<Day | null>(null)
   const [failed, setFailed] = useState(false)
   const [round, setRound] = useState(0)
+  const saving = useRef(0)
+  const reload = useCallback(() => setRound((n) => n + 1), [])
+  useEffect(() => onArrived(reload), [reload])
   useEffect(() => {
     let current = true
-    loadDay(date).then((d) => current && setDay(d), () => setFailed(true))
+    loadDay(date).then((d) => {
+      // While words are still being saved, what was read is already old. It is read again after.
+      if (current && !saving.current) setDay(d)
+    }, () => setFailed(true))
     return () => { current = false }
   }, [date, round])
   const change = useCallback((c: Change) => {
+    saving.current++
     setDay((d) => (d?.date === date ? c(d) : d))
-    saveDay(date, c).then(() => setFailed(false), () => setFailed(true))
-  }, [date])
-  const reload = useCallback(() => setRound((n) => n + 1), [])
+    saveDay(date, c).then(() => setFailed(false), () => setFailed(true)).finally(() => {
+      if (!--saving.current) reload()
+    })
+  }, [date, reload])
   return { day: day?.date === date ? day : null, change, failed, reload }
 }
 
@@ -62,7 +71,7 @@ const cardsFor = (route: Route) => CARDS.filter((c) => !route.date || !c.list)
 
 function Cards({ route, day, open }: Pick<PageProps, 'route' | 'day' | 'open'>) {
   const t = useText()
-  const todos = useLiveQuery(() => db.todos.toArray()) ?? []
+  const todos = useLiveQuery(allTodos) ?? []
   return (
     <main className="cards">
       {cardsFor(route).map((c) => (
@@ -109,6 +118,8 @@ export function App() {
   const date = (onPage && route.date) || today
   const { day, change, failed, reload } = useDay(date)
   const folder = useAutoBackup(today)
+  const ready = useLiveQuery(isReady)
+  useSync()
   const [welcome, setWelcome] = useState(false)
 
   useEffect(() => {
@@ -151,6 +162,7 @@ export function App() {
     ]
     return (
       <>
+        {ready === false && <p className="quiet" role="status">{navigator.onLine ? t.pagesComing : t.pagesLater}</p>}
         <Cards route={route} day={day} open={open} />
         <footer>
           {links.map(([to, name]) => (

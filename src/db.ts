@@ -15,22 +15,44 @@ export interface Day {
   book: { read: boolean; page: string }
   grateful: string
 }
-export interface Todo { id: number; text: string; done: boolean }
-export interface Dua { id: number; text: string }
+// `uid` is the same on every device; `at` is when it was added, and keeps the order
+interface Listed { id: number; uid: string; at: number; text: string }
+export interface Todo extends Listed { done: boolean }
+export type Dua = Listed
 interface Meta { key: string; value: string | FileSystemDirectoryHandle }
 export interface Copy { at: string; data: string } // a whole backup file, kept in the app
 
-// To add something later (such as the Ramadan plan), add a version(3) with
-// the new table. Existing days are carried over untouched.
+/** Something changed here that the account does not have yet. `sent` is what went out without an answer so far. */
+interface Waiting { key: string; sent?: string | null }
+/** What the account has, as this device last saw it. */
+interface Synced { key: string; rev: number; data: string | null }
+
+// To add something later (such as the Ramadan plan), add a version(4) with the new
+// table, and its kind to KINDS in sync.ts. Existing days are carried over untouched.
 const db = new Dexie(databaseName()) as Dexie & {
   days: EntityTable<Day, 'date'>
   todos: EntityTable<Todo, 'id'>
   duas: EntityTable<Dua, 'id'>
   meta: EntityTable<Meta, 'key'>
   copies: EntityTable<Copy, 'at'>
+  outbox: EntityTable<Waiting, 'key'>
+  synced: EntityTable<Synced, 'key'>
 }
 db.version(1).stores({ days: 'date', todos: '++id', duas: '++id', meta: 'key' })
 db.version(2).stores({ copies: 'at' })
+db.version(3).stores({ todos: '++id, &uid, at', duas: '++id, &uid, at', outbox: 'key', synced: 'key' })
+  .upgrade(async (tx) => {
+    // Everything written before there were accounts has to go to the account too
+    const keys = (await tx.table('days').toCollection().primaryKeys()).map((date) => `day:${date}`)
+    for (const [table, kind] of [['todos', 'todo'], ['duas', 'dua']]) {
+      await tx.table(table).toCollection().modify((item) => {
+        item.uid = crypto.randomUUID()
+        item.at = item.id
+        keys.push(`${kind}:${item.uid}`)
+      })
+    }
+    await tx.table('outbox').bulkAdd(keys.map((key) => ({ key })))
+  })
 export { db }
 
 export function emptyDay(date: string): Day {
@@ -53,12 +75,50 @@ export async function loadDay(date: string): Promise<Day> {
 
 export type Change = (day: Day) => Day
 
+/** Tells sync.ts that something is waiting for the account. */
+export const written = new EventTarget()
+
+/** Notes what has to go to the account, in the same transaction as the change itself. */
+export async function note(keys: string[]) {
+  const there = await db.outbox.bulkGet(keys)
+  await db.outbox.bulkAdd(keys.filter((_, i) => !there[i]).map((key) => ({ key })))
+  written.dispatchEvent(new Event('change'))
+}
+
 /** Applies one change to the stored day, so nothing else in it can be lost. */
 export function saveDay(date: string, change: Change) {
-  return db.transaction('rw', db.days, async () => {
+  return db.transaction('rw', db.days, db.outbox, async () => {
     await db.days.put(change(await loadDay(date)))
+    await note([`day:${date}`])
   })
 }
+
+const listed = <T>(items: T[]) => items.map((item, i) => ({ ...item, uid: crypto.randomUUID(), at: Date.now() + i }))
+
+export const allTodos = () => db.todos.orderBy('at').toArray()
+export const addTodos = (items: Pick<Todo, 'text' | 'done'>[]) => db.transaction('rw', db.todos, db.outbox, async () => {
+  const added = listed(items)
+  await db.todos.bulkAdd(added)
+  await note(added.map((x) => `todo:${x.uid}`))
+})
+export const tickTodo = ({ id, uid }: Todo, done: boolean) => db.transaction('rw', db.todos, db.outbox, async () => {
+  if (await db.todos.update(id, { done })) await note([`todo:${uid}`])
+})
+export const removeTodo = ({ id, uid }: Todo) => db.transaction('rw', db.todos, db.outbox, async () => {
+  await db.todos.delete(id)
+  await note([`todo:${uid}`])
+})
+
+export const allDuas = () => db.duas.orderBy('at').toArray()
+export const addDuas = (items: Pick<Dua, 'text'>[]) => db.transaction('rw', db.duas, db.outbox, async () => {
+  const added = listed(items)
+  await db.duas.bulkAdd(added)
+  await note(added.map((x) => `dua:${x.uid}`))
+})
+export const removeDua = ({ id, uid }: Dua) => db.transaction('rw', db.duas, db.outbox, async () => {
+  await db.duas.delete(id)
+  await note([`dua:${uid}`])
+})
 
 /** The saved days from one date to another, both included. */
 export function daysFrom(first: string, last: string): Promise<Day[]> {

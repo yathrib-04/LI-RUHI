@@ -1,6 +1,6 @@
 import Dexie from 'dexie'
 import { useEffect, useState } from 'react'
-import { db, emptyDay, type Day, type Place } from './db'
+import { addDuas, addTodos, allDuas, allTodos, db, emptyDay, note, type Day, type Place } from './db'
 import { SADAQAH } from './content'
 
 /** One backup file: every day, task and dua. */
@@ -17,8 +17,8 @@ export async function makeBackup(): Promise<Backup> {
   return db.transaction('r', db.days, db.todos, db.duas, async () => ({
     app: 'li-ruhi', version: 1, savedAt: new Date().toISOString(),
     days: await db.days.toArray(),
-    todos: (await db.todos.toArray()).map(({ text, done }) => ({ text, done })),
-    duas: (await db.duas.toArray()).map(({ text }) => ({ text })),
+    todos: (await allTodos()).map(({ text, done }) => ({ text, done })),
+    duas: (await allDuas()).map(({ text }) => ({ text })),
   }))
 }
 
@@ -78,12 +78,13 @@ export function readBackup(json: string): Backup {
 /** Brings a backup in. Days in it replace the same days here; nothing else is removed. */
 export async function restore(backup: Backup) {
   await keepCopy() // so this can be undone too
-  await db.transaction('rw', db.days, db.todos, db.duas, async () => {
+  await db.transaction('rw', db.days, db.todos, db.duas, db.outbox, async () => {
     await db.days.bulkPut(backup.days)
+    await note([...new Set(backup.days.map((d) => `day:${d.date}`))])
     const tasks = new Set((await db.todos.toArray()).map((x) => x.text))
-    await db.todos.bulkAdd(backup.todos.filter((x) => !tasks.has(x.text)))
+    await addTodos(backup.todos.filter((x) => !tasks.has(x.text)))
     const duas = new Set((await db.duas.toArray()).map((x) => x.text))
-    await db.duas.bulkAdd(backup.duas.filter((x) => !duas.has(x.text)))
+    await addDuas(backup.duas.filter((x) => !duas.has(x.text)))
   })
 }
 

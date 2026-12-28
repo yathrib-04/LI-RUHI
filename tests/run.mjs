@@ -1,11 +1,12 @@
-// npm test: starts the app twice and the reminder backend once, each with its own database, and runs all tests.
+// npm test: starts the app three times and the reminder backend once, each with its own database, and runs all tests.
+// node tests/run.mjs sync: only that one, on the last build.
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const dir = mkdtempSync(join(tmpdir(), 'li-ruhi-test-')), wrangler = 'node_modules/.bin/wrangler', started = []
-const env = { ...process.env, WRANGLER_HIDE_BANNER: 'true', CI: '1' }
+const env = { ...process.env, WRANGLER_HIDE_BANNER: 'true', CI: '1', WRANGLER_REGISTRY_PATH: join(dir, 'registry') }
 const start = (cmd, args) => started.push(spawn(cmd, args, { env, stdio: 'ignore' }))
 let failed = 0
 
@@ -40,13 +41,17 @@ async function run(name, port) {
   const data = join(dir, name), google = `http://localhost:${port + 100}/`, app = `http://localhost:${port}/`
   migrate(data)
   start('node', ['tests/fake-google.mjs', String(port + 100)])
-  start(wrangler, ['pages', 'dev', '--port', String(port), '--inspector-port', String(port + 200), '--persist-to', data,
+  start(wrangler, ['pages', 'dev', '-c', 'wrangler.jsonc', '-c', 'box/wrangler.jsonc', '--port', String(port), '--inspector-port', String(port + 200), '--persist-to', data,
     ...['GOOGLE_CLIENT_ID=test-client', 'GOOGLE_CLIENT_SECRET=test-secret', `GOOGLE_AUTH_URL=${google}auth`, `GOOGLE_TOKEN_URL=${google}token`].flatMap((v) => ['-b', v])])
   await ready(app + 'api/me', 401)
   await check(name, [app, google, dir])
 }
 try {
-  await Promise.all([run('signin', 8790), run('planner', 8791), runReminder(8792)])
+  const all = {
+    merge: () => check('merge', []), signin: () => run('signin', 8790), planner: () => run('planner', 8791),
+    reminder: () => runReminder(8792), sync: () => run('sync', 8793),
+  }
+  await Promise.all(process.argv[2] ? [all[process.argv[2]]()] : Object.values(all).map((test) => test()))
 } finally {
   for (const s of started) s.kill()
   rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })
