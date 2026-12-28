@@ -10,6 +10,8 @@ const FULL = 100_000_000 // bytes; more than a lifetime of writing, so nobody ca
  * versions of a page is done on the phone (src/merge.ts).
  */
 export class Box extends DurableObject {
+  private removed = false
+
   constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
     super(ctx, env)
     ctx.storage.sql.exec(`
@@ -23,6 +25,7 @@ export class Box extends DurableObject {
    * was made to the newest version; otherwise that version is in the answer, to be joined.
    */
   sync(since: number, changes: Doc[]): Answer {
+    if (this.removed) throw new Error('This account was deleted')
     const { sql } = this.ctx.storage
     return this.ctx.storage.transactionSync(() => {
       let last = sql.exec<{ rev: number }>('SELECT coalesce(max(rev), 0) AS rev FROM docs').one().rev
@@ -47,6 +50,12 @@ export class Box extends DurableObject {
       }
       return { saved: [...saved], docs, cursor: last, more: false }
     })
+  }
+
+  /** Empties the box for good. A device that is saving at this moment cannot fill it again. */
+  async remove(): Promise<void> {
+    this.removed = true
+    await this.ctx.storage.deleteAll()
   }
 }
 

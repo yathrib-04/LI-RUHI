@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useRef, useState } from 'react'
 import {
-  allowFolder, canUseFolder, chooseFolder, makeBackup, Newer, NotOurs, readBackup, restore,
+  allowFolder, canUseFolder, chooseFolder, makeBackup, Newer, NotOurs, readBackup, restore, saveFile,
   type Backup, type FolderState,
 } from './backup'
 import { dayKey, longDate } from './dates'
@@ -34,14 +34,7 @@ export function BackupScreen({ today, folder, onRestored }: {
     setFound(readBackup(json))
     requestAnimationFrame(() => answer.current?.scrollIntoView({ block: 'nearest' }))
   }
-  const download = () => run(async () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(await makeBackup())], { type: 'application/json' }))
-    const link = document.createElement('a')
-    link.href = url
-    link.download = `li-ruhi-${today}.json`
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 60_000)
-  })
+  const download = () => run(async () => saveFile(`li-ruhi-${today}.json`, await makeBackup()))
 
   return (
     <>

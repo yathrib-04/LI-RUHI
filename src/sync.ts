@@ -95,7 +95,7 @@ async function ask(body: { since: number; changes: Doc[] }): Promise<Answer> {
     keepalive: text.length < 20_000, // so closing the app does not stop it
     signal: AbortSignal.timeout(30_000),
   })
-  if (response.status === 401 || response.status === 409) await checkAccount() // signed out, or someone else
+  if (response.status === 401 || response.status === 409) await checkAccount(clearDevice) // signed out, deleted, or someone else
   if (!response.ok) throw new Error(`Saving answered ${response.status}`)
   return response.json()
 }
@@ -203,10 +203,15 @@ export function useSync() {
   }, [])
 }
 
+/** Takes this person's pages off the device and stops its reminder. */
+export async function clearDevice() {
+  if (await isOn()) await turnOff().catch(() => {})
+  await db.delete()
+}
+
 /** Signs out and takes the pages off this device, but only once the account has all of them. */
 export async function leave() {
   await sync()
   if (await isWaiting()) throw new Error('Not everything is saved yet')
-  if (await isOn()) await turnOff().catch(() => {})
-  await signOut(() => db.delete())
+  await signOut(clearDevice)
 }

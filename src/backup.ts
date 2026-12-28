@@ -2,6 +2,7 @@ import Dexie from 'dexie'
 import { useEffect, useState } from 'react'
 import { addDuas, addTodos, allDuas, allTodos, db, emptyDay, note, type Day, type Place } from './db'
 import { SADAQAH } from './content'
+import { sync } from './sync'
 
 /** One backup file: every day, task and dua. */
 export interface Backup {
@@ -20,6 +21,23 @@ export async function makeBackup(): Promise<Backup> {
     todos: (await allTodos()).map(({ text, done }) => ({ text, done })),
     duas: (await allDuas()).map(({ text }) => ({ text })),
   }))
+}
+
+export function saveFile(name: string, content: object) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(content)], { type: 'application/json' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = name
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+}
+
+/** Everything the account has about this person, in a file that Backup can open again. */
+export async function downloadData(today: string) {
+  await sync()
+  const response = await fetch('/api/account')
+  if (!response.ok) throw new Error(`Account data answered ${response.status}`)
+  saveFile(`li-ruhi-my-data-${today}.json`, { ...(await makeBackup()), account: await response.json() })
 }
 
 // ---- Reading a file. It may have been changed by hand, so only known parts are taken.

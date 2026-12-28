@@ -1,4 +1,4 @@
-// npm test: starts the app three times and the reminder backend once, each with its own database, and runs all tests.
+// npm test: starts the app five times and the reminder backend once, each with its own database, and runs all tests.
 // node tests/run.mjs sync: only that one, on the last build.
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -9,6 +9,7 @@ const dir = mkdtempSync(join(tmpdir(), 'li-ruhi-test-')), wrangler = 'node_modul
 const env = { ...process.env, WRANGLER_HIDE_BANNER: 'true', CI: '1', WRANGLER_REGISTRY_PATH: join(dir, 'registry') }
 const start = (cmd, args) => started.push(spawn(cmd, args, { env, stdio: 'ignore' }))
 let failed = 0
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { for (const s of started) s.kill(); process.exit(1) })
 
 // A key only for the tests
 const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])
@@ -48,8 +49,8 @@ async function run(name, port) {
 }
 try {
   const all = {
-    merge: () => check('merge', []), signin: () => run('signin', 8790), planner: () => run('planner', 8791),
-    reminder: () => runReminder(8792), sync: () => run('sync', 8793),
+    merge: () => check('merge', []), update: () => check('update', ['8996']), signin: () => run('signin', 8790), planner: () => run('planner', 8791),
+    reminder: () => runReminder(8792), sync: () => run('sync', 8793), account: () => run('account', 8794), email: () => run('email', 8795),
   }
   await Promise.all(process.argv[2] ? [all[process.argv[2]]()] : Object.values(all).map((test) => test()))
 } finally {

@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { enter } from './account'
+import { cleanEmail, SHORTEST } from './password'
 import { Picture } from './Pictures'
 import { useSettings } from './settings'
 import { LANGUAGES } from './text'
@@ -19,18 +21,54 @@ const GoogleMark = () => (
 export function SignIn() {
   const { language, setLanguage } = useSettings()
   const t = LANGUAGES[language]
-  const [failed] = useState(() => new URLSearchParams(location.search).get('signin') === 'failed')
+  const [note, setNote] = useState(() => (new URLSearchParams(location.search).get('signin') === 'failed' ? t.signInFailed : ''))
   const [online, setOnline] = useState(navigator.onLine)
+  const [create, setCreate] = useState(false)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [shown, setShown] = useState(false)
+  const [busy, setBusy] = useState(false)
+  // The password is the second step, with its own place in the history: the phone's back button returns to the email
+  const [second, setSecond] = useState(false)
+
   useEffect(() => {
-    if (location.search) history.replaceState(null, '', '/')
+    history.replaceState(null, '', '/')
     const look = () => setOnline(navigator.onLine)
+    const step = () => {
+      setSecond(history.state === 'password')
+      setPassword('')
+      setNote('')
+    }
     addEventListener('online', look)
     addEventListener('offline', look)
+    addEventListener('popstate', step)
     return () => {
       removeEventListener('online', look)
       removeEventListener('offline', look)
+      removeEventListener('popstate', step)
     }
   }, [])
+
+  const next = async (e: FormEvent) => {
+    e.preventDefault()
+    if (busy) return
+    if (!second) {
+      if (!cleanEmail(email)) return setNote(t.checkEmail)
+      history.pushState('password', '')
+      setNote('')
+      setShown(false)
+      return setSecond(true)
+    }
+    setBusy(true)
+    setNote(t.oneMoment)
+    const refusal = await enter(email, password, create).catch(() => 'offline' as const)
+    if (refusal) setNote(t.refusals[refusal]) // otherwise the planner opens
+    setBusy(false)
+  }
+  const swap = () => {
+    setCreate(!create)
+    setNote('')
+  }
 
   return (
     <div className="page">
@@ -40,17 +78,53 @@ export function SignIn() {
       </header>
       <main className="paper sign-in">
         <Picture of="prayer" />
-        <h2>{t.signIn}</h2>
+        <h2>{create ? t.createAccount : t.signIn}</h2>
         <p>{t.signInWords}</p>
-        {insideAnotherApp
-          ? <p>{t.openInBrowser(location.host)}</p>
-          : <a className="google" href="/api/auth/google"><GoogleMark />{t.withGoogle}</a>}
-        <p role="status">{!online ? t.needInternet : failed ? t.signInFailed : ''}</p>
-        <p className="hint">{t.signInHint}</p>
+        <form onSubmit={next}>
+          {!second && (
+            <>
+              {insideAnotherApp
+                ? <p>{t.openInBrowser(location.host)}</p>
+                : <a className="google" href="/api/auth/google"><GoogleMark />{t.withGoogle}</a>}
+              <p className="or"><span>{t.or}</span></p>
+            </>
+          )}
+          <label>{t.emailAddress}
+            <input type="email" name="email" autoComplete="username" required readOnly={second} maxLength={254}
+              placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          {second && (
+            <>
+              <label>{create ? t.choosePassword : t.password}
+                <input type={shown ? 'text' : 'password'} name="password" required autoFocus maxLength={200}
+                  autoComplete={create ? 'new-password' : 'current-password'} minLength={create ? SHORTEST : undefined}
+                  autoCapitalize="none" spellCheck={false}
+                  value={password} onChange={(e) => setPassword(e.target.value)} />
+              </label>
+              <button type="button" className="link" aria-pressed={shown} onClick={() => setShown(!shown)}>
+                {shown ? t.hidePassword : t.showPassword}
+              </button>
+              {create && <p className="hint left">{t.passwordHint(SHORTEST)}</p>}
+            </>
+          )}
+          <button className="wide" disabled={busy}>{!second ? t.withEmail : create ? t.createAccount : t.signIn}</button>
+        </form>
+        <p role="status">{note || (online ? '' : t.needInternet)}</p>
+        {second ? (
+          <>
+            {!create && (
+              <p><button className="link" onClick={() => setNote(t.forgotHelp)}>{t.forgot}</button></p>
+            )}
+            <p><button className="link" onClick={() => history.back()}>{t.otherEmail}</button></p>
+          </>
+        ) : (
+          <p>{create ? t.haveAccount : t.noAccount} <button className="link" onClick={swap}>{create ? t.signIn : t.createOne}</button></p>
+        )}
       </main>
       <footer className="one">
         <button className="button" lang={language === 'am' ? 'en' : 'am'}
           onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}>{language === 'am' ? 'English' : 'አማርኛ'}</button>
+        <a className="button" href="/privacy">{t.howKept}</a>
       </footer>
     </div>
   )

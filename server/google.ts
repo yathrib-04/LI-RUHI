@@ -19,7 +19,7 @@ export function googlePage(request: Request, env: Env, state: string, nonce: str
   return url.href
 }
 
-interface Claims { iss: string; aud: string; exp: number; nonce: string; sub: string; email?: string; email_verified?: boolean }
+interface Claims { iss: string; aud: string; exp: number; nonce: string; sub: string; email?: string; email_verified?: boolean; hd?: string }
 
 /** Exchanges Google's code for who the person is. */
 export async function whoSignedIn(request: Request, env: Env, code: string, nonce: string) {
@@ -46,5 +46,6 @@ export async function whoSignedIn(request: Request, env: Env, code: string, nonc
     claims.nonce === nonce
   if (!right) throw new Error('Google’s answer was not for this sign-in')
   if (!claims.email || !claims.email_verified) throw new Error('This Google account has no confirmed email')
-  return { googleId: claims.sub, email: claims.email }
+  // Google's rule: only for these is it certain that the person still owns the address
+  return { googleId: claims.sub, email: claims.email, confirmed: /@gmail\.com$/i.test(claims.email) || !!claims.hd }
 }

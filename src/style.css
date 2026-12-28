@@ -4,6 +4,8 @@
   --soft: #F0E6C4;
   --cell: #EFE4C2;
   --accent: #8C6D1F;
+  --deep: #7A5C14; /* the email button on the sign-in page */
+  --faint: #D9CFC0;
   --text: #3F372C;
   --muted: #6F6453;
   --border: #5C5142;
@@ -28,6 +30,8 @@
   --soft: #3A3120;
   --cell: #3B3324;
   --accent: #D0B566;
+  --deep: #D0B566;
+  --faint: #4A4232;
   --text: #EFE6D2;
   --muted: #B9AC92;
   --border: #8A7C62;
@@ -76,6 +80,7 @@ header .arabic { color: var(--accent); font-size: 36px; line-height: 1.4; }
 .paper h3 { font-size: 16px; }
 .button { min-height: 44px; padding: 8px 17px; border-radius: 8px; font-size: 15px; }
 .button.solid { background: var(--accent); color: var(--on-accent); }
+a.button { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
 nav { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 8px; margin-top: 26px; }
 nav .button { min-height: 52px; padding: 8px 4px; }
 
@@ -152,17 +157,38 @@ footer .asks { color: var(--accent); }
 .hint.left { text-align: left; margin-bottom: 14px; }
 
 /* Sign in */
-.sign-in { text-align: center; padding: 34px 14px 26px; }
-.sign-in .picture { display: block; margin: 0 auto; }
-.sign-in [role='status'] { min-height: 22px; margin: 12px 0; color: var(--accent); }
-/* Google's rules for its button: its own colours, font and spacing */
-.google {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 22px; padding: 0 12px;
-  background: #FFFFFF; border: 1px solid #747775; border-radius: 4px; color: #1F1F1F; text-decoration: none;
-  font: 500 14px/20px 'Google Sans', Roboto, 'Abyssinica SIL', Arial, sans-serif;
+.page:has(.sign-in) { max-width: 592px; }
+.sign-in { text-align: center; padding: 34px 14px 40px; }
+.sign-in .picture { display: block; width: 125px; height: 75px; margin: 0 auto; }
+.sign-in h2 { margin: 16px 0 0; font-size: 26px; line-height: 38px; letter-spacing: 0; }
+.sign-in h2 + p { margin-top: 6px; font-size: 18px; }
+.sign-in form { width: min(300px, 100%); margin: 24px auto 0; }
+.sign-in [role='status'] { max-width: 300px; margin: 14px auto 0; color: var(--deep); }
+.sign-in [role='status']:empty { display: none; }
+.sign-in [role='status'] ~ p { margin-top: 27px; }
+.sign-in [role='status'] ~ p ~ p { margin-top: 10px; }
+.sign-in .link + .hint { margin: 6px 0 0; }
+.google, .wide {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 12px;
+  border-radius: 8px; text-decoration: none; font: 500 14px/20px 'Google Sans', Roboto, 'Abyssinica SIL', Arial, sans-serif;
 }
+/* Google's rules for its button: its own colours, on white */
+.google { background: #FFFFFF; border: 1px solid #747775; color: #1F1F1F; }
 .google svg { width: 20px; height: 20px; }
+.wide { margin-top: 22px; background: var(--deep); color: var(--on-accent); font-weight: 400; }
+.wide:disabled { opacity: .6; cursor: default; }
+.or { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--muted); }
+.or::before, .or::after { content: ''; flex: 1; border-top: 1px solid var(--faint); }
+.sign-in label { display: block; text-align: left; font-size: 16px; }
+.sign-in label + label { margin-top: 6px; }
+.sign-in input { display: block; width: 100%; height: 46px; padding: 0 12px; font: 16px Arial, 'Abyssinica SIL', sans-serif; }
+.sign-in input::placeholder { color: #757575; opacity: 1; }
+.sign-in input:read-only { color: var(--muted); }
+.sign-in input:focus-visible { outline: none; box-shadow: inset 0 -2px var(--deep); }
+.link { min-height: 24px; color: var(--deep); text-decoration: underline; text-underline-offset: 3px; }
+form .link { display: block; min-height: 32px; font-size: 14px; }
 footer.one { grid-template-columns: 1fr; }
+footer.one .button { justify-content: center; }
 
 /* Past days */
 .button:disabled { opacity: .35; cursor: default; }
@@ -189,3 +215,7 @@ footer.one { grid-template-columns: 1fr; }
 section { margin-top: 28px; }
 .found { border: 1px solid var(--border); padding: 14px; margin-top: 14px; }
 .item .button { flex: none; }
+
+/* Privacy */
+.privacy section { margin-top: 18px; }
+.privacy .hint { margin: 22px 0 0; }
