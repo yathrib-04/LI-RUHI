@@ -1,3 +1,5 @@
+import { cleanEmail, isEasy, keyFrom } from './password'
+
 export interface Account { id: string; email: string }
 
 const read = (key: string) => {
@@ -50,6 +52,23 @@ export async function checkAccount(clear: Clear): Promise<void> {
   }
   else if (response.ok && response.headers.get('Content-Type')?.includes('json')) change(await response.json())
   else throw new Error(`Account check answered ${response.status}`)
+}
+
+export type Refusal = 'easy' | 'wrong' | 'taken' | 'wait'
+
+/** Signs in with an email and password, or creates the account. Returns why not, if it did not work. */
+export async function enter(address: string, password: string, create: boolean): Promise<Refusal | undefined> {
+  const email = cleanEmail(address)
+  if (!email) return 'wrong'
+  if (create && isEasy(email, password)) return 'easy'
+  const response = await fetch('/api/auth/email', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, key: await keyFrom(email, password), create }),
+  })
+  const refusal = ({ 401: 'wrong', 409: 'taken', 429: 'wait' } as const)[response.status]
+  if (refusal) return refusal
+  if (!response.ok) throw new Error(`Signing in answered ${response.status}`)
+  change(await response.json())
 }
 
 export async function signOut(clear: Clear): Promise<void> {
