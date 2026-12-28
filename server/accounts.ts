@@ -46,6 +46,7 @@ export async function startSession(env: Env, user: User): Promise<string> {
   const key = randomKey()
   await env.DB.batch([
     env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(now()),
+    env.DB.prepare('DELETE FROM ended WHERE until < ?').bind(now()),
     env.DB.prepare('INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)')
       .bind(await fingerprint(key), user.id, now() + STAY),
   ])
@@ -72,4 +73,20 @@ export async function endSession(request: Request, env: Env): Promise<string> {
   const key = readCookie(request, SESSION)
   if (key) await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(await fingerprint(key)).run()
   return cookie(SESSION, '', 0)
+}
+/** Deletes someone and all their pages. If a step fails, asking again finishes it. */
+export async function removeUser(env: Env, user: User): Promise<void> {
+  await env.BOX.getByName(user.id).remove()
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO ended (id, user_id, until) SELECT id, user_id, expires_at FROM sessions WHERE user_id = ?'),
+    env.DB.prepare('DELETE FROM sessions WHERE user_id = ?'),
+    env.DB.prepare('DELETE FROM users WHERE id = ?'),
+  ].map((step) => step.bind(user.id)))
+}
+
+/** The deleted account this device was signed in to, if any. */
+export async function endedAccount(request: Request, env: Env): Promise<string | null> {
+  const key = readCookie(request, SESSION)
+  if (!key) return null
+  return env.DB.prepare('SELECT user_id FROM ended WHERE id = ?').bind(await fingerprint(key)).first<string>('user_id')
 }
