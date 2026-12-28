@@ -74,6 +74,14 @@ export async function endSession(request: Request, env: Env): Promise<string> {
   if (key) await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(await fingerprint(key)).run()
   return cookie(SESSION, '', 0)
 }
+/** What is kept about someone besides their pages. */
+export async function aboutUser(env: Env, user: User) {
+  const row = await env.DB.prepare(
+    `SELECT created_at, google_id IS NOT NULL AS google, (SELECT count(*) FROM sessions WHERE user_id = users.id) AS devices
+     FROM users WHERE id = ?`,
+  ).bind(user.id).first<{ created_at: number; google: number; devices: number }>()
+  return { email: user.email, signsInWith: row!.google ? 'Google' : 'password', since: new Date(row!.created_at * 1000).toISOString(), devicesSignedIn: row!.devices }
+}
 /** Deletes someone and all their pages. If a step fails, asking again finishes it. */
 export async function removeUser(env: Env, user: User): Promise<void> {
   await env.BOX.getByName(user.id).remove()

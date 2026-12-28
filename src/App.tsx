@@ -142,7 +142,7 @@ export function App() {
       case 'totals': return paper(t.totals, <Totals {...page} />)
       case 'reminder': return paper(t.reminder, <ReminderScreen today={today} />)
       case 'backup': return paper(t.backup, <BackupScreen today={today} folder={folder} onRestored={reload} />)
-      case 'settings': return paper(t.settings, <SettingsScreen {...settings} />)
+      case 'settings': return paper(t.settings, <SettingsScreen today={today} {...settings} />)
     }
     if (!day) return null
     if (isCard(screen)) return <OpenCard key={screen + date} id={screen} day={day} {...page} />
