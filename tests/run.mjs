@@ -1,4 +1,4 @@
-// npm test: starts the app four times and the reminder backend once, each with its own database, and runs all tests.
+// npm test: starts the app five times and the reminder backend once, each with its own database, and runs all tests.
 // node tests/run.mjs sync: only that one, on the last build.
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -50,7 +50,7 @@ async function run(name, port) {
 try {
   const all = {
     merge: () => check('merge', []), signin: () => run('signin', 8790), planner: () => run('planner', 8791),
-    reminder: () => runReminder(8792), sync: () => run('sync', 8793), account: () => run('account', 8794),
+    reminder: () => runReminder(8792), sync: () => run('sync', 8793), account: () => run('account', 8794), email: () => run('email', 8795),
   }
   await Promise.all(process.argv[2] ? [all[process.argv[2]]()] : Object.values(all).map((test) => test()))
 } finally {
