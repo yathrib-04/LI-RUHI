@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import type { Answer, Doc } from '../box/types'
 import { account, checkAccount, signOut } from './account'
-import { db, emptyDay, written, type Day, type Dua, type Todo } from './db'
+import type { EntityTable } from 'dexie'
+import { db, emptyDay, written, type Day, type Listed } from './db'
 import { merge, same } from './merge'
 import { isOn, turnOff } from './reminder'
 
@@ -16,17 +17,19 @@ interface Kind {
   twin?: (content: Content) => Promise<string | undefined>
 }
 
-function list(name: 'todo' | 'dua'): Kind {
-  const table = name === 'todo' ? db.todos : db.duas
-  const find = (uid: string) => table.where('uid').equals(uid).first() as Promise<Todo | Dua | undefined>
+const LISTS = { todo: db.todos, dua: db.duas, book: db.books } as unknown as Record<string, EntityTable<Listed, 'id'>>
+
+function list(name: string): Kind {
+  const table = LISTS[name]
+  const find = (uid: string) => table.where('uid').equals(uid).first()
   return {
     async read(uid) {
-      const { id: _, uid: __, ...content } = (await find(uid)) ?? {} as Partial<Todo>
+      const { id: _, uid: __, ...content } = (await find(uid)) ?? {} as Partial<Listed>
       return 'text' in content ? content : null
     },
     async write(uid, content) {
       const id = (await find(uid))?.id
-      if (content) await table.put({ ...(id && { id }), uid, ...content } as Todo)
+      if (content) await table.put({ ...(id && { id }), uid, ...content } as Listed)
       else if (id) await table.delete(id)
     },
     async twin(content) {
@@ -47,6 +50,7 @@ const KINDS: Record<string, Kind | undefined> = {
   },
   todo: list('todo'),
   dua: list('dua'),
+  book: list('book'),
 }
 const kindOf = (key: string): [Kind | undefined, string] => {
   const at = key.indexOf(':')
@@ -60,7 +64,7 @@ const readData = async (key: string) => {
 const parse = (data: string | null | undefined): Content => (data ? JSON.parse(data) : null)
 
 const CURSOR = 'syncCursor', READY = 'syncReady'
-const TABLES = [db.days, db.todos, db.duas, db.meta, db.outbox, db.synced]
+const TABLES = [db.days, db.todos, db.duas, db.books, db.meta, db.outbox, db.synced]
 const BATCH = 100, BATCH_SIZE = 1_000_000 // letters in one request; a single page may not be longer
 
 /** True once everything the account had has arrived on this device. */
@@ -112,9 +116,9 @@ async function take({ key, rev, data }: Doc): Promise<boolean> {
   if (!known && theirs && kind.twin && !(await kind.read(id))) {
     const twin = await kind.twin(theirs)
     if (twin) {
-      const name = key.slice(0, key.indexOf(':') + 1)
-      await db[name === 'todo:' ? 'todos' : 'duas'].where('uid').equals(twin).modify({ uid: id })
-      await db.outbox.delete(name + twin)
+      const name = key.slice(0, key.indexOf(':'))
+      await LISTS[name].where('uid').equals(twin).modify({ uid: id })
+      await db.outbox.delete(`${name}:${twin}`)
       await db.outbox.put({ key })
     }
   }
@@ -176,7 +180,7 @@ export function sync(): Promise<void> {
   return running
 }
 
-/** Brings one page to the account now, also what was written while it was on its way. */
+/** Brings one page or book to the account now, also what was written while it was on its way. */
 export async function saveNow(key: string) {
   for (let round = 0; round < 3; round++) {
     await sync()
