@@ -4,7 +4,7 @@ import {
   edited, goalFor, goalOn, listOn, MOST_AZKAR, nameOf, NO_EDITS, progress, stillNew, TAP, whole, type Dhikr, type Edits,
 } from './azkar'
 import { AzkarCircle } from './AzkarCircle'
-import { allAzkar, loadDraft, saveAzkar, saveDraft } from './db'
+import { allAzkar, keepTap, loadDraft, saveAzkar, saveDraft, takeTap, todaysTaps, type Tap } from './db'
 import { digits, onlyDigits, type Props } from './parts'
 import { useText } from './text'
 
@@ -117,18 +117,27 @@ function EditList({ all, today, edits, write, close }: {
 export function Azkar({ day, isToday, change }: Props) {
   const t = useText()
   const stored = useLiveQuery(allAzkar)
+  const taps = useLiveQuery(todaysTaps) ?? []
   const { edits, open, write, close } = useEdits(isToday)
   if (!stored) return null
   const all = edits ? edited(stored, edits, day.date, t) : stored // the circle shows changes while they are made
   const list = listOn(all, day.date)
   const { said, goal } = progress(all, day)
 
-  const press = (z: Dhikr) =>
+  const press = (z: Dhikr) => {
+    let added = 0
     change((d) => {
       const n = d.azkar[z.uid] ?? 0, most = goalFor(z, d)
-      const added = n < most ? Math.min(TAP, most - n) : -n // a tap on a finished one starts it again
+      added = n < most ? Math.min(TAP, most - n) : -n // a tap on a finished one starts it again
       return { ...d, azkar: { ...d.azkar, [z.uid]: n + added }, goals: { ...d.goals, [z.uid]: most } }
     })
+    void keepTap({ date: day.date, uid: z.uid, added })
+  }
+  const onThisPage = (x: Tap) => x.date === day.date && list.some((z) => z.uid === x.uid)
+  const undo = async () => {
+    const last = await takeTap(onThisPage)
+    if (last) change((d) => ({ ...d, azkar: { ...d.azkar, [last.uid]: Math.max(0, (d.azkar[last.uid] ?? 0) - last.added) } }))
+  }
 
   return (
     <>
@@ -150,6 +159,7 @@ export function Azkar({ day, isToday, change }: Props) {
             })}
             <div className="ends">
               {isToday && <button className="link" onClick={open}>{t.setAzkar}</button>}
+              {taps.some(onThisPage) && <button className="link undo" onClick={undo}>{t.undo}</button>}
             </div>
           </div>
         )}

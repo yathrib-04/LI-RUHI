@@ -1,7 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { databaseName } from './account'
 import { FIRST_AZKAR, type Dhikr } from './azkar'
-import { daysBetween } from './dates'
+import { dayKey, daysBetween } from './dates'
 
 export interface Place { juz: string; surah: string; verse: string }
 export type SadaqahKind = 'birr' | 'melkam' | 'helping' | 'own'
@@ -183,6 +183,28 @@ export const saveAzkar = (today: string, change: (all: Dhikr[]) => Dhikr[]) => d
   if (!day || !counted.length) return
   await db.days.put({ ...day, goals: { ...day.goals, ...Object.fromEntries(counted.map((z) => [z.uid, z.goals[today]])) } })
   await note([`day:${today}`])
+})
+
+/** A tap on the azkar, made `on` a day on the page of `date`. `added` is below 0 if it set the count back to 0. */
+export interface Tap { date: string; on: string; uid: string; added: number }
+/** Today's taps, so they can be taken back one by one until the day ends. They stay on this device only. */
+export async function todaysTaps(): Promise<Tap[]> {
+  const { value } = (await db.meta.get('lastTap')) ?? {}
+  const taps: Tap[] = value ? [JSON.parse(value as string)].flat() : [] // it was a single one at first
+  return taps.filter((x) => x.on === dayKey())
+}
+const putTaps = (taps: Tap[]) => db.meta.put({ key: 'lastTap', value: JSON.stringify(taps) })
+export const keepTap = (tap: Omit<Tap, 'on'>) => db.transaction('rw', db.meta, async () => {
+  await putTaps([...await todaysTaps(), { ...tap, on: dayKey() }])
+})
+/** Takes the newest of these taps out, so each one can be taken back only once. */
+export const takeTap = (which: (tap: Tap) => boolean) => db.transaction('rw', db.meta, async () => {
+  const taps = await todaysTaps()
+  const at = taps.map(which).lastIndexOf(true)
+  if (at < 0) return
+  const [tap] = taps.splice(at, 1)
+  await putTaps(taps)
+  return tap
 })
 
 /** Words of a form that is not sent yet, such as a new book. They stay on this device only. */

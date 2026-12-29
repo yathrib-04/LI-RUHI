@@ -166,6 +166,7 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .total { font-size: 21px; fill: var(--accent); }
 .ends { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; }
 .azkar .link { min-height: 44px; color: var(--text); text-align: left; }
+.ends .undo { margin-left: auto; }
 .my-azkar { --thin: var(--faint); --edge: var(--border); --ring: var(--text); display: grid; gap: 9px; min-width: 0; padding-top: 8px; }
 :root:not([data-theme='dark']) .my-azkar { --thin: #DDD2BB; --edge: #B9AB8E; --ring: #1A2531; }
 .my-azkar > .link { justify-self: start; }
