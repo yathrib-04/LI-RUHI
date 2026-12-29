@@ -82,21 +82,25 @@ function Azkar({ day, isToday, change }: Props) {
     <>
       <p className="today-total">{isToday ? t.todayAzkar(total) : t.thatDayAzkar(total)}</p>
       <p className="hint">{t.tapAfter}</p>
-      {AZKAR.map(({ id, target }) => {
-        const said = day.azkar[id] ?? 0
-        return (
-          <button key={id} className="zikr" onClick={() =>
-            // A tap on a finished row starts it again, to undo a mistake
-            change((d) => {
-              const n = d.azkar[id] ?? 0
-              return { ...d, azkar: { ...d.azkar, [id]: n >= target ? 0 : n + 100 } }
-            })}>
-            <span>{t.azkar[id]}</span>
-            <span className={said >= target ? 'count done' : 'count'}>{said} / {target}</span>
-          </button>
-        )
-      })}
-      <AzkarCircle date={day.date} mark />
+      <div className="beside">
+        <div>
+          {AZKAR.map(({ id, target }) => {
+            const said = day.azkar[id] ?? 0
+            return (
+              <button key={id} className="zikr" onClick={() =>
+                // A tap on a finished row starts it again, to undo a mistake
+                change((d) => {
+                  const n = d.azkar[id] ?? 0
+                  return { ...d, azkar: { ...d.azkar, [id]: n >= target ? 0 : n + 100 } }
+                })}>
+                <span>{t.azkar[id]}</span>
+                <span className={said >= target ? 'count done' : 'count'}>{said} / {target}</span>
+              </button>
+            )
+          })}
+        </div>
+        <AzkarCircle date={day.date} mark />
+      </div>
     </>
   )
 }
