@@ -1,3 +1,4 @@
+import { progress, type Dhikr } from './azkar'
 import { birrOf, type Day } from './db'
 import type { CardId } from './Pictures'
 import type { Text } from './text'
@@ -26,16 +27,6 @@ export const PRAYERS = [
   { id: 'maghrib', without: 'qabliya' },
   { id: 'isha', without: 'qabliya' },
 ] as const
-export const AZKAR = [
-  { id: 'subhanallah', target: 100 },
-  { id: 'alhamdulillah', target: 100 },
-  { id: 'allahuakbar', target: 100 },
-  { id: 'lailaha', target: 100 },
-  { id: 'astaghfirullah', target: 200 },
-  { id: 'salawat', target: 200 },
-  { id: 'bihamdihi', target: 100 },
-  { id: 'lahawla', target: 100 },
-] as const
 export const HABITS = ['tahajjud', 'morning', 'evening', 'quran', 'dua', 'sadaqah'] as const
 export const SADAQAH = ['birr', 'melkam', 'helping', 'own'] as const
 
@@ -43,6 +34,7 @@ const ticked = (ticks: Record<string, boolean>) => Object.values(ticks).filter(B
 
 export const prayerTicks = (day: Day) => ticked(day.prayer)
 export const habitTicks = (day: Day) => ticked(day.habits)
+/** All that was said, also what is no longer on the list. */
 export const azkarTotal = (day: Day) => Object.values(day.azkar).reduce((a, b) => a + b, 0)
 export const didQuran = ({ quran: { from, to, reflection } }: Day) =>
   [...Object.values(from), ...Object.values(to), reflection].some((s) => s.trim())
@@ -63,11 +55,16 @@ export function totalsOf(days: Day[]): Record<Exclude<keyof Text['totalRows'], '
 }
 
 /** The small line under each card's name. The books are a lasting list: a past day has only its page number. */
-export function status(id: CardId, day: Day, todos: { done: boolean }[], books: { done: boolean }[] | null, t: Text): string {
+export function status(
+  id: CardId, day: Day, azkar: Dhikr[] | undefined, todos: { done: boolean }[], books: { done: boolean }[] | null, t: Text,
+): string {
   switch (id) {
     case 'prayer': return t.outOf(prayerTicks(day), 16)
     case 'quran': return t.readAndReflect
-    case 'azkar': return t.outOf(azkarTotal(day), 1000)
+    case 'azkar': {
+      const { said, goal } = progress(azkar ?? [], day)
+      return azkar ? t.outOf(said, goal) : ' '
+    }
     case 'habits': return t.outOf(habitTicks(day), HABITS.length)
     case 'book': {
       if (!books) return t.onPage(day.book.page || '–')

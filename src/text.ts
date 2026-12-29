@@ -41,8 +41,8 @@ const en = {
   ayahSource: 'From Qur’an 39:53',
   myReflection: 'My reflection',
 
-  todayAzkar: (n: number) => `Today: ${num(n)} of 1,000`,
-  thatDayAzkar: (n: number) => `This day: ${num(n)} of 1,000`,
+  todayAzkar: (n: number, goal: number) => `Today: ${num(n)} of ${num(goal)}`,
+  thatDayAzkar: (n: number, goal: number) => `This day: ${num(n)} of ${num(goal)}`,
   tapAfter: 'Tap after each 100',
   azkar: {
     subhanallah: 'SubhanAllah', alhamdulillah: 'Alhamdulillah', allahuakbar: 'Allahu Akbar',
@@ -207,8 +207,8 @@ const am: Text = {
   ayahSource: 'ከቁርኣን 39:53',
   myReflection: 'የእኔ ማስተንተን',
 
-  todayAzkar: (n) => `ዛሬ፦ ከ1,000 ውስጥ ${num(n)}`,
-  thatDayAzkar: (n) => `በዚህ ቀን፦ ከ1,000 ውስጥ ${num(n)}`,
+  todayAzkar: (n, goal) => `ዛሬ፦ ከ${num(goal)} ውስጥ ${num(n)}`,
+  thatDayAzkar: (n, goal) => `በዚህ ቀን፦ ከ${num(goal)} ውስጥ ${num(n)}`,
   tapAfter: 'በየ100 ካሉ በኋላ ይንኩ',
   azkar: {
     subhanallah: 'ሱብሓነላህ', alhamdulillah: 'አልሐምዱሊላህ', allahuakbar: 'አላሁ አክበር',
