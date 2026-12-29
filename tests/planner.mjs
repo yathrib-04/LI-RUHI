@@ -40,7 +40,7 @@ const parts = {
     await p.getByText('Next', { exact: true }).click(); await p.getByText('Next', { exact: true }).click(); await p.locator('.zikr').nth(0).click(); await p.locator('.zikr').nth(4).click(); await p.waitForSelector('.cell-done[opacity="0.5"]')
     ok('azkar circle', await p.locator('.cell-done').count() === 2 && await p.evaluate(() => document.documentElement.scrollWidth) === 390)
     await home(p); ok('back returns to the cards', await says(p, 0, '1 of 16') && await says(p, 2, '200 of 1,000'))
-    await card(p, 3).click(); await p.getByRole('checkbox').nth(5).click(); await p.getByText('Birr', { exact: true }).click(); await p.getByLabel('How many birr?').fill('1,250.5'); await p.getByText('This month: 1,250.5 birr').waitFor(); ok('sadaqah total', true); await home(p)
+    await card(p, 3).click(); await p.getByRole('checkbox').nth(5).click(); await p.getByText('Birr', { exact: true }).click(); await p.getByLabel('Amount in birr').fill('1,250.5'); await p.getByText('This month: 1,250.5 birr').waitFor(); ok('sadaqah total', true); await home(p)
     await card(p, 6).click(); await p.locator('.add input').fill('keep me'); await p.keyboard.press('Enter'); await p.waitForSelector('.item'); await home(p)
     await p.clock.setFixedTime(new Date('2026-12-26T00:00:05')); await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await p.getByText('Saturday 26 December').waitFor(); await p.waitForSelector('.card')
     ok('new page at midnight, tasks stay', await says(p, 0, '0 of 16') && await says(p, 6, '0 of 1') && await p.locator('.welcome').count() === 0)
@@ -62,7 +62,7 @@ const parts = {
   },
   async backup() {
     const p = await make(); await load(p); await link(p, 4).click()
-    const [file] = await Promise.all([p.waitForEvent('download'), p.getByText('Save a file').click()]); await file.saveAs(S + '/out.json'); const o = JSON.parse(fs.readFileSync(S + '/out.json')); ok('file holds everything', JSON.stringify([o.days, o.todos, o.duas, o.books].map(sorted)) === JSON.stringify([seed.days, seed.todos, seed.duas, seed.books].map(sorted)))
+    const [file] = await Promise.all([p.waitForEvent('download'), p.getByText('Export backup').click()]); await file.saveAs(S + '/out.json'); const o = JSON.parse(fs.readFileSync(S + '/out.json')); ok('file holds everything', JSON.stringify([o.days, o.todos, o.duas, o.books].map(sorted)) === JSON.stringify([seed.days, seed.todos, seed.duas, seed.books].map(sorted)))
     await p.locator('input[type=file]').setInputFiles(S + '/seed.json'); await p.locator('.found .solid').click(); await p.getByText('Your pages are back').waitFor(); await p.waitForTimeout(150); ok('a copy is kept before bringing in', await p.locator('.item').count() === 1)
     fs.writeFileSync(S + '/bad.json', '{"a":1}'); await p.locator('input[type=file]').setInputFiles(S + '/bad.json'); await p.getByText('not a Li Ruhi').waitFor(); ok('refuses other files', true)
     await p.evaluate(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory() }); await p.getByRole('button', { name: 'Choose a folder' }).click(); await p.getByText('Last saved').waitFor(); ok('saves to a folder', true)
@@ -77,7 +77,7 @@ const parts = {
     await size(740); ok('names of cards stay on one line', await p.locator('.card .name').evaluateAll((all) => all.every((e) => e.offsetHeight < 30)))
     await card(p, 2).click(); await p.waitForSelector('.circle'); const azkar = []; for (const w of [390, 740, 1366]) { await size(w); azkar.push(await beside('.zikr', '.circle')) } ok('the azkar circle is beside its list', azkar.join() === 'false,true,true', azkar.join()); await home(p)
     await card(p, 4).click(); await p.waitForSelector('.shelf'); const shelf = []; for (const w of [390, 740, 1024]) { await size(w); shelf.push(await beside('.bookshelf section', '.shelf')) } ok('the shelf is beside the books being read on a computer', shelf.join() === 'false,false,true', shelf.join())
-    await p.locator('.start').click(); await p.getByLabel('Name').fill('Turned'); await size(844, 390); await size(390); ok('turning the device keeps what is being written', await p.getByLabel('Name').inputValue() === 'Turned')
+    await p.locator('.start').click(); await p.getByLabel('Title').fill('Turned'); await size(844, 390); await size(390); ok('turning the device keeps what is being written', await p.getByLabel('Title').inputValue() === 'Turned')
   },
   async look() {
     await Promise.all([[390, 'dark', 'en'], [320, 'light', 'am'], [360, 'light', 'en'], [560, 'light', 'am'], [740, 'light', 'en'], [1024, 'dark', 'am']].map(async ([w, theme, language]) => {
