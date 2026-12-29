@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { PRAYER_COLUMNS, PRAYERS } from './content'
 import { useMinute } from './dates'
-import { Tick, TickRow, type Props } from './parts'
+import { Tick, type Props } from './parts'
 import {
-  allCities, clock, findCities, locate, METHODS, MOST_MINUTES, prayerAt, savedPlace, savedTimeSettings, savePlace,
-  saveTimeSettings, timesOf, type City, type Method, type TimeSettings, type Where,
+  allCities, clock, findCities, locate, prayerAt, savedPlace, savePlace, timesOf, type City, type Where,
 } from './prayerTimes'
 import { useText } from './text'
 
@@ -38,43 +37,13 @@ function Cities({ choose, cancel }: { choose: (city: City) => void; cancel: () =
   )
 }
 
-/** Everything counts at once. */
-function Settings({ settings, set }: { settings: TimeSettings; set: (part: Partial<TimeSettings>) => void }) {
-  const t = useText()
-  return (
-    <div className="time-settings">
-      <label className="ask pick">{t.method}
-        <select className="line" value={settings.method} onChange={(e) => set({ method: e.target.value as Method })}>
-          {METHODS.map((m) => <option key={m} value={m}>{t.methods[m]}</option>)}
-        </select>
-      </label>
-      <TickRow on={settings.hanafi} set={(hanafi) => set({ hanafi })}>{t.hanafiAsr}</TickRow>
-      <p className="ask">{t.adjustTimes}</p>
-      {PRAYERS.map(({ id }) => {
-        const minutes = settings.minutes[id]
-        const add = (by: number) => set({ minutes: { ...settings.minutes, [id]: minutes + by } })
-        return (
-          <div className="adjust" key={id}>
-            <span>{t.prayers[id]}</span>
-            <button className="button" aria-label={t.earlier(t.prayers[id])} disabled={minutes <= -MOST_MINUTES} onClick={() => add(-1)}>−</button>
-            <span className="number" role="status">{t.minutes(minutes)}</span>
-            <button className="button" aria-label={t.later(t.prayers[id])} disabled={minutes >= MOST_MINUTES} onClick={() => add(1)}>+</button>
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
 /** The times only show what time it is. Ticking is always up to the person. */
 export function Prayer({ day, isToday, change }: Props) {
   const t = useText()
   const minute = useMinute()
   const [where, setWhere] = useState(savedPlace)
-  const [settings, setSettings] = useState(savedTimeSettings)
   const [finding, setFinding] = useState(false)
   const [choosing, setChoosing] = useState(false)
-  const [changing, setChanging] = useState(false)
   const asked = useRef(0) // an answer that comes after a city was chosen no longer counts
 
   const keep = (place: Where) => {
@@ -97,8 +66,8 @@ export function Prayer({ day, isToday, change }: Props) {
     keep({ name, am, lat, lon, zone })
   }
 
-  const times = where && timesOf(day.date, where, settings)
-  const now = where && isToday ? prayerAt(minute, where, settings) : null
+  const times = where && timesOf(day.date, where)
+  const now = where && isToday ? prayerAt(minute, where) : null
   const current = now?.date === day.date ? now.current : undefined
   const left = now?.next && now.next.at - minute
   const city = where && ((where.name && t.cityName(where)) || t.myLocation)
@@ -133,14 +102,6 @@ export function Prayer({ day, isToday, change }: Props) {
           ))}
         </tbody>
       </table>
-      <button className="link time-link" aria-expanded={changing} onClick={() => setChanging(!changing)}>{t.timeSettings}</button>
-      {changing && (
-        <Settings settings={settings} set={(part) => {
-          const next = { ...settings, ...part }
-          setSettings(next)
-          saveTimeSettings(next)
-        }} />
-      )}
     </>
   )
 }
