@@ -1,12 +1,14 @@
 import Dexie from 'dexie'
 import { useEffect, useState } from 'react'
 import {
-  addBooks, addDuas, addTodos, allBooks, allDuas, allTodos, db, emptyDay, note, type BookContent, type Day, type Place,
+  addBooks, addDuas, addTodos, allAzkar, allBooks, allDuas, allTodos, db, emptyDay, note, type BookContent, type Day, type Place,
 } from './db'
+import { FIRST_AZKAR, type Dhikr } from './azkar'
 import { SADAQAH } from './content'
+import { merge, same } from './merge'
 import { sync } from './sync'
 
-/** One backup file: every day, task, dua and book. */
+/** One backup file: every day, task, dua and book, and the list of azkar. */
 export interface Backup {
   app: 'li-ruhi'
   version: 1
@@ -15,15 +17,17 @@ export interface Backup {
   todos: { text: string; done: boolean }[]
   duas: { text: string }[]
   books: BookContent[]
+  azkar: Dhikr[] // only what was changed or added; the days name them by uid
 }
 
 export async function makeBackup(): Promise<Backup> {
-  return db.transaction('r', db.days, db.todos, db.duas, db.books, async () => ({
+  return db.transaction('r', [db.days, db.todos, db.duas, db.books, db.azkar], async () => ({
     app: 'li-ruhi', version: 1, savedAt: new Date().toISOString(),
     days: await db.days.toArray(),
     todos: (await allTodos()).map(({ text, done }) => ({ text, done })),
     duas: (await allDuas()).map(({ text }) => ({ text })),
     books: (await allBooks()).map(({ id: _, uid: __, at: ___, ...book }) => book),
+    azkar: (await db.azkar.toArray()).map(({ id: _, ...dhikr }) => dhikr),
   }))
 }
 
@@ -71,6 +75,7 @@ function readDay(raw: Loose): Day | null {
     prayer: ticks(raw.prayer),
     quran: { from: place(quran.from), to: place(quran.to), reflection: text(quran.reflection) },
     azkar: counts(raw.azkar),
+    goals: counts(raw.goals),
     habits: ticks(raw.habits),
     sadaqah: {
       kind: SADAQAH.find((k) => k === sadaqah.kind) ?? null, birr: text(sadaqah.birr), own: text(sadaqah.own),
@@ -88,6 +93,17 @@ function readBook(raw: Loose): BookContent {
   }
 }
 
+function readDhikr(raw: Loose): Dhikr {
+  const goals = Object.entries(counts(raw.goals)).filter(([from, n]) => /^(\d{4}-\d{2}-\d{2})?$/.test(from) && Number.isInteger(n) && n > 0)
+  return {
+    uid: text(raw.uid), at: Number(raw.at) || 0, text: text(raw.text), goals: Object.fromEntries(goals),
+    removed: /^\d{4}-\d{2}-\d{2}$/.test(text(raw.removed)) ? text(raw.removed) : '',
+  }
+}
+/** It needs a goal, and a name unless it is one of the first eight. */
+const isDhikr = ({ uid, text, goals }: Dhikr) =>
+  Object.keys(goals).length > 0 && /^[\w-]{1,60}$/.test(uid) && (!!text.trim() || FIRST_AZKAR.some((z) => z.uid === uid))
+
 export function readBackup(json: string): Backup {
   let raw: Loose
   try {
@@ -102,14 +118,16 @@ export function readBackup(json: string): Backup {
     days: list(raw.days).map(readDay).filter((d) => d !== null),
     todos: list(raw.todos).map((x) => ({ text: text(x.text), done: x.done === true })).filter((x) => x.text),
     duas: list(raw.duas).map((x) => ({ text: text(x.text) })).filter((x) => x.text),
-    books: list(raw.books).map(readBook).filter((x) => x.text), // files from before there were books have none
+    // Files from before there were books, or an own list of azkar, have none
+    books: list(raw.books).map(readBook).filter((x) => x.text),
+    azkar: list(raw.azkar).map(readDhikr).filter(isDhikr),
   }
 }
 
 /** Brings a backup in. Days in it replace the same days here; nothing else is removed. */
 export async function restore(backup: Backup) {
   await keepCopy() // so this can be undone too
-  await db.transaction('rw', db.days, db.todos, db.duas, db.books, db.outbox, async () => {
+  await db.transaction('rw', [db.days, db.todos, db.duas, db.books, db.azkar, db.outbox], async () => {
     await db.days.bulkPut(backup.days)
     await note([...new Set(backup.days.map((d) => `day:${d.date}`))])
     const tasks = new Set((await db.todos.toArray()).map((x) => x.text))
@@ -119,6 +137,16 @@ export async function restore(backup: Backup) {
     const nameOf = (x: BookContent) => `${x.text}\n${x.author}`
     const books = new Set((await db.books.toArray()).map(nameOf))
     await addBooks(backup.books.filter((x) => !books.has(nameOf(x))))
+    // A changed list here stays as it is; the file only adds to it what it does not say
+    const here = await allAzkar()
+    for (const dhikr of backup.azkar) {
+      const mine = here.find((z) => z.uid === dhikr.uid)
+      const next = mine ? merge(FIRST_AZKAR.find((z) => z.uid === dhikr.uid), mine, { ...dhikr, id: mine.id }) as Dhikr : dhikr
+      if (mine && same(next, mine)) continue
+      const { id, ...content } = next
+      await db.azkar.put({ ...(id && { id }), ...content })
+      await note([`azkar:${dhikr.uid}`])
+    }
   })
 }
 
@@ -128,7 +156,7 @@ const KEEP = 14
 
 export async function keepCopy() {
   const backup = await makeBackup()
-  if (!backup.days.length && !backup.todos.length && !backup.duas.length && !backup.books.length) return
+  if (!backup.days.length && !backup.todos.length && !backup.duas.length && !backup.books.length && !backup.azkar.length) return
   await db.transaction('rw', db.copies, async () => {
     await db.copies.put({ at: backup.savedAt, data: JSON.stringify(backup) })
     const all = await db.copies.orderBy('at').primaryKeys()
@@ -200,7 +228,7 @@ export function useAutoBackup(today: string): FolderState {
     const changed = (parts: object) => {
       const keys = Object.keys(parts)
       if (keys.some((k) => k.includes('/meta/'))) folderState().then(setState, () => {})
-      if (!keys.some((k) => /\/(days|todos|duas|books)\//.test(k))) return
+      if (!keys.some((k) => /\/(days|todos|duas|books|azkar)\//.test(k))) return
       clearTimeout(timer)
       timer = window.setTimeout(save, 3000)
     }
