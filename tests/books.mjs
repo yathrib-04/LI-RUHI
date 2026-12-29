@@ -24,9 +24,9 @@ const parts = {
     ok('an empty shelf', await sees(p, '0 reading · 0 finished') && await p.locator('.reading').count() === 1 && await p.locator('.spine').count() === 1 && await leaf(p).count() === 0)
     await p.locator('.start').click(); await button(p, 'Start reading').click(); ok('a book needs a name', !(await books(p)).length && await p.getByLabel('Name').evaluate((e) => e === document.activeElement))
     await p.getByLabel('Name').fill('Not this one'); await button(p, 'Cancel').click(); await p.locator('.start').click(); ok('Cancel empties the form', await p.getByLabel('Name').inputValue() === ''); await button(p, 'Cancel').click()
-    await start(p, 'The Sealed Nectar', '5x80'); await start(p, 'Riyad as-Salihin'); const nectar = now(p, 'The Sealed Nectar'), riyad = now(p, 'Riyad')
+    await start(p, 'The Sealed Nectar', '580'); await start(p, 'Riyad as-Salihin'); const nectar = now(p, 'The Sealed Nectar'), riyad = now(p, 'Riyad')
     ok('two books at once', await sees(p, '2 reading · 0 finished') && await sees(nectar, 'of 580 · 580 left') && await sees(nectar, 'Page 0'))
-    await nectar.getByLabel('I stopped at page').fill('1a20'); ok('a page counts once it is saved', await sees(nectar, 'Page 0') && (await books(p))[0].page === '')
+    await nectar.getByLabel('I stopped at page').pressSequentially('1a2-0.e'); ok('a page counts once it is saved', await sees(nectar, 'Page 0') && (await books(p))[0].page === '')
     const ribbon = () => nectar.locator('.cover i').evaluate((e) => e.offsetHeight), before = await ribbon()
     await button(nectar, 'Save').click(); ok('Save', await sees(nectar, 'Page 120') && await sees(nectar, 'of 580 · 460 left') && await nectar.getByLabel('I stopped at page').inputValue() === '120'); ok('the ribbon grows', await ribbon() > before + 10)
     await save(p, 'Riyad', '7'); ok('without a number of pages: only the page', await riyad.getByText('left').count() === 0)
@@ -36,11 +36,11 @@ const parts = {
     await nectar.getByRole('button', { name: 'Edit' }).click(); await nectar.getByLabel('Name').fill(''); await nectar.getByLabel('Number of pages').fill('590'); await button(nectar, 'Keep this').click(); ok('a book always keeps a name', await sees(nectar, 'of 590 · 460 left') && (await books(p))[0].text === 'The Sealed Nectar')
     await riyad.getByRole('button', { name: 'Edit' }).click(); await riyad.getByLabel('Name').fill('Riyad 2'); await button(riyad, 'Keep this').click(); ok('a name can be corrected', await sees(riyad, 'Riyad 2') || (await books(p))[1].text === 'Riyad 2')
     await start(p, 'By mistake'); const wrong = now(p, 'By mistake'); await wrong.getByRole('button', { name: 'Edit' }).click(); await button(wrong, 'Remove this book').click(); await button(wrong, 'Remove').click(); await wrong.waitFor({ state: 'detached' }); ok('a book being read can be removed', (await books(p)).length === 2)
-    await p.getByRole('checkbox').click(); await p.waitForTimeout(150); await p.reload(); await p.locator('.shelf').waitFor()
-    ok('everything is still there', await sees(now(p, 'Nectar'), 'Page 130') && await p.getByRole('checkbox').getAttribute('aria-checked') === 'true')
-    // Tomorrow: the books stay, the tick is new, and yesterday remembers its page
+    await p.waitForTimeout(150); await p.reload(); await p.locator('.shelf').waitFor()
+    ok('everything is still there', await sees(now(p, 'Nectar'), 'Page 130') && await p.getByRole('checkbox').count() === 0)
+    // Tomorrow: the books stay, and yesterday remembers its page
     await home(p); const tomorrow = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 9); await p.clock.setFixedTime(tomorrow); await p.reload(); await open(p)
-    ok('tomorrow the books stay and the tick is new', await sees(now(p, 'Nectar'), 'Page 130') && await p.getByRole('checkbox').getAttribute('aria-checked') === 'false'); await home(p)
+    ok('tomorrow the books stay', await sees(now(p, 'Nectar'), 'Page 130') && (await rows(p, 'books')).length === 2); await home(p)
     await p.locator('footer button').nth(1).click(); await p.locator('.week tbody tr').nth(5).click(); await card(p, 4).click(); await p.getByLabel('I stopped at page').waitFor()
     ok('a past day keeps its page, without the shelf', await p.getByLabel('I stopped at page').inputValue() === '130' && await p.getByText('Reading now').count() === 0 && await p.getByRole('heading', { name: 'Book', exact: true }).isVisible())
   },
@@ -104,7 +104,7 @@ const parts = {
       }
       request.onsuccess = () => { request.result.close(); ready() }
     })))
-    const [day] = await rows(p, 'days'); eq('old pages stay after the update', [day.grateful, day.book.page, (await rows(p, 'todos')).length], ['old words', '42', 1])
+    const [day] = await rows(p, 'days'); eq('old pages stay after the update, also the old check', [day.grateful, day.book.page, day.book.read, (await rows(p, 'todos')).length], ['old words', '42', true, 1])
     eq('a book that came early is not lost', (await books(p)).map((x) => [x.uid, x.text, x.page]), [['b1', 'From a newer device', '9']])
     await open(p); await save(p, 'From a newer', '12'); await finish(p, 'From a newer'); await button(p, 'Keep this').click(); await edit(p); await leaf(p).getByLabel('Name').fill('New name'); await button(p, 'Keep this').click(); await sees(leaf(p), 'New name')
     const [old] = await books(p); eq('an author from before stays saved, but is not shown', [old.author, old.text, old.page, await p.getByText('Someone').count()], ['Someone', 'New name', '12', 0]); await p.close()

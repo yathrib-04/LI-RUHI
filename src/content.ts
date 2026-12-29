@@ -57,19 +57,23 @@ export function totalsOf(days: Day[]): Record<Exclude<keyof Text['totalRows'], '
   const sum = (f: (d: Day) => number | boolean) => days.reduce((n, d) => n + Number(f(d)), 0)
   return {
     days: sum(isWritten), prayers: sum(prayerTicks), azkar: sum(azkarTotal), habits: sum(habitTicks),
-    quran: sum((d) => didQuran(d) || !!d.habits.quran), book: sum((d) => d.book.read),
+    quran: sum((d) => didQuran(d) || !!d.habits.quran),
     grateful: sum(didThank), birr: sum(birrOf),
   }
 }
 
-/** The small line under each card's name. */
-export function status(id: CardId, day: Day, todos: { done: boolean }[], t: Text): string {
+/** The small line under each card's name. The books are a lasting list: a past day has only its page number. */
+export function status(id: CardId, day: Day, todos: { done: boolean }[], books: { done: boolean }[] | null, t: Text): string {
   switch (id) {
     case 'prayer': return t.outOf(prayerTicks(day), 16)
     case 'quran': return t.readAndReflect
     case 'azkar': return t.outOf(azkarTotal(day), 1000)
     case 'habits': return t.outOf(habitTicks(day), HABITS.length)
-    case 'book': return t.tenPages
+    case 'book': {
+      if (!books) return t.onPage(day.book.page || '–')
+      const reading = books.filter((x) => !x.done).length
+      return reading ? t.reading(reading) : t.startNew
+    }
     case 'grateful': return t.writeALittle
     case 'todo': return todos.length ? t.outOf(todos.filter((x) => x.done).length, todos.length) : t.addATask
     case 'dua': return t.myWishes

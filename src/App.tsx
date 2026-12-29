@@ -4,7 +4,7 @@ import { BackupScreen } from './BackupScreen'
 import { useAutoBackup } from './backup'
 import { CARDS, isCard, isWritten, status } from './content'
 import { longDate, useToday } from './dates'
-import { allTodos, loadDay, saveDay, visit, type Change, type Day } from './db'
+import { allBooks, allTodos, loadDay, saveDay, visit, type Change, type Day } from './db'
 import { Calendar, Totals, Week } from './past'
 import { Picture, type CardId } from './Pictures'
 import { hasReminder, keepOn } from './reminder'
@@ -49,6 +49,7 @@ const cardsFor = (route: Route) => CARDS.filter((c) => !route.date || !c.list)
 function Cards({ route, day, open }: Pick<PageProps, 'route' | 'day' | 'open'>) {
   const t = useText()
   const todos = useLiveQuery(allTodos) ?? []
+  const books = useLiveQuery(allBooks) ?? []
   return (
     <main className="cards">
       {cardsFor(route).map((c) => (
@@ -56,7 +57,7 @@ function Cards({ route, day, open }: Pick<PageProps, 'route' | 'day' | 'open'>) 
           onClick={() => open({ screen: c.id, date: route.date })}>
           <Picture of={c.id} />
           <span className="name">{t.cards[c.id]}</span>
-          <span>{status(c.id, day, todos, t)}</span>
+          <span>{status(c.id, day, todos, route.date ? null : books, t)}</span>
         </button>
       ))}
     </main>

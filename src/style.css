@@ -151,30 +151,28 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .month-birr { color: var(--accent); margin-top: 10px; }
 
 /* Book. On this page the light colors are a little darker than on the others. */
-:root:not([data-theme='dark']) .bookshelf { --text: #33291F; --accent: #8B6B1F; --thin: #DDD2BB; --edge: #B9AB8E; }
-.bookshelf { --thin: var(--faint); --edge: var(--border); background: none; border-color: transparent; color: var(--text); }
-.bookshelf h2 { margin: 12px 0 2px; text-align: left; font-size: 23px; }
-.bookshelf h3 { font-size: 16.5px; overflow-wrap: anywhere; }
+:root:not([data-theme='dark']) .bookshelf { --text: #33291F; --accent: #8B6B1F; --thin: #DDD2BB; --edge: #B9AB8E; --ring: #1A2531; }
+/* Screens with fewer dots round a dashed line down, so it needs 2px there to look the same */
+.bookshelf { --thin: var(--faint); --edge: var(--border); --ring: var(--text); --dash: 2px dashed var(--accent); background: none; border-color: transparent; color: var(--text); }
+.bookshelf h2 { margin: 12px 0 4px; text-align: left; font-size: 23px; }
+.bookshelf section { margin-top: 25px; }
+.bookshelf h3 { margin-bottom: 3px; font-size: 16.5px; overflow-wrap: anywhere; }
 .bookshelf h3, .bookshelf .name { text-align: left; } /* also an Arabic name stays beside its book */
-.bookshelf .small { display: block; color: var(--muted); font-size: 13px; }
+.bookshelf .small { display: block; color: var(--muted); font-size: 12.3px; }
 .bookshelf .link { min-height: 36px; color: var(--text); font-size: 14px; text-align: left; }
 .bookshelf .button.solid { min-height: 40px; padding: 6px 14px; font-size: 14px; }
-.bookshelf > .row { min-height: 40px; gap: 9px; padding: 6px 0 0; border: 0; font-size: 14px; }
-.bookshelf > .row .ring { width: 20px; height: 20px; }
-.bookshelf > .row .ring svg { width: 18px; height: 18px; }
-.bookshelf > .row .tick { margin: -12px; }
 .box {
-  display: block; width: 100%; height: 40px; margin-top: 3px; padding: 0 11px;
+  display: block; width: 100%; height: 40px; margin-top: 1px; padding: 0 11px;
   border: 1px solid var(--edge); border-radius: 7px; background: var(--paper); color: var(--text); font-size: 16px;
 }
 .box::placeholder { color: var(--muted); opacity: 1; }
-.box:focus-visible { outline: 2px solid var(--text); outline-offset: 0; }
+.box:focus-visible { outline: 2.5px solid var(--ring); outline-offset: 0; }
 textarea.box { height: auto; min-height: 104px; padding: 8px 11px; resize: none; field-sizing: content; }
 select.box { font-family: inherit; appearance: none; cursor: pointer; }
-.field { display: block; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--muted); font-size: 13px; }
+.field { display: block; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--muted); font-size: 12.3px; }
 .field legend { padding: 0; }
 .when { display: grid; grid-template-columns: 1fr 1.8fr 1.2fr; gap: 6px; }
-.sheet { display: grid; gap: 6px; min-width: 0; scroll-margin: 28px; }
+.sheet { display: grid; gap: 7px; min-width: 0; scroll-margin: 28px; }
 .does, .links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
 .sure { width: 100%; padding: 12px; border: 1px solid var(--thin); border-radius: 8px; background: var(--paper); }
 .sure p { margin-bottom: 10px; }
@@ -182,32 +180,41 @@ select.box { font-family: inherit; appearance: none; cursor: pointer; }
 .reading { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; width: 100%; padding: 18px 0; }
 .reading + .reading { border-top: 1px solid var(--thin); }
 .reading .name { display: block; font-size: 17px; overflow-wrap: anywhere; }
-.reading .at { color: var(--accent); font-size: 23px; line-height: 1.4; }
-.reading .stopped, .reading .at ~ .sheet { margin-top: 10px; }
-.sheet .does { margin-top: 4px; }
+.reading .at { margin: -1px 0 2px; color: var(--accent); font-size: 23px; line-height: 30px; }
+.reading .stopped, .reading .at ~ .sheet { margin-top: 9px; }
+.reading .stopped .box { margin-top: 4px; }
+.reading .stopped ~ .link { margin-bottom: -2px; }
+.sheet .does { margin-top: 3px; }
+.reading > .sheet { padding-top: 7px; }
+.reading > div { padding-top: 3px; }
 .start { align-items: center; text-align: left; }
-.start .name { font-size: 14px; line-height: 1.6; }
+.start .name { margin-bottom: 3px; font-size: 14px; line-height: 1.6; }
+.start > :last-child { padding-bottom: 4px; }
 .stopped { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px; }
 .cover {
-  position: relative; height: 122px; padding: 22px 20px 8px 8px; overflow: hidden;
+  position: relative; display: block; width: 100%; height: 121px; padding: 0; overflow: hidden;
   border-left: 6px solid #66501A; border-radius: 3px 8px 8px 3px; background: #8B6B1F; color: #FFFFFF;
 }
 .cover span {
+  position: absolute; top: 22px; left: 5px; right: 24px;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden;
   font-size: 12px; line-height: 1.45; text-align: center; overflow-wrap: break-word;
 }
 .cover i { position: absolute; top: 0; right: 8px; width: 10px; background: #EFE6D0; }
 .cover.new {
   display: grid; place-items: center; padding: 0;
-  border: 1.5px dashed var(--accent); border-radius: 6px; background: var(--paper); color: var(--accent); font-size: 24px;
+  border: var(--dash); border-radius: 6px; background: var(--paper); color: var(--accent); font-size: 27px;
 }
+@media (min-resolution: 2dppx) { .bookshelf { --dash: 1.5px dashed var(--accent); } }
+/* Phones zoom in on a box with letters under 16px, so only a computer gets the smaller ones */
+@media (hover: hover) and (pointer: fine) { .bookshelf .box { font-size: 14px; } }
 
 /* Every row of books stands on a board of its own */
 .shelf {
   --row: 167px;
   display: grid; grid-template-columns: repeat(auto-fill, 40px); grid-auto-rows: var(--row); align-items: end; gap: 0 6px;
-  margin-top: 10px; padding: 0 8px;
-  background: repeating-linear-gradient(transparent 0 calc(var(--row) - 7px), var(--accent) calc(var(--row) - 7px) var(--row));
+  margin-top: 7px; padding: 0 8px;
+  background: linear-gradient(transparent calc(100% - 7px), var(--accent) 0) 0 0 / 100% var(--row);
 }
 .spine {
   position: relative; display: flex; align-items: center; justify-content: center;
@@ -220,16 +227,16 @@ select.box { font-family: inherit; appearance: none; cursor: pointer; }
 .color1 { background: #A04E34; color: #FFFFFF; }
 .color2 { background: #66714F; color: #FFFFFF; }
 .color3 { background: #E3D3AB; color: #33291F; }
-.spine.new { border: 1.5px dashed var(--accent); background: var(--paper); color: var(--accent); }
+.spine.new { border: var(--dash); background: var(--paper); color: var(--accent); }
 .leaf {
-  padding: 18px 18px 20px; border: 1px solid var(--thin); border-top: 0; border-radius: 0 0 10px 10px;
+  padding: 17px 18px 18px; border: 1px solid var(--thin); border-top: 0; border-radius: 0 0 10px 10px;
   background: var(--paper); scroll-margin: 12px;
 }
-.leaf h3 { margin-bottom: 5px; }
+.leaf h3 { margin-bottom: 4px; }
 .leaf .sheet { margin-top: 12px; }
 .leaf > .sheet:first-child { margin-top: 0; }
-.lesson-name { margin-top: 14px; }
-.lesson { margin: 2px 0 4px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lesson-name { margin-top: 17px; }
+.lesson { margin: 0 0 2px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* To Do and Dua */
 .add { display: flex; gap: 8px; }

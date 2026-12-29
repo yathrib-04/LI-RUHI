@@ -15,7 +15,7 @@ const en = {
   },
   outOf: (n: number, total: number) => `${num(n)} of ${num(total)}`,
   readAndReflect: 'Read and reflect',
-  tenPages: '10 pages',
+  reading: (n: number) => `${num(n)} reading`,
   writeALittle: 'Write a little',
   addATask: 'Add a task',
   myWishes: 'My wishes',
@@ -56,7 +56,7 @@ const en = {
   whatDidYouDo: 'What did you do?',
   thisMonthBirr: (n: number) => `This month: ${num(n)} birr`,
 
-  iRead: 'I read 10 pages', stoppedAt: 'I stopped at page',
+  stoppedAt: 'I stopped at page',
   myBookshelf: 'My bookshelf',
   shelfCount: (reading: number, finished: number) => `${num(reading)} reading · ${num(finished)} finished`,
   readingNow: 'Reading now', finishedBooks: 'Finished',
@@ -78,7 +78,7 @@ const en = {
   nothingYet: 'Nothing here yet, and that is fine.',
   totalRows: {
     days: 'Days I wrote', prayers: 'Prayer ticks', azkar: 'Azkar', habits: 'Sunnah habits',
-    quran: 'Days with Qur’an', book: 'Days I read 10 pages', books: 'Books I finished', grateful: 'Days I gave thanks',
+    quran: 'Days with Qur’an', books: 'Books I finished', grateful: 'Days I gave thanks',
     birr: 'Sadaqah in birr',
   },
 
@@ -178,7 +178,7 @@ const am: Text = {
   },
   outOf: (n, total) => `ከ${num(total)} ውስጥ ${num(n)}`,
   readAndReflect: 'ንባብና ማስተንተን',
-  tenPages: '10 ገጽ',
+  reading: (n) => `የማነባቸው ${num(n)}`,
   writeALittle: 'ትንሽ መጻፍ',
   addATask: 'ሥራ መጨመር',
   myWishes: 'ምኞቶቼ',
@@ -219,7 +219,7 @@ const am: Text = {
   whatDidYouDo: 'ምን አደረጉ?',
   thisMonthBirr: (n) => `በዚህ ወር፦ ${num(n)} ብር`,
 
-  iRead: '10 ገጽ አንብቤያለሁ', stoppedAt: 'ያቆምኩበት ገጽ',
+  stoppedAt: 'ያቆምኩበት ገጽ',
   myBookshelf: 'የመጽሐፍ መደርደሪያዬ',
   shelfCount: (reading, finished) => `የማነባቸው ${num(reading)} · የጨረስኳቸው ${num(finished)}`,
   readingNow: 'አሁን የማነበው', finishedBooks: 'የጨረስኳቸው',
@@ -241,7 +241,7 @@ const am: Text = {
   nothingYet: 'እስካሁን ምንም የለም፣ ችግር የለውም።',
   totalRows: {
     days: 'የጻፍኩባቸው ቀናት', prayers: 'የሶላት ምልክቶች', azkar: 'አዝካር', habits: 'የሱና ልማዶች',
-    quran: 'ቁርኣን ያነበብኩባቸው ቀናት', book: '10 ገጽ ያነበብኩባቸው ቀናት', books: 'የጨረስኳቸው መጻሕፍት', grateful: 'ያመሰገንኩባቸው ቀናት',
+    quran: 'ቁርኣን ያነበብኩባቸው ቀናት', books: 'የጨረስኳቸው መጻሕፍት', grateful: 'ያመሰገንኩባቸው ቀናት',
     birr: 'ሶደቃ በብር',
   },
 
