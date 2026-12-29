@@ -1,8 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import type { ReactNode } from 'react'
-import { AzkarCircle } from './AzkarCircle'
+import { Azkar } from './AzkarScreen'
 import { Book } from './BookScreen'
-import { AZKAR, azkarTotal, HABITS, SADAQAH } from './content'
+import { HABITS, SADAQAH } from './content'
 import {
   addDuas, addTodos, allDuas, allTodos, birrOf, monthDays, removeDua, removeTodo, tickTodo,
   type Day, type Place,
@@ -42,36 +42,6 @@ function Quran({ day, change, kept }: Props) {
           change((d) => ({ ...d, quran: { ...d.quran, reflection } }))
         }} />
       <SaveDay day={day} kept={kept} words={(d) => d.quran} />
-    </>
-  )
-}
-
-function Azkar({ day, isToday, change }: Props) {
-  const t = useText()
-  const total = azkarTotal(day)
-  return (
-    <>
-      <p className="today-total">{isToday ? t.todayAzkar(total) : t.thatDayAzkar(total)}</p>
-      <p className="hint">{t.tapAfter}</p>
-      <div className="beside">
-        <div>
-          {AZKAR.map(({ id, target }) => {
-            const said = day.azkar[id] ?? 0
-            return (
-              <button key={id} className="zikr" onClick={() =>
-                // A tap on a finished row starts it again, to undo a mistake
-                change((d) => {
-                  const n = d.azkar[id] ?? 0
-                  return { ...d, azkar: { ...d.azkar, [id]: n >= target ? 0 : n + 100 } }
-                })}>
-                <span>{t.azkar[id]}</span>
-                <span className={said >= target ? 'count done' : 'count'}>{said} / {target}</span>
-              </button>
-            )
-          })}
-        </div>
-        <AzkarCircle date={day.date} mark />
-      </div>
     </>
   )
 }

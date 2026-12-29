@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState, type ReactNode } from 'react'
+import { useState, type KeyboardEvent, type ReactNode } from 'react'
 import { loadDay, type Change, type Day } from './db'
 import { isWaitingFor, saveNow } from './sync'
 import { useText } from './text'
@@ -10,6 +10,10 @@ import { useText } from './text'
 export interface Props { day: Day; isToday: boolean; change: (c: Change) => void; kept: () => Promise<boolean> }
 
 export const digits = (s: string) => s.replace(/\D/g, '')
+/** Keeps everything but digits out of a number box, also "e", "-" and "." which it would take. */
+export const onlyDigits = (e: KeyboardEvent) => {
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !/\d/.test(e.key)) e.preventDefault()
+}
 
 export function Tick({ on, label, set }: { on: boolean; label: string; set: (on: boolean) => void }) {
   return (

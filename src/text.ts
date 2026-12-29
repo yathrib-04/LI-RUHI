@@ -41,8 +41,8 @@ const en = {
   ayahSource: 'From Qur’an 39:53',
   myReflection: 'My reflection',
 
-  todayAzkar: (n: number) => `Today: ${num(n)} of 1,000`,
-  thatDayAzkar: (n: number) => `This day: ${num(n)} of 1,000`,
+  todayAzkar: (n: number, goal: number) => `Today: ${num(n)} of ${num(goal)}`,
+  thatDayAzkar: (n: number, goal: number) => `This day: ${num(n)} of ${num(goal)}`,
   tapAfter: 'Tap after each 100',
   azkar: {
     subhanallah: 'SubhanAllah', alhamdulillah: 'Alhamdulillah', allahuakbar: 'Allahu Akbar',
@@ -50,6 +50,11 @@ const en = {
     bihamdihi: 'SubhanAllahi wa bihamdihi', lahawla: 'La hawla wa la quwwata illa billah',
   },
   circleLabel: (month: string, n: number) => `${month}: ${num(n)} azkar`,
+  setAzkar: 'Set my azkar', undo: 'Undo',
+  nameAndNumber: 'Name, and how many each day', dhikrName: 'Name', dhikrGoal: 'How many each day',
+  addDhikr: 'Add a dhikr', mostAzkar: (most: number) => `You can have up to ${most} azkar.`,
+  dhikrNeeds: 'Each dhikr needs a name and a whole number above 0.',
+  removeDhikrAsk: (name: string) => `Remove ${name}? It leaves your list and the circle from this month on. Older months and your totals keep it.`,
 
   habits: {
     tahajjud: 'Tahajjud', morning: 'Morning azkar', evening: 'Evening azkar',
@@ -207,8 +212,8 @@ const am: Text = {
   ayahSource: 'ከቁርኣን 39:53',
   myReflection: 'የእኔ ማስተንተን',
 
-  todayAzkar: (n) => `ዛሬ፦ ከ1,000 ውስጥ ${num(n)}`,
-  thatDayAzkar: (n) => `በዚህ ቀን፦ ከ1,000 ውስጥ ${num(n)}`,
+  todayAzkar: (n, goal) => `ዛሬ፦ ከ${num(goal)} ውስጥ ${num(n)}`,
+  thatDayAzkar: (n, goal) => `በዚህ ቀን፦ ከ${num(goal)} ውስጥ ${num(n)}`,
   tapAfter: 'በየ100 ካሉ በኋላ ይንኩ',
   azkar: {
     subhanallah: 'ሱብሓነላህ', alhamdulillah: 'አልሐምዱሊላህ', allahuakbar: 'አላሁ አክበር',
@@ -216,6 +221,11 @@ const am: Text = {
     bihamdihi: 'ሱብሓነላሂ ወቢሐምዲሂ', lahawla: 'ላ ሐውለ ወላ ቁወተ ኢላ ቢላህ',
   },
   circleLabel: (month, n) => `${month}፦ ${num(n)} አዝካር`,
+  setAzkar: 'አዝካሬን አስተካክል', undo: 'ቀልብስ',
+  nameAndNumber: 'ስም፣ እና በቀን ስንት ጊዜ', dhikrName: 'ስም', dhikrGoal: 'በቀን ስንት ጊዜ',
+  addDhikr: 'ዚክር ጨምር', mostAzkar: (most) => `እስከ ${most} አዝካር ማስገባት ይችላሉ።`,
+  dhikrNeeds: 'እያንዳንዱ ዚክር ስም እና ከ0 በላይ የሆነ ሙሉ ቁጥር ያስፈልገዋል።',
+  removeDhikrAsk: (name) => `${name} ይወገድ? ከዚህ ወር ጀምሮ ከዝርዝርዎና ከክቡ ይወጣል። ያለፉት ወራትና ድምርዎ ግን ይዘውት ይቆያሉ።`,
 
   habits: {
     tahajjud: 'ተሀጁድ', morning: 'የጠዋት አዝካር', evening: 'የማታ አዝካር',

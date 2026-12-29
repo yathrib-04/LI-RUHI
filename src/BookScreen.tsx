@@ -1,10 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { parseKey } from './dates'
 import {
   addBooks, allBooks, loadBook, loadDraft, removeBook, saveBook, saveDraft, type Book as OneBook, type BookContent,
 } from './db'
-import { digits, SaveDay, type Props } from './parts'
+import { digits, onlyDigits, SaveDay, type Props } from './parts'
 import { useStored } from './stored'
 import { saveNow } from './sync'
 import { useText, type Text } from './text'
@@ -24,11 +24,6 @@ const send = (uid: string) => { saveNow(`book:${uid}`).catch(() => {}) }
 
 function NotSaved() {
   return <p className="small" role="alert">{useText().notSaved}</p>
-}
-
-/** Keeps everything but digits out of a number box, also "e", "-" and "." which it would take. */
-const onlyDigits = (e: KeyboardEvent) => {
-  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !/\d/.test(e.key)) e.preventDefault()
 }
 
 /** One short answer: words, or a number of pages. */

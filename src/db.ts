@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { databaseName } from './account'
-import { daysBetween } from './dates'
+import { FIRST_AZKAR, type Dhikr } from './azkar'
+import { dayKey, daysBetween } from './dates'
 
 export interface Place { juz: string; surah: string; verse: string }
 export type SadaqahKind = 'birr' | 'melkam' | 'helping' | 'own'
@@ -9,7 +10,8 @@ export interface Day {
   date: string // YYYY-MM-DD
   prayer: Record<string, boolean> // "fajr.qabliya"
   quran: { from: Place; to: Place; reflection: string }
-  azkar: Record<string, number>
+  azkar: Record<string, number> // how many of each were said, by its uid
+  goals?: Record<string, number> // and the goal it had that day. Days from before the own lists have none
   habits: Record<string, boolean>
   sadaqah: { kind: SadaqahKind | null; birr: string; own: string }
   book: { read: boolean; page: string }
@@ -35,13 +37,14 @@ interface Waiting { key: string; sent?: string | null }
 /** What the account has, as this device last saw it. */
 interface Synced { key: string; rev: number; data: string | null }
 
-// To add something later (such as the Ramadan plan), add a version(5) with the new
+// To add something later (such as the Ramadan plan), add a version(6) with the new
 // table, and its kind to KINDS in sync.ts. Existing days are carried over untouched.
 const db = new Dexie(databaseName()) as Dexie & {
   days: EntityTable<Day, 'date'>
   todos: EntityTable<Todo, 'id'>
   duas: EntityTable<Dua, 'id'>
   books: EntityTable<Book, 'id'>
+  azkar: EntityTable<Dhikr, 'id'>
   meta: EntityTable<Meta, 'key'>
   copies: EntityTable<Copy, 'at'>
   outbox: EntityTable<Waiting, 'key'>
@@ -68,6 +71,11 @@ db.version(4).stores({ books: '++id, &uid, at' }).upgrade(async (tx) => {
     if (data) await tx.table('books').add({ ...JSON.parse(data), uid: key.slice('book:'.length) })
   }
 })
+db.version(5).stores({ azkar: '++id, &uid, at' }).upgrade(async (tx) => {
+  for (const { key, data } of await tx.table('synced').where('key').startsWith('azkar:').toArray() as Synced[]) {
+    if (data) await tx.table('azkar').add({ ...JSON.parse(data), uid: key.slice('azkar:'.length) })
+  }
+})
 export { db }
 
 export function emptyDay(date: string): Day {
@@ -77,6 +85,7 @@ export function emptyDay(date: string): Day {
     prayer: {},
     quran: { from: place(), to: place(), reflection: '' },
     azkar: {},
+    goals: {},
     habits: {},
     sadaqah: { kind: null, birr: '', own: '' },
     book: { read: false, page: '' },
@@ -155,6 +164,47 @@ export const saveBook = (uid: string, change: (book: Book) => Book) => db.transa
 export const removeBook = (uid: string) => db.transaction('rw', db.books, db.outbox, async () => {
   await db.books.where('uid').equals(uid).delete()
   await note([`book:${uid}`])
+})
+
+/** Everyone's own list, with what was removed from it. */
+export async function allAzkar(): Promise<Dhikr[]> {
+  const stored = await db.azkar.toArray()
+  const untouched = FIRST_AZKAR.filter((z) => !stored.some((x) => x.uid === z.uid))
+  return [...untouched, ...stored].sort((a, b) => a.at - b.at)
+}
+/** Applies one change to the list. Today's counts get the new goals; older days keep theirs. */
+export const saveAzkar = (today: string, change: (all: Dhikr[]) => Dhikr[]) => db.transaction('rw', db.azkar, db.days, db.outbox, async () => {
+  const before = await allAzkar()
+  const changed = change(before).filter((z) => !before.includes(z))
+  await db.azkar.bulkPut(changed)
+  await note(changed.map((z) => `azkar:${z.uid}`))
+  const day = await db.days.get(today)
+  const counted = changed.filter((z) => z.goals[today] && day?.azkar[z.uid])
+  if (!day || !counted.length) return
+  await db.days.put({ ...day, goals: { ...day.goals, ...Object.fromEntries(counted.map((z) => [z.uid, z.goals[today]])) } })
+  await note([`day:${today}`])
+})
+
+/** A tap on the azkar, made `on` a day on the page of `date`. `added` is below 0 if it set the count back to 0. */
+export interface Tap { date: string; on: string; uid: string; added: number }
+/** Today's taps, so they can be taken back one by one until the day ends. They stay on this device only. */
+export async function todaysTaps(): Promise<Tap[]> {
+  const { value } = (await db.meta.get('lastTap')) ?? {}
+  const taps: Tap[] = value ? [JSON.parse(value as string)].flat() : [] // it was a single one at first
+  return taps.filter((x) => x.on === dayKey())
+}
+const putTaps = (taps: Tap[]) => db.meta.put({ key: 'lastTap', value: JSON.stringify(taps) })
+export const keepTap = (tap: Omit<Tap, 'on'>) => db.transaction('rw', db.meta, async () => {
+  await putTaps([...await todaysTaps(), { ...tap, on: dayKey() }])
+})
+/** Takes the newest of these taps out, so each one can be taken back only once. */
+export const takeTap = (which: (tap: Tap) => boolean) => db.transaction('rw', db.meta, async () => {
+  const taps = await todaysTaps()
+  const at = taps.map(which).lastIndexOf(true)
+  if (at < 0) return
+  const [tap] = taps.splice(at, 1)
+  await putTaps(taps)
+  return tap
 })
 
 /** Words of a form that is not sent yet, such as a new book. They stay on this device only. */
