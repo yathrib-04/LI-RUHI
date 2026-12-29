@@ -67,8 +67,20 @@ const parts = {
     fs.writeFileSync(S + '/bad.json', '{"a":1}'); await p.locator('input[type=file]').setInputFiles(S + '/bad.json'); await p.getByText('not a Li Ruhi').waitFor(); ok('refuses other files', true)
     await p.evaluate(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory() }); await p.getByRole('button', { name: 'Choose a folder' }).click(); await p.getByText('Last saved').waitFor(); ok('saves to a folder', true)
   },
+  // Each size starts where its layout does
+  async sizes() {
+    const p = await make(), rows = (s) => p.locator(s).evaluateAll((all) => new Set(all.map((e) => Math.round(e.getBoundingClientRect().top))).size)
+    const size = async (width, height = 900) => { await p.setViewportSize({ width, height }); await p.waitForTimeout(100) }
+    const beside = async (a, b) => { const [x, y] = [await p.locator(a).first().boundingBox(), await p.locator(b).last().boundingBox()]; return x.x + x.width <= y.x && y.y < x.y + x.height }
+    const got = []; for (const w of [390, 739, 740, 1024, 1920]) { await size(w); got.push([await rows('.card'), await rows('footer button')].join('/')) }
+    ok('cards and links: a phone has 4 and 2 rows, wider ones 2 and 1', got.join(' ') === '4/2 4/2 2/1 2/1 2/1', got.join(' '))
+    await size(740); ok('names of cards stay on one line', await p.locator('.card .name').evaluateAll((all) => all.every((e) => e.offsetHeight < 30)))
+    await card(p, 2).click(); await p.waitForSelector('.circle'); const azkar = []; for (const w of [390, 740, 1366]) { await size(w); azkar.push(await beside('.zikr', '.circle')) } ok('the azkar circle is beside its list', azkar.join() === 'false,true,true', azkar.join()); await home(p)
+    await card(p, 4).click(); await p.waitForSelector('.shelf'); const shelf = []; for (const w of [390, 740, 1024]) { await size(w); shelf.push(await beside('.bookshelf section', '.shelf')) } ok('the shelf is beside the books being read on a computer', shelf.join() === 'false,false,true', shelf.join())
+    await p.locator('.start').click(); await p.getByLabel('Name').fill('Turned'); await size(844, 390); await size(390); ok('turning the device keeps what is being written', await p.getByLabel('Name').inputValue() === 'Turned')
+  },
   async look() {
-    await Promise.all([[390, 'dark', 'en'], [320, 'light', 'am'], [360, 'light', 'en']].map(async ([w, theme, language]) => {
+    await Promise.all([[390, 'dark', 'en'], [320, 'light', 'am'], [360, 'light', 'en'], [560, 'light', 'am'], [740, 'light', 'en'], [1024, 'dark', 'am']].map(async ([w, theme, language]) => {
       const p = await make(undefined, w, { theme, language }), bad = []; await load(p)
       const fits = async (n) => { await p.waitForTimeout(150); const r = await p.evaluate(() => [document.documentElement.scrollWidth > innerWidth ? 'page' : '', ...[...document.querySelectorAll('button,th,td')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).map((e) => e.textContent)].filter(Boolean)); if (r.length) bad.push(n + ' ' + r) }
       await fits('home'); for (const [s, k] of [['.card', 8], ['footer button', 6]]) for (let i = 0; i < k; i++) { await p.locator(s).nth(i).click(); await fits(s + i); if (s + i === '.card4') { await fits('shelf'); await p.locator('.reading button.cover').first().click(); await p.locator('.start').click(); await p.locator('.leaf .link').click(); await p.locator('.leaf .link').last().click(); await fits('book open'); await p.locator('.spine.new').click(); await fits('already read') } await home(p) }
