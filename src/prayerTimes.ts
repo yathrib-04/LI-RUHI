@@ -13,14 +13,6 @@ export interface City { name: string; country: string; lat: number; lon: number;
 /** Where the times are for. Without a name no city is near. */
 export type Where = Omit<City, 'country'>
 
-export const METHODS = [
-  'MuslimWorldLeague', 'Egyptian', 'Karachi', 'UmmAlQura', 'Dubai', 'Qatar', 'Kuwait', 'MoonsightingCommittee',
-  'NorthAmerica', 'Turkey', 'Tehran', 'Singapore',
-] as const
-export type Method = (typeof METHODS)[number]
-export interface TimeSettings { method: Method; hanafi: boolean; minutes: Record<PrayerId, number> }
-export const MOST_MINUTES = 30
-
 const read = (key: string) => {
   try { return JSON.parse(localStorage.getItem(key) ?? 'null') } catch { return null }
 }
@@ -42,17 +34,6 @@ export function forgetPlace() {
   try { localStorage.removeItem(placeKey) } catch { /* then there was none */ }
 }
 
-export function savedTimeSettings(): TimeSettings {
-  const saved = read('prayer-times')
-  const minutes = (id: PrayerId) => Math.max(-MOST_MINUTES, Math.min(MOST_MINUTES, Math.round(Number(saved?.minutes?.[id])) || 0))
-  return {
-    method: METHODS.includes(saved?.method) ? saved.method : 'MuslimWorldLeague',
-    hanafi: saved?.hanafi === true,
-    minutes: Object.fromEntries(PRAYERS.map(({ id }) => [id, minutes(id)])) as TimeSettings['minutes'],
-  }
-}
-export const saveTimeSettings = (settings: TimeSettings) => write('prayer-times', settings)
-
 // Moments are whole minutes since 1970, as the times are
 const dayAt = (minute: number, zone: string) => // en-CA writes it as YYYY-MM-DD
   new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(minute * 60_000)
@@ -63,11 +44,10 @@ export const clock = (minute: number, zone: string) => (Number.isFinite(minute)
   : '–')
 
 /** The five prayers and sunrise of one day. */
-export function timesOf(date: string, { lat, lon, zone }: Where, { method, hanafi, minutes }: TimeSettings) {
+export function timesOf(date: string, { lat, lon, zone }: Where) {
   const place = new Coordinates(lat, lon)
-  const how = CalculationMethod[method]()
-  how.madhab = hanafi ? Madhab.Hanafi : Madhab.Shafi
-  how.adjustments = { ...how.adjustments, ...minutes }
+  const how = CalculationMethod.MuslimWorldLeague()
+  how.madhab = Madhab.Shafi // the standard Asr
   // Far north and south, where the night is very short or the sun does not set
   how.highLatitudeRule = HighLatitudeRule.recommended(place)
   how.polarCircleResolution = PolarCircleResolution.AqrabBalad
@@ -87,14 +67,14 @@ export function timesOf(date: string, { lat, lon, zone }: Where, { method, hanaf
 }
 
 /** The next prayer, and the one whose time it is now: none from sunrise to Dhuhr and from midnight to Fajr. */
-export function prayerAt(minute: number, where: Where, settings: TimeSettings) {
+export function prayerAt(minute: number, where: Where) {
   const date = dayAt(minute, where.zone)
-  const today = timesOf(date, where, settings)
+  const today = timesOf(date, where)
   const ends = { fajr: today.sunrise, dhuhr: today.asr, asr: today.maghrib, maghrib: today.isha, isha: Infinity } // the new day ends it
   const coming: { id: PrayerId; at: number }[] = [
-    { id: 'isha', at: timesOf(addDays(date, -1), where, settings).isha }, // in summer it can be after midnight
+    { id: 'isha', at: timesOf(addDays(date, -1), where).isha }, // in summer it can be after midnight
     ...PRAYERS.map(({ id }) => ({ id, at: today[id] })),
-    { id: 'fajr', at: timesOf(addDays(date, 1), where, settings).fajr },
+    { id: 'fajr', at: timesOf(addDays(date, 1), where).fajr },
   ]
   return {
     date,
