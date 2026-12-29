@@ -54,11 +54,11 @@ const parts = {
   },
   async past() {
     const p = await make(); await load(p); await link(p, 0).click(); await p.waitForSelector('.date.written'); ok('calendar', await p.locator('.date.written').count() === 2 && await p.locator('.date').nth(25).isDisabled())
-    await p.locator('.date').nth(9).click(); await p.getByText('A quiet day').waitFor(); await card(p, 0).click(); await p.getByRole('checkbox').nth(1).click(); await p.goBack(); await p.waitForSelector('.cards'); ok('a past day can be edited', await says(p, 0, '1 of 16') && await p.locator('.card').count() === 6)
-    await p.goBack(); await p.waitForSelector('.calendar'); await home(p); ok('today is untouched', await says(p, 0, '0 of 16'))
+    await p.locator('.date').nth(9).click(); await p.getByText('A quiet day').waitFor(); await card(p, 0).click(); await p.getByRole('checkbox').nth(1).click(); await p.goBack(); await p.waitForSelector('.cards'); ok('a past day can be edited', await says(p, 0, '1 of 16') && await says(p, 4, 'Page –') && await p.locator('.card').count() === 6)
+    await p.goBack(); await p.waitForSelector('.calendar'); await home(p); ok('today is untouched', await says(p, 0, '0 of 16')); ok('the card counts the books being read', await says(p, 4, '2 reading'))
     await link(p, 1).click(); await p.waitForSelector('.week-tick'); const row = (await p.locator('.week tbody tr').first().locator('td').allInnerTexts()).join('|'); ok('7 days', row === '2||200|2||–', row); await home(p)
-    await link(p, 2).click(); await p.waitForTimeout(250); const n = async () => (await p.locator('.total-row .number').allInnerTexts()).join('|'); ok('month totals', await n() === '3|3|300|2|1|1|1|1|10.5', await n())
-    await p.getByText('Year', { exact: true }).click(); await p.waitForTimeout(250); ok('year totals', await n() === '4|3|500|3|1|1|2|1|60.5', await n())
+    await link(p, 2).click(); await p.waitForTimeout(250); const n = async () => (await p.locator('.total-row .number').allInnerTexts()).join('|'); ok('month totals', await n() === '3|3|300|2|1|1|1|10.5', await n())
+    await p.getByText('Year', { exact: true }).click(); await p.waitForTimeout(250); ok('year totals', await n() === '4|3|500|3|1|2|1|60.5', await n())
   },
   async backup() {
     const p = await make(); await load(p); await link(p, 4).click()
@@ -71,7 +71,7 @@ const parts = {
     await Promise.all([[390, 'dark', 'en'], [320, 'light', 'am'], [360, 'light', 'en']].map(async ([w, theme, language]) => {
       const p = await make(undefined, w, { theme, language }), bad = []; await load(p)
       const fits = async (n) => { await p.waitForTimeout(150); const r = await p.evaluate(() => [document.documentElement.scrollWidth > innerWidth ? 'page' : '', ...[...document.querySelectorAll('button,th,td')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).map((e) => e.textContent)].filter(Boolean)); if (r.length) bad.push(n + ' ' + r) }
-      await fits('home'); for (const [s, k] of [['.card', 8], ['footer button', 6]]) for (let i = 0; i < k; i++) { await p.locator(s).nth(i).click(); await fits(s + i); if (s + i === '.card4') { await fits('shelf'); await p.locator('.reading .link').nth(1).click(); await p.locator('.start').click(); await p.locator('.leaf .link').click(); await p.locator('.leaf .link').last().click(); await fits('book open'); await p.locator('.spine.new').click(); await fits('already read') } await home(p) }
+      await fits('home'); for (const [s, k] of [['.card', 8], ['footer button', 6]]) for (let i = 0; i < k; i++) { await p.locator(s).nth(i).click(); await fits(s + i); if (s + i === '.card4') { await fits('shelf'); await p.locator('.reading button.cover').first().click(); await p.locator('.start').click(); await p.locator('.leaf .link').click(); await p.locator('.leaf .link').last().click(); await fits('book open'); await p.locator('.spine.new').click(); await fits('already read') } await home(p) }
       ok(`everything fits ${w} ${theme} ${language}`, !bad.length, bad.join(' ; '))
     }))
   },
