@@ -52,7 +52,9 @@ try {
     merge: () => check('merge', []), update: () => check('update', ['8996']), signin: () => run('signin', 8790), planner: () => run('planner', 8791),
     reminder: () => runReminder(8792), sync: () => run('sync', 8793), account: () => run('account', 8794), email: () => run('email', 8795),
   }
-  await Promise.all(process.argv[2] ? [all[process.argv[2]]()] : Object.values(all).map((test) => test()))
+  // The longest first, a few at a time: more would only slow each other down
+  const left = process.argv[2] ? [process.argv[2]] : ['sync', 'email', 'planner', 'account', 'signin', 'reminder', 'update', 'merge']
+  await Promise.all(Array.from({ length: 4 }, async () => { while (left.length) await all[left.shift()]() }))
 } finally {
   for (const s of started) s.kill()
   rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 })

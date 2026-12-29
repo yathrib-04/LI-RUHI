@@ -5,6 +5,7 @@ import { useAutoBackup } from './backup'
 import { CARDS, isCard, isWritten, status } from './content'
 import { longDate, useToday } from './dates'
 import { allTodos, loadDay, saveDay, visit, type Change, type Day } from './db'
+import { merge } from './merge'
 import { Calendar, Totals, Week } from './past'
 import { Picture, type CardId } from './Pictures'
 import { hasReminder, keepOn } from './reminder'
@@ -20,25 +21,55 @@ function useDay(date: string) {
   const [day, setDay] = useState<Day | null>(null)
   const [failed, setFailed] = useState(false)
   const [round, setRound] = useState(0)
+  const shown = useRef<Day | null>(null) // the newest version on the screen
+  const base = useRef<Day | null>(null) // the stored version it started from
   const saving = useRef(0)
+  const last = useRef(Promise.resolve(true))
+  const unsaved = useRef(false)
   const reload = useCallback(() => setRound((n) => n + 1), [])
   useEffect(() => onArrived(reload), [reload])
   useEffect(() => {
     let current = true
     loadDay(date).then((d) => {
       // While words are still being saved, what was read is already old. It is read again after.
-      if (current && !saving.current) setDay(d)
+      if (!current || saving.current) return
+      // Words that could not be stored stay on the screen
+      if (unsaved.current && shown.current?.date === date) return
+      unsaved.current = false
+      shown.current = base.current = d
+      setDay(d)
     }, () => setFailed(true))
     return () => { current = false }
   }, [date, round])
   const change = useCallback((c: Change) => {
+    if (shown.current?.date !== date) return
+    const after = c(shown.current)
+    shown.current = after
+    setDay(after)
     saving.current++
-    setDay((d) => (d?.date === date ? c(d) : d))
-    saveDay(date, c).then(() => setFailed(false), () => setFailed(true)).finally(() => {
+    let before: Day | null = null
+    last.current = saveDay(date, (stored) => {
+      // Something from another device may have been stored that is not on the screen yet: it stays
+      before = base.current
+      base.current = after
+      return merge(before, after, stored) as Day
+    }).then(() => true, () => {
+      if (before && base.current === after) base.current = before
+      return false
+    })
+    last.current.then((kept) => {
+      unsaved.current = !kept
+      setFailed(!kept)
       if (!--saving.current) reload()
     })
   }, [date, reload])
-  return { day: day?.date === date ? day : null, change, failed, reload }
+  /** True once everything on the screen is stored on this device. Tries again if it was not. */
+  const kept = useCallback(async () => {
+    if (await last.current) return true
+    change((d) => d)
+    return last.current
+  }, [change])
+  return { day: day?.date === date ? day : null, change, kept, failed, reload }
 }
 
 /** The white box every opened screen sits in. */
@@ -61,6 +92,7 @@ function Paper({ title, close, children }: { title: string; close: () => void; c
 interface PageProps {
   route: Route; day: Day; today: string
   change: (c: Change) => void
+  kept: () => Promise<boolean>
   open: (r: Route) => void
   turn: (r: Route) => void
   close: () => void
@@ -86,7 +118,7 @@ function Cards({ route, day, open }: Pick<PageProps, 'route' | 'day' | 'open'>) 
   )
 }
 
-function OpenCard({ id, route, day, today, change, turn, close }: Omit<PageProps, 'open'> & { id: CardId }) {
+function OpenCard({ id, route, day, today, change, kept, turn, close }: Omit<PageProps, 'open'> & { id: CardId }) {
   const t = useText()
   const cards = cardsFor(route)
   const at = cards.findIndex((c) => c.id === id)
@@ -96,7 +128,7 @@ function OpenCard({ id, route, day, today, change, turn, close }: Omit<PageProps
     turn({ ...route, screen: cards[(at + by + cards.length) % cards.length].id })
   return (
     <Paper title={t.cards[id]} close={close}>
-      <Screen day={day} isToday={day.date === today} change={change} />
+      <Screen day={day} isToday={day.date === today} change={change} kept={kept} />
       {nav && (
         <nav>
           <button className="button" onClick={() => step(-1)}>{t.previous}</button>
@@ -116,7 +148,7 @@ export function App() {
   const { screen } = route
   const onPage = screen === 'day' || isCard(screen)
   const date = (onPage && route.date) || today
-  const { day, change, failed, reload } = useDay(date)
+  const { day, change, kept, failed, reload } = useDay(date)
   const folder = useAutoBackup(today)
   const ready = useLiveQuery(isReady)
   useSync()
@@ -131,7 +163,7 @@ export function App() {
     navigator.storage?.persist?.().catch(() => {})
   }, [])
 
-  const page = { route, today, change, open, turn, close }
+  const page = { route, today, change, kept, open, turn, close }
   const paper = (title: string, children: ReactNode) =>
     <Paper key={screen} title={title} close={close}>{children}</Paper>
 

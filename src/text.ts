@@ -23,6 +23,8 @@ const en = {
   back: 'Back', allCards: 'All cards', previous: 'Previous', next: 'Next', add: 'Add',
   remove: (what: string) => `Remove ${what}`,
   welcomeBack: 'Welcome back',
+  save: 'Save', saved: 'Saved',
+  savedHere: 'Saved on this device. It goes to your account as soon as there is internet.',
   notSaved: 'This could not be saved on your device.',
   quietDay: 'A quiet day. You can still write on this page if you like.',
 
@@ -173,6 +175,8 @@ const am: Text = {
   back: 'ተመለስ', allCards: 'ሁሉም ካርዶች', previous: 'ያለፈው', next: 'ቀጣይ', add: 'ጨምር',
   remove: (what) => `አስወግድ፦ ${what}`,
   welcomeBack: 'እንኳን ደህና ተመለሱ',
+  save: 'አስቀምጥ', saved: 'ተቀምጧል',
+  savedHere: 'በዚህ መሣሪያ ላይ ተቀምጧል። ኢንተርኔት እንደተገኘ ወደ መለያዎ ይገባል።',
   notSaved: 'ይህ በስልክዎ ላይ ሊቀመጥ አልቻለም።',
   quietDay: 'ጸጥ ያለ ቀን። ከፈለጉ አሁንም በዚህ ገጽ ላይ መጻፍ ይችላሉ።',
 

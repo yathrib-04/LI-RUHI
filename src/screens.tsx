@@ -3,13 +3,14 @@ import { useState, type ReactNode } from 'react'
 import { AzkarCircle } from './AzkarCircle'
 import { AZKAR, azkarTotal, HABITS, PRAYER_COLUMNS, PRAYERS, SADAQAH } from './content'
 import {
-  addDuas, addTodos, allDuas, allTodos, birrOf, monthDays, removeDua, removeTodo, tickTodo,
+  addDuas, addTodos, allDuas, allTodos, birrOf, loadDay, monthDays, removeDua, removeTodo, tickTodo,
   type Change, type Day, type Place,
 } from './db'
 import type { CardId } from './Pictures'
+import { isDayWaiting, saveNow } from './sync'
 import { useText } from './text'
 
-interface Props { day: Day; isToday: boolean; change: (c: Change) => void }
+interface Props { day: Day; isToday: boolean; change: (c: Change) => void; kept: () => Promise<boolean> }
 
 const digits = (s: string) => s.replace(/\D/g, '')
 const amount = (s: string) => s.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1')
@@ -29,6 +30,41 @@ export function TickRow({ on, set, children }: { on: boolean; set: (on: boolean)
     <div className="row" onClick={() => set(!on)}>
       <span onClick={(e) => e.stopPropagation()}><Tick on={on} label={children} set={set} /></span>
       <span>{children}</span>
+    </div>
+  )
+}
+
+/**
+ * Words are saved while they are written. This button brings them to the account at once
+ * and says so. `words` picks what this card writes, so it knows when there is more to save.
+ */
+function Save({ day, kept, words }: Pick<Props, 'day' | 'kept'> & { words: (day: Day) => unknown }) {
+  const t = useText()
+  const [busy, setBusy] = useState(false)
+  const [saved, setSaved] = useState('') // the words as they were then
+  const [failed, setFailed] = useState(false)
+  const waiting = useLiveQuery(() => isDayWaiting(day.date), [day.date])
+  const done = saved === JSON.stringify(words(day))
+
+  const save = async () => {
+    if (busy) return
+    setBusy(true)
+    const stored = await kept()
+    if (stored) {
+      // With slow internet, do not keep anyone waiting: it goes on by itself
+      await Promise.race([saveNow(day.date).catch(() => {}), new Promise((r) => setTimeout(r, 6000))])
+      setSaved(JSON.stringify(words(await loadDay(day.date)))) // with what another device wrote, if anything
+    }
+    setFailed(!stored)
+    setBusy(false)
+  }
+  return (
+    <div className="save">
+      <button className={done && !busy ? 'button done' : 'button solid'} onClick={save}>
+        {busy ? t.oneMoment : done ? t.saved : t.save}
+        {done && !busy && <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 13.5 11.3 17.5 19 9.5" /></svg>}
+      </button>
+      <span role="status">{busy ? '' : failed ? t.notSaved : done && waiting ? t.savedHere : ''}</span>
     </div>
   )
 }
@@ -62,7 +98,7 @@ function Prayer({ day, change }: Props) {
   )
 }
 
-function Quran({ day, change }: Props) {
+function Quran({ day, change, kept }: Props) {
   const t = useText()
   const place = (side: 'from' | 'to', title: string) => {
     const field = (key: keyof Place, name: string) => (
@@ -89,6 +125,7 @@ function Quran({ day, change }: Props) {
           const reflection = e.target.value
           change((d) => ({ ...d, quran: { ...d.quran, reflection } }))
         }} />
+      <Save day={day} kept={kept} words={(d) => d.quran} />
     </>
   )
 }
@@ -119,7 +156,7 @@ function Azkar({ day, isToday, change }: Props) {
   )
 }
 
-function Habits({ day, isToday, change }: Props) {
+function Habits({ day, isToday, change, kept }: Props) {
   const t = useText()
   const month = useLiveQuery(() => monthDays(day.date), [day.date]) ?? []
   const total = month.reduce((sum, d) => sum + birrOf(d), 0)
@@ -156,13 +193,14 @@ function Habits({ day, isToday, change }: Props) {
                 onChange={(e) => sadaqah({ own: e.target.value })} />
             </label>
           )}
+          {(kind === 'birr' || kind === 'own') && <Save key={kind} day={day} kept={kept} words={(d) => d.sadaqah[kind]} />}
         </>
       )}
     </>
   )
 }
 
-function Book({ day, change }: Props) {
+function Book({ day, change, kept }: Props) {
   const t = useText()
   const book = (part: Partial<Day['book']>) => change((d) => ({ ...d, book: { ...d.book, ...part } }))
   return (
@@ -172,20 +210,24 @@ function Book({ day, change }: Props) {
         <input className="line" inputMode="numeric" autoComplete="off" value={day.book.page}
           onChange={(e) => book({ page: digits(e.target.value) })} />
       </label>
+      <Save day={day} kept={kept} words={(d) => d.book.page} />
     </>
   )
 }
 
-function Grateful({ day, change }: Props) {
+function Grateful({ day, change, kept }: Props) {
   const t = useText()
   return (
-    <label className="ask">{t.thankful}
-      <textarea className="lines eight" value={day.grateful}
-        onChange={(e) => {
-          const grateful = e.target.value
-          change((d) => ({ ...d, grateful }))
-        }} />
-    </label>
+    <>
+      <label className="ask">{t.thankful}
+        <textarea className="lines eight" value={day.grateful}
+          onChange={(e) => {
+            const grateful = e.target.value
+            change((d) => ({ ...d, grateful }))
+          }} />
+      </label>
+      <Save day={day} kept={kept} words={(d) => d.grateful} />
+    </>
   )
 }
 
