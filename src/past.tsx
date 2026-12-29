@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { AzkarCircle } from './AzkarCircle'
 import { azkarTotal, didBook, didQuran, didThank, habitTicks, isWritten, prayerTicks, totalsOf } from './content'
 import { addDays, addMonths, daysInMonth, longDate, parseKey, weekday } from './dates'
-import { daysFrom, monthDays, yearDays, type Day } from './db'
+import { allBooks, daysFrom, monthDays, yearDays, type Day } from './db'
 import { Picture, type CardId } from './Pictures'
 import type { Route } from './route'
 import { useText } from './text'
@@ -115,7 +115,9 @@ export function Totals({ route, today, turn, close }: Props) {
   const whole = !!route.year
   const days = useLiveQuery(() => (whole ? yearDays(shown) : monthDays(shown)), [whole, shown])
   const { year, month } = parseKey(shown)
-  const totals = totalsOf(days ?? [])
+  const books = (useLiveQuery(allBooks) ?? []).filter(({ done, finished }) =>
+    done && Number(finished.year) === year && (whole || Number(finished.month) === month)).length
+  const totals = { ...totalsOf(days ?? []), books }
   const step = whole ? 12 : 1
   const nextStart = whole ? `${year + 1}-01-01` : addMonths(shown, 1)
   return (
@@ -133,7 +135,7 @@ export function Totals({ route, today, turn, close }: Props) {
           <span className="number">{totals[key].toLocaleString('en', { maximumFractionDigits: 2 })}</span>
         </div>
       ))}
-      {days && totals.days === 0 && <p className="ask">{t.nothingYet}</p>}
+      {days && totals.days + books === 0 && <p className="ask">{t.nothingYet}</p>}
       {!whole && <AzkarCircle date={shown} mark={shown === today} />}
       <Turn close={close} earlier={() => turn({ ...route, date: addMonths(shown, -step) })}
         later={nextStart <= today ? () => {

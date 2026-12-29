@@ -75,7 +75,7 @@ const en = {
   nothingYet: 'Nothing here yet, and that is fine.',
   totalRows: {
     days: 'Days I wrote', prayers: 'Prayer ticks', azkar: 'Azkar', habits: 'Sunnah habits',
-    quran: 'Days with Qur’an', book: 'Days I read 10 pages', grateful: 'Days I gave thanks',
+    quran: 'Days with Qur’an', book: 'Days I read 10 pages', books: 'Books I finished', grateful: 'Days I gave thanks',
     birr: 'Sadaqah in birr',
   },
 
@@ -235,7 +235,7 @@ const am: Text = {
   nothingYet: 'እስካሁን ምንም የለም፣ ችግር የለውም።',
   totalRows: {
     days: 'የጻፍኩባቸው ቀናት', prayers: 'የሶላት ምልክቶች', azkar: 'አዝካር', habits: 'የሱና ልማዶች',
-    quran: 'ቁርኣን ያነበብኩባቸው ቀናት', book: '10 ገጽ ያነበብኩባቸው ቀናት', grateful: 'ያመሰገንኩባቸው ቀናት',
+    quran: 'ቁርኣን ያነበብኩባቸው ቀናት', book: '10 ገጽ ያነበብኩባቸው ቀናት', books: 'የጨረስኳቸው መጻሕፍት', grateful: 'ያመሰገንኩባቸው ቀናት',
     birr: 'ሶደቃ በብር',
   },
 
