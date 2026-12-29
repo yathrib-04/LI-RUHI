@@ -150,27 +150,86 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .month-birr { color: var(--accent); margin-top: 10px; }
 
-/* Book */
-.book { margin-top: 18px; }
-.book-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.book-head p { min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
-.author { display: block; color: var(--muted); font-size: 14px; }
-.book-head .link { flex: none; min-height: 44px; margin-top: -9px; font-size: 14px; }
-.stopped { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-.stopped .line { width: 84px; text-align: center; }
-.book .save { margin-top: 14px; }
-.book + .add { margin-top: 20px; }
-.lined { box-shadow: inset 0 0 0 1px var(--border); }
-.read { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 50px; padding: 11px 0; text-align: left; }
-.read span { min-width: 0; overflow-wrap: anywhere; }
-.read span + span { flex: none; color: var(--muted); font-size: 14px; }
-.finished { border-bottom: 1px dashed var(--border); }
-.about { padding-bottom: 20px; }
-.when { display: grid; grid-template-columns: 1fr 1.8fr 1.2fr; gap: 14px; }
-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-legend { padding: 0; }
-select.line { font: inherit; color: inherit; background: var(--paper); border-width: 0 0 1px; border-radius: 0; appearance: none; cursor: pointer; }
-.end { margin-top: 14px; }
+/* Book. On this page the light colors are a little darker than on the others. */
+:root:not([data-theme='dark']) .bookshelf { --text: #33291F; --accent: #8B6B1F; --thin: #DDD2BB; --edge: #B9AB8E; }
+.bookshelf { --thin: var(--faint); --edge: var(--border); background: none; border-color: transparent; color: var(--text); }
+.bookshelf h2 { margin: 12px 0 2px; text-align: left; font-size: 23px; }
+.bookshelf h3 { font-size: 16.5px; overflow-wrap: anywhere; }
+.bookshelf h3, .bookshelf .name { text-align: left; } /* also an Arabic name stays beside its book */
+.bookshelf .small { display: block; color: var(--muted); font-size: 13px; }
+.bookshelf .link { min-height: 36px; color: var(--text); font-size: 14px; text-align: left; }
+.bookshelf .button.solid { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+.bookshelf > .row { min-height: 40px; gap: 9px; padding: 6px 0 0; border: 0; font-size: 14px; }
+.bookshelf > .row .ring { width: 20px; height: 20px; }
+.bookshelf > .row .ring svg { width: 18px; height: 18px; }
+.bookshelf > .row .tick { margin: -12px; }
+.box {
+  display: block; width: 100%; height: 40px; margin-top: 3px; padding: 0 11px;
+  border: 1px solid var(--edge); border-radius: 7px; background: var(--paper); color: var(--text); font-size: 16px;
+}
+.box::placeholder { color: var(--muted); opacity: 1; }
+.box:focus-visible { outline: 2px solid var(--text); outline-offset: 0; }
+textarea.box { height: auto; min-height: 104px; padding: 8px 11px; resize: none; field-sizing: content; }
+select.box { font-family: inherit; appearance: none; cursor: pointer; }
+.field { display: block; min-width: 0; margin: 0; padding: 0; border: 0; color: var(--muted); font-size: 13px; }
+.field legend { padding: 0; }
+.when { display: grid; grid-template-columns: 1fr 1.8fr 1.2fr; gap: 6px; }
+.sheet { display: grid; gap: 6px; min-width: 0; scroll-margin: 28px; }
+.does, .links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+.sure { width: 100%; padding: 12px; border: 1px solid var(--thin); border-radius: 8px; background: var(--paper); }
+.sure p { margin-bottom: 10px; }
+
+.reading { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; width: 100%; padding: 18px 0; }
+.reading + .reading { border-top: 1px solid var(--thin); }
+.reading .name { display: block; font-size: 17px; overflow-wrap: anywhere; }
+.reading .at { color: var(--accent); font-size: 23px; line-height: 1.4; }
+.reading .stopped, .reading .at ~ .sheet { margin-top: 10px; }
+.sheet .does { margin-top: 4px; }
+.start { align-items: center; text-align: left; }
+.start .name { font-size: 14px; line-height: 1.6; }
+.stopped { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px; }
+.cover {
+  position: relative; height: 122px; padding: 22px 20px 8px 8px; overflow: hidden;
+  border-left: 6px solid #66501A; border-radius: 3px 8px 8px 3px; background: #8B6B1F; color: #FFFFFF;
+}
+.cover span {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden;
+  font-size: 12px; line-height: 1.45; text-align: center; overflow-wrap: break-word;
+}
+.cover i { position: absolute; top: 0; right: 8px; width: 10px; background: #EFE6D0; }
+.cover.new {
+  display: grid; place-items: center; padding: 0;
+  border: 1.5px dashed var(--accent); border-radius: 6px; background: var(--paper); color: var(--accent); font-size: 24px;
+}
+
+/* Every row of books stands on a board of its own */
+.shelf {
+  --row: 167px;
+  display: grid; grid-template-columns: repeat(auto-fill, 40px); grid-auto-rows: var(--row); align-items: end; gap: 0 6px;
+  margin-top: 10px; padding: 0 8px;
+  background: repeating-linear-gradient(transparent 0 calc(var(--row) - 7px), var(--accent) calc(var(--row) - 7px) var(--row));
+}
+.spine {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 40px; max-height: 154px; margin-bottom: 7px; padding: 6px 0; border-radius: 4px 4px 0 0; writing-mode: vertical-rl;
+  font-size: 14px; line-height: 1.3;
+}
+.spine span { max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spine[aria-pressed='true'], .spine:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.color0 { background: #5B4A36; color: #FFFFFF; }
+.color1 { background: #A04E34; color: #FFFFFF; }
+.color2 { background: #66714F; color: #FFFFFF; }
+.color3 { background: #E3D3AB; color: #33291F; }
+.spine.new { border: 1.5px dashed var(--accent); background: var(--paper); color: var(--accent); }
+.leaf {
+  padding: 18px 18px 20px; border: 1px solid var(--thin); border-top: 0; border-radius: 0 0 10px 10px;
+  background: var(--paper); scroll-margin: 12px;
+}
+.leaf h3 { margin-bottom: 5px; }
+.leaf .sheet { margin-top: 12px; }
+.leaf > .sheet:first-child { margin-top: 0; }
+.lesson-name { margin-top: 14px; }
+.lesson { margin: 2px 0 4px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* To Do and Dua */
 .add { display: flex; gap: 8px; }
