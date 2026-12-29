@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import type { ReactNode } from 'react'
 import { AzkarCircle } from './AzkarCircle'
+import { Book } from './BookScreen'
 import { AZKAR, azkarTotal, HABITS, PRAYER_COLUMNS, PRAYERS, SADAQAH } from './content'
 import {
   addDuas, addTodos, allDuas, allTodos, birrOf, monthDays, removeDua, removeTodo, tickTodo,
@@ -140,21 +141,6 @@ function Habits({ day, isToday, change, kept }: Props) {
           {(kind === 'birr' || kind === 'own') && <SaveDay key={kind} day={day} kept={kept} words={(d) => d.sadaqah[kind]} />}
         </>
       )}
-    </>
-  )
-}
-
-function Book({ day, change, kept }: Props) {
-  const t = useText()
-  const book = (part: Partial<Day['book']>) => change((d) => ({ ...d, book: { ...d.book, ...part } }))
-  return (
-    <>
-      <TickRow on={day.book.read} set={(read) => book({ read })}>{t.iRead}</TickRow>
-      <label className="ask">{t.stoppedAt}
-        <input className="line" inputMode="numeric" autoComplete="off" value={day.book.page}
-          onChange={(e) => book({ page: digits(e.target.value) })} />
-      </label>
-      <SaveDay day={day} kept={kept} words={(d) => d.book.page} />
     </>
   )
 }

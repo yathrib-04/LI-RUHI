@@ -56,7 +56,15 @@ const en = {
   whatDidYouDo: 'What did you do?',
   thisMonthBirr: (n: number) => `This month: ${num(n)} birr`,
 
-  iRead: 'I read 10 pages', stoppedAt: 'I stopped at page',
+  iRead: 'I read 10 pages', stoppedAt: 'I stopped at page', ofPages: (n: string) => `of ${n}`,
+  readingNow: 'Reading now', newBook: 'A book I am reading',
+  readBooks: (n: number) => (n ? `Books I have read (${num(n)})` : 'Books I have read'), oldBook: 'A book I have read',
+  finishedIt: 'I finished it', stillReading: 'I am still reading it',
+  edit: 'Edit', close: 'Close',
+  bookName: 'Name', author: 'Author', pages: 'Number of pages',
+  finishedOn: 'When I finished it', day: 'Day',
+  whatILearned: 'What I learned',
+  removeBook: 'Remove this book', removeBookAsk: 'Remove this book and what you wrote about it?', yesRemove: 'Remove',
   thankful: 'Today I thank Allah for',
   newTask: 'New task', askAllah: 'What I want to ask Allah',
 
@@ -208,7 +216,15 @@ const am: Text = {
   whatDidYouDo: 'ምን አደረጉ?',
   thisMonthBirr: (n) => `በዚህ ወር፦ ${num(n)} ብር`,
 
-  iRead: '10 ገጽ አንብቤያለሁ', stoppedAt: 'ያቆምኩበት ገጽ',
+  iRead: '10 ገጽ አንብቤያለሁ', stoppedAt: 'ያቆምኩበት ገጽ', ofPages: (n) => `ከ${n}`,
+  readingNow: 'አሁን የማነበው', newBook: 'የማነበው መጽሐፍ',
+  readBooks: (n) => (n ? `ያነበብኳቸው መጻሕፍት (${num(n)})` : 'ያነበብኳቸው መጻሕፍት'), oldBook: 'ያነበብኩት መጽሐፍ',
+  finishedIt: 'ጨርሻለሁ', stillReading: 'ገና እያነበብኩት ነው',
+  edit: 'አስተካክል', close: 'ዝጋ',
+  bookName: 'ስም', author: 'ደራሲ', pages: 'የገጽ ብዛት',
+  finishedOn: 'የጨረስኩበት ቀን', day: 'ቀን',
+  whatILearned: 'የተማርኩት',
+  removeBook: 'ይህን መጽሐፍ አስወግድ', removeBookAsk: 'ይህ መጽሐፍና ስለ እሱ የጻፉት ይወገድ?', yesRemove: 'አስወግድ',
   thankful: 'ዛሬ አላህን የማመሰግንበት',
   newTask: 'አዲስ ሥራ', askAllah: 'አላህን የምጠይቀው',
 
