@@ -32,7 +32,18 @@ const parts = {
     await button(nectar, 'Update').click(); ok('Update says that it is saved', await sees(nectar, 'Saved') && (await books(p))[0].page === '120' && await at(p, 'Nectar', '120')); ok('and then waits for the next page', await sees(nectar, 'Update')); ok('the ribbon grows', await ribbon() > before + 10)
     await save(p, 'Riyad', '7'); ok('without a number of pages: only the page', await riyad.locator('.small').count() === 0 && await nectar.locator('.small').count() === 1)
     await until('it is in the account', async () => !(await rows(p, 'outbox')).length && (await rows(p, 'synced')).some((x) => x.data?.includes('"page":"120"'))); ok('it is in the account', true)
-    await save(p, 'Nectar', '600'); ok('past the last page the ribbon is as long as the book', await nectar.locator('.cover').evaluate((e) => e.querySelector('i').offsetHeight === e.offsetHeight)); await save(p, 'Nectar', '130')
+    // Beyond the last page
+    const type = async (x, n) => { await x.getByLabel('Current page').fill(n); await button(x, 'Update').click() }, refused = (x) => x.getByText('This book has'), pageOf = async (i) => (await books(p))[i].page, full = () => nectar.locator('.cover').evaluate((e) => e.querySelector('i').offsetHeight === e.offsetHeight)
+    await type(nectar, '581'); ok('a page beyond the last one is not saved, and it says why', await sees(nectar, 'This book has 580 pages. To change that, tap the cover.') && await pageOf(0) === '120' && await button(nectar, 'Update').count() === 1)
+    ok('the number waits to be corrected', await at(p, 'Nectar', '581')); await nectar.getByLabel('Current page').fill('58'); ok('and the message goes', await refused(nectar).count() === 0)
+    await nectar.getByLabel('Current page').fill('579'); await nectar.getByLabel('Current page').press('ArrowUp'); await nectar.getByLabel('Current page').press('ArrowUp'); ok('the arrows stop at the last page', await at(p, 'Nectar', '580'))
+    await save(p, 'Nectar', '580'); ok('the last page itself is saved, with a full ribbon', await full() && await refused(nectar).count() === 0); await save(p, 'Riyad', '99999'); ok('no limit without a number of pages', await pageOf(1) === '99999'); await save(p, 'Riyad', '7')
+    // A total that was wrong: the waiting number is right after the correction
+    await type(nectar, '585'); await refused(nectar).waitFor(); await nectar.getByRole('button', { name: 'Edit' }).click(); await nectar.getByLabel('Total pages').fill('585'); await button(nectar, 'Save').click(); await sees(nectar, '585 pages')
+    ok('a corrected total takes the waiting number', await at(p, 'Nectar', '585') && await refused(nectar).count() === 0); await button(nectar, 'Update').click(); await until('585', async () => await pageOf(0) === '585')
+    // A page from before the limit
+    await nectar.getByRole('button', { name: 'Edit' }).click(); await nectar.getByLabel('Total pages').fill('200'); await button(nectar, 'Save').click(); await sees(nectar, '200 pages'); ok('a page that was already beyond stays until it is corrected', await at(p, 'Nectar', '585') && await pageOf(0) === '585' && await full())
+    await button(nectar, 'Update').click(); await refused(nectar).waitFor(); await save(p, 'Nectar', '130'); ok('and can be corrected', await refused(nectar).count() === 0)
     // Corrections
     await nectar.getByRole('button', { name: 'Edit' }).click(); await nectar.getByLabel('Title').fill(''); await nectar.getByLabel('Total pages').fill('590'); await button(nectar, 'Save').click(); ok('a book always keeps a name', await sees(nectar, '590 pages') && (await books(p))[0].text === 'The Sealed Nectar')
     await riyad.getByRole('button', { name: 'Edit' }).click(); await riyad.getByLabel('Title').fill('Riyad 2'); await button(riyad, 'Save').click(); ok('a name can be corrected', await sees(riyad, 'Riyad 2') || (await books(p))[1].text === 'Riyad 2')
