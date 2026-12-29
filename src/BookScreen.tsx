@@ -338,7 +338,7 @@ function Bookshelf({ books, today, onPage }: { books: OneBook[]; today: string; 
                 aria-pressed={b.uid === shown?.uid} onClick={() => pick({ uid: b.uid })}><span dir="auto">{b.text}</span></button>
             )
           })}
-          <button className="spine new" style={{ minHeight: HEIGHTS[0] }} aria-pressed={adding} onClick={() => setAdding(true)}><span>+ {t.finishedBook}</span></button>
+          <button className="spine new" style={{ minHeight: HEIGHTS[0] }} aria-pressed={adding} onClick={() => setAdding(true)}><span>+ {t.alreadyRead}</span></button>
         </div>
         {shown && (
           <div className="leaf" ref={leaf}>

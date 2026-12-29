@@ -22,7 +22,7 @@ const d = new Date(), today = `${d.getDate()} ${months[d.getMonth()]}`
 const parts = {
   async reading() {
     const p = await device('reader'); await open(p)
-    ok('an empty shelf', await sees(p, '0 reading · 0 finished') && await p.locator('.reading').count() === 1 && await p.locator('.spine').count() === 1 && await leaf(p).count() === 0)
+    ok('an empty shelf', await p.locator('.spine.new').innerText() === '+ Already read' && await sees(p, '0 reading · 0 finished') && await p.locator('.reading').count() === 1 && await p.locator('.spine').count() === 1 && await leaf(p).count() === 0)
     await p.locator('.start').click(); await button(p, 'Start reading').click(); ok('a book needs a name', !(await books(p)).length && await p.getByLabel('Title').evaluate((e) => e === document.activeElement))
     await p.getByLabel('Title').fill('Not this one'); await button(p, 'Cancel').click(); await p.locator('.start').click(); ok('Cancel empties the form', await p.getByLabel('Title').inputValue() === ''); await button(p, 'Cancel').click()
     await start(p, 'The Sealed Nectar', '580'); await start(p, 'Riyad as-Salihin'); const nectar = now(p, 'The Sealed Nectar'), riyad = now(p, 'Riyad')
