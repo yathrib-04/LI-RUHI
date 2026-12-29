@@ -129,14 +129,18 @@ export function Totals({ route, today, turn, close }: Props) {
         ))}
       </div>
       <h3 className="period">{whole ? year : `${t.months[month - 1]} ${year}`}</h3>
-      {(Object.keys(t.totalRows) as (keyof typeof totals)[]).map((key) => (
-        <div className="row total-row" key={key}>
-          <span>{t.totalRows[key]}</span>
-          <span className="number">{totals[key].toLocaleString('en', { maximumFractionDigits: 2 })}</span>
+      <div className="beside">
+        <div>
+          {(Object.keys(t.totalRows) as (keyof typeof totals)[]).map((key) => (
+            <div className="row total-row" key={key}>
+              <span>{t.totalRows[key]}</span>
+              <span className="number">{totals[key].toLocaleString('en', { maximumFractionDigits: 2 })}</span>
+            </div>
+          ))}
+          {days && totals.days + books === 0 && <p className="ask">{t.nothingYet}</p>}
         </div>
-      ))}
-      {days && totals.days + books === 0 && <p className="ask">{t.nothingYet}</p>}
-      {!whole && <AzkarCircle date={shown} mark={shown === today} />}
+        {!whole && <AzkarCircle date={shown} mark={shown === today} />}
+      </div>
       <Turn close={close} earlier={() => turn({ ...route, date: addMonths(shown, -step) })}
         later={nextStart <= today ? () => {
           const next = addMonths(shown, step)

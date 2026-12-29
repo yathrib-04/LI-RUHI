@@ -318,3 +318,86 @@ section { margin-top: 28px; }
 /* Privacy */
 .privacy section { margin-top: 18px; }
 .privacy .hint { margin: 22px 0 0; }
+
+/* Wider than a phone. Everything above is the phone; from here on only sizes and places change. */
+
+/* Small tablets and folding phones: the same, wider */
+@media (min-width: 560px) {
+  .page { max-width: 640px; }
+}
+
+/* Tablets, and phones on their side */
+@media (min-width: 740px) {
+  .page {
+    max-width: 768px;
+    padding: max(32px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+      max(32px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  }
+  header { margin-bottom: 26px; }
+  .cards { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cards:not(:has(> :nth-child(7))) { grid-template-columns: repeat(3, 1fr); } /* a past day has six */
+  .card { min-height: 168px; padding: 14px 4px; gap: 8px; font-size: 15px; }
+  .card .picture { width: 115px; height: 69px; }
+  footer:not(.one) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 26px; }
+  footer .button { font-size: 15px; }
+
+  .paper { padding: 22px 30px 28px; }
+  .paper h2 { font-size: 26px; }
+  .paper.bookshelf h2 { font-size: 25px; }
+  .paper:not(.bookshelf) h3 { font-size: 18px; }
+  .row { min-height: 56px; }
+  .line { height: 50px; }
+  nav { margin-top: 32px; }
+
+  /* A list with its circle */
+  .beside { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 34px; }
+  .beside > :only-child { grid-column: 1 / -1; }
+  .beside .circle { margin-top: 0; }
+
+  .prayer th { font-size: 15px; }
+  .prayer thead tr { height: 50px; }
+  .prayer tbody tr { height: 66px; }
+  .week .picture { max-width: 60px; }
+  .week tbody tr { height: 56px; }
+  .calendar { gap: 6px; }
+  .weekday { font-size: 14px; }
+  .date { height: 58px; font-size: 18px; }
+  .places { gap: 34px; }
+  .ayah { padding: 16px 12px 20px; }
+  .ayah .arabic { font-size: 34px; }
+}
+
+/* Laptops and computers */
+@media (min-width: 1024px) {
+  .page { max-width: 1080px; }
+  .page:has(.privacy) { max-width: 808px; }
+  header h1 { font-size: 34px; }
+  .cards { gap: 20px; }
+  .card { min-height: 212px; padding: 20px 6px; font-size: 17px; }
+  .card .name { font-size: 21px; }
+  .card .picture { width: 150px; height: 90px; }
+  footer .button { font-size: 16px; }
+
+  /* Lines that are too long are hard to read, so the paper stays in the middle */
+  .paper { width: 100%; max-width: 760px; margin: 0 auto; }
+  .paper:has(.beside) { max-width: 880px; }
+  .beside { gap: 48px; }
+  .zikr { min-height: 50px; font-size: 17px; }
+
+  /* Reading now, and beside it the shelf */
+  .paper.bookshelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; align-items: start; max-width: none; padding: 0; }
+  .bookshelf > * { grid-column: 1 / -1; justify-self: start; }
+  .bookshelf > section { grid-column: auto; justify-self: stretch; }
+}
+
+/* Big screens */
+@media (min-width: 1600px) {
+  .page { max-width: 1320px; }
+  .page:has(.privacy) { max-width: 808px; }
+  .cards { gap: 26px; }
+  .card { min-height: 262px; gap: 10px; font-size: 19px; }
+  .card .name { font-size: 24px; }
+  .card .picture { width: 190px; height: 114px; }
+  footer .button { font-size: 17px; }
+  .paper.bookshelf { gap: 0 96px; }
+}
