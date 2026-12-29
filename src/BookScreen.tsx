@@ -4,7 +4,7 @@ import { parseKey } from './dates'
 import {
   addBooks, allBooks, loadBook, loadDraft, removeBook, saveBook, saveDraft, type Book as OneBook, type BookContent,
 } from './db'
-import { digits, SaveDay, TickRow, type Props } from './parts'
+import { digits, SaveDay, type Props } from './parts'
 import { useStored } from './stored'
 import { saveNow } from './sync'
 import { useText, type Text } from './text'
@@ -278,9 +278,7 @@ function StartBook() {
 
 const HEIGHTS = [132, 142, 120, 152, 126] // five heights and four colors, so few books look the same
 
-function Bookshelf({ books, today, onPage, children }: {
-  books: OneBook[]; today: string; onPage: (page: string) => void; children: ReactNode
-}) {
+function Bookshelf({ books, today, onPage }: { books: OneBook[]; today: string; onPage: (page: string) => void }) {
   const t = useText()
   // `edit` is open below the shelf; `at` then keeps the book in its place while its date is being changed
   const [picked, setPicked] = useState<{ uid: string; edit?: 'lesson' | 'all'; at?: string } | null>(null)
@@ -302,7 +300,6 @@ function Bookshelf({ books, today, onPage, children }: {
   return (
     <>
       <p className="small">{t.shelfCount(reading.length, read.length)}</p>
-      {children}
       <section>
         <h3>{t.readingNow}</h3>
         {reading.map((b) => (
@@ -358,19 +355,17 @@ function Bookshelf({ books, today, onPage, children }: {
   )
 }
 
-/** The tick belongs to the day. The books are one lasting list, so they are only on today's page. */
+/** The page number belongs to the day. The books are one lasting list, so they are only on today's page. */
 export function Book({ day, isToday, change, kept }: Props) {
   const t = useText()
   const books = useLiveQuery(allBooks)
   const book = (part: Partial<typeof day.book>) => change((d) => ({ ...d, book: { ...d.book, ...part } }))
-  const tick = <TickRow on={day.book.read} set={(read) => book({ read })}>{t.iRead}</TickRow>
   if (isToday) {
     // The day also notes the page, so it still shows in the calendar
-    return books && <Bookshelf books={books} today={day.date} onPage={(page) => book({ page })}>{tick}</Bookshelf>
+    return books && <Bookshelf books={books} today={day.date} onPage={(page) => book({ page })} />
   }
   return (
     <>
-      {tick}
       <label className="ask">{t.stoppedAt}
         <input className="line" inputMode="numeric" autoComplete="off" value={day.book.page}
           onChange={(e) => book({ page: digits(e.target.value) })} />
