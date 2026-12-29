@@ -71,7 +71,7 @@ const parts = {
     await Promise.all([[390, 'dark', 'en'], [320, 'light', 'am'], [360, 'light', 'en']].map(async ([w, theme, language]) => {
       const p = await make(undefined, w, { theme, language }), bad = []; await load(p)
       const fits = async (n) => { await p.waitForTimeout(150); const r = await p.evaluate(() => [document.documentElement.scrollWidth > innerWidth ? 'page' : '', ...[...document.querySelectorAll('button,th,td')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).map((e) => e.textContent)].filter(Boolean)); if (r.length) bad.push(n + ' ' + r) }
-      await fits('home'); for (const [s, k] of [['.card', 8], ['footer button', 6]]) for (let i = 0; i < k; i++) { await p.locator(s).nth(i).click(); await fits(s + i); if (s + i === '.card4') { await p.locator('.book .link').first().click(); await p.locator('.read').first().click(); await fits('book open') } await home(p) }
+      await fits('home'); for (const [s, k] of [['.card', 8], ['footer button', 6]]) for (let i = 0; i < k; i++) { await p.locator(s).nth(i).click(); await fits(s + i); if (s + i === '.card4') { await fits('shelf'); await p.locator('.reading .link').nth(1).click(); await p.locator('.start').click(); await p.locator('.leaf .link').click(); await p.locator('.leaf .link').last().click(); await fits('book open'); await p.locator('.spine.new').click(); await fits('already read') } await home(p) }
       ok(`everything fits ${w} ${theme} ${language}`, !bad.length, bad.join(' ; '))
     }))
   },
