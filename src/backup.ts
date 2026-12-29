@@ -1,10 +1,12 @@
 import Dexie from 'dexie'
 import { useEffect, useState } from 'react'
-import { addDuas, addTodos, allDuas, allTodos, db, emptyDay, note, type Day, type Place } from './db'
+import {
+  addBooks, addDuas, addTodos, allBooks, allDuas, allTodos, db, emptyDay, note, type BookContent, type Day, type Place,
+} from './db'
 import { SADAQAH } from './content'
 import { sync } from './sync'
 
-/** One backup file: every day, task and dua. */
+/** One backup file: every day, task, dua and book. */
 export interface Backup {
   app: 'li-ruhi'
   version: 1
@@ -12,14 +14,16 @@ export interface Backup {
   days: Day[]
   todos: { text: string; done: boolean }[]
   duas: { text: string }[]
+  books: BookContent[]
 }
 
 export async function makeBackup(): Promise<Backup> {
-  return db.transaction('r', db.days, db.todos, db.duas, async () => ({
+  return db.transaction('r', db.days, db.todos, db.duas, db.books, async () => ({
     app: 'li-ruhi', version: 1, savedAt: new Date().toISOString(),
     days: await db.days.toArray(),
     todos: (await allTodos()).map(({ text, done }) => ({ text, done })),
     duas: (await allDuas()).map(({ text }) => ({ text })),
+    books: (await allBooks()).map(({ id: _, uid: __, at: ___, ...book }) => book),
   }))
 }
 
@@ -76,6 +80,14 @@ function readDay(raw: Loose): Day | null {
   }
 }
 
+function readBook(raw: Loose): BookContent {
+  const { year, month, day } = object(raw.finished)
+  return {
+    text: text(raw.text), author: text(raw.author), pages: text(raw.pages), page: text(raw.page), done: raw.done === true,
+    finished: { year: text(year), month: text(month), day: text(day) }, learned: text(raw.learned),
+  }
+}
+
 export function readBackup(json: string): Backup {
   let raw: Loose
   try {
@@ -90,19 +102,23 @@ export function readBackup(json: string): Backup {
     days: list(raw.days).map(readDay).filter((d) => d !== null),
     todos: list(raw.todos).map((x) => ({ text: text(x.text), done: x.done === true })).filter((x) => x.text),
     duas: list(raw.duas).map((x) => ({ text: text(x.text) })).filter((x) => x.text),
+    books: list(raw.books).map(readBook).filter((x) => x.text), // files from before there were books have none
   }
 }
 
 /** Brings a backup in. Days in it replace the same days here; nothing else is removed. */
 export async function restore(backup: Backup) {
   await keepCopy() // so this can be undone too
-  await db.transaction('rw', db.days, db.todos, db.duas, db.outbox, async () => {
+  await db.transaction('rw', db.days, db.todos, db.duas, db.books, db.outbox, async () => {
     await db.days.bulkPut(backup.days)
     await note([...new Set(backup.days.map((d) => `day:${d.date}`))])
     const tasks = new Set((await db.todos.toArray()).map((x) => x.text))
     await addTodos(backup.todos.filter((x) => !tasks.has(x.text)))
     const duas = new Set((await db.duas.toArray()).map((x) => x.text))
     await addDuas(backup.duas.filter((x) => !duas.has(x.text)))
+    const nameOf = (x: BookContent) => `${x.text}\n${x.author}`
+    const books = new Set((await db.books.toArray()).map(nameOf))
+    await addBooks(backup.books.filter((x) => !books.has(nameOf(x))))
   })
 }
 
@@ -112,7 +128,7 @@ const KEEP = 14
 
 export async function keepCopy() {
   const backup = await makeBackup()
-  if (!backup.days.length && !backup.todos.length && !backup.duas.length) return
+  if (!backup.days.length && !backup.todos.length && !backup.duas.length && !backup.books.length) return
   await db.transaction('rw', db.copies, async () => {
     await db.copies.put({ at: backup.savedAt, data: JSON.stringify(backup) })
     const all = await db.copies.orderBy('at').primaryKeys()
@@ -184,7 +200,7 @@ export function useAutoBackup(today: string): FolderState {
     const changed = (parts: object) => {
       const keys = Object.keys(parts)
       if (keys.some((k) => k.includes('/meta/'))) folderState().then(setState, () => {})
-      if (!keys.some((k) => /\/(days|todos|duas)\//.test(k))) return
+      if (!keys.some((k) => /\/(days|todos|duas|books)\//.test(k))) return
       clearTimeout(timer)
       timer = window.setTimeout(save, 3000)
     }

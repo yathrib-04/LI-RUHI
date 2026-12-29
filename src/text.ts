@@ -133,8 +133,8 @@ const en = {
   myFile: 'My backup file',
   fileHint: 'Everything you wrote, in one file. It is not locked, so keep it somewhere private.',
   export: 'Save a file', import: 'Open a file',
-  found: (days: number, todos: number, duas: number) =>
-    `This backup has ${some(days, 'day')}, ${some(todos, 'task')} and ${some(duas, 'dua')}.`,
+  found: (days: number, todos: number, duas: number, books: number) =>
+    `This backup has ${some(days, 'day')}, ${some(todos, 'task')}, ${some(duas, 'dua')} and ${some(books, 'book')}.`,
   mergeHint: 'If a day is in both, the page from the backup is kept. Nothing else is removed.',
   bringIn: 'Bring it in', cancel: 'Cancel',
   broughtIn: 'Done. Your pages are back.',
@@ -285,8 +285,8 @@ const am: Text = {
   myFile: 'የመጠባበቂያ ፋይሌ',
   fileHint: 'የጻፉት ሁሉ በአንድ ፋይል። ፋይሉ አልተቆለፈም፣ ስለዚህ በግል ቦታ ያስቀምጡት።',
   export: 'ፋይል አስቀምጥ', import: 'ፋይል ክፈት',
-  found: (days, todos, duas) =>
-    `ይህ መጠባበቂያ ${num(days)} ቀናት፣ ${num(todos)} ሥራዎች እና ${num(duas)} ዱዓዎች አሉት።`,
+  found: (days, todos, duas, books) =>
+    `ይህ መጠባበቂያ ${num(days)} ቀናት፣ ${num(todos)} ሥራዎች፣ ${num(duas)} ዱዓዎች እና ${num(books)} መጻሕፍት አሉት።`,
   mergeHint: 'አንድ ቀን በሁለቱም ካለ፣ የመጠባበቂያው ገጽ ይቀመጣል። ሌላ ምንም አይጠፋም።',
   bringIn: 'አስገባ', cancel: 'ይቅር',
   broughtIn: 'ተጠናቋል። ገጾችዎ ተመልሰዋል።',

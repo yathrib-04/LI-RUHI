@@ -36,7 +36,7 @@ const parts = {
     const path = await file.path(), data = JSON.parse(readFileSync(path, 'utf8'))
     await p.getByText('Done. The file is in your downloads.').waitFor()
     eq('the file has everything, also from the other device', [data.account.email, data.account.devicesSignedIn, data.days.length, data.days[0].grateful, data.todos[0].text, Date.now() - Date.parse(data.account.since) < 120_000], ['fatima@example.com', 2, 1, 'For my family', 'Call home', true])
-    await home(p); await p.locator('footer button').nth(4).click(); await p.locator('input[type=file]').setInputFiles(path); await p.getByText('This backup has 1 day, 1 task and 0 duas.').waitFor(); ok('Backup can open it again', true)
+    await home(p); await p.locator('footer button').nth(4).click(); await p.locator('input[type=file]').setInputFiles(path); await p.getByText('This backup has 1 day, 1 task, 0 duas and 0 books.').waitFor(); ok('Backup can open it again', true)
     await home(p); await p.context().setOffline(true); await settings(p); await button(p, 'Download my data').click(); await p.getByText('That did not work').waitFor(); ok('says so without internet', true)
   },
 
