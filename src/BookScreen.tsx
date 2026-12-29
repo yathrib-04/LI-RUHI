@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { parseKey } from './dates'
 import {
   addBooks, allBooks, loadBook, loadDraft, removeBook, saveBook, saveDraft, type Book as OneBook, type BookContent,
@@ -26,15 +26,23 @@ function NotSaved() {
   return <p className="small" role="alert">{useText().notSaved}</p>
 }
 
+/** Keeps everything but digits out of a number box, also "e", "-" and "." which it would take. */
+const onlyDigits = (e: KeyboardEvent) => {
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !/\d/.test(e.key)) e.preventDefault()
+}
+
 /** One short answer: words, or a number of pages. */
 function Field({ label, value, set, number, autoFocus }: {
   label: string; value: string; set: (value: string) => void; number?: boolean; autoFocus?: boolean
 }) {
   return (
     <label className="field">{label}
-      <input className="box" autoComplete="off" autoFocus={autoFocus} value={value}
-        {...(number ? { inputMode: 'numeric', maxLength: 5 } : { dir: 'auto' })}
-        onChange={(e) => set(number ? digits(e.target.value) : e.target.value)} />
+      {number ? (
+        <input className="box" type="number" min={0} inputMode="numeric" autoComplete="off" value={value} onKeyDown={onlyDigits}
+          onChange={(e) => { if (!e.target.validity.badInput) set(digits(e.target.value).slice(0, 5)) }} />
+      ) : (
+        <input className="box" autoComplete="off" autoFocus={autoFocus} dir="auto" value={value} onChange={(e) => set(e.target.value)} />
+      )}
     </label>
   )
 }
@@ -101,7 +109,7 @@ function EditBook({ uid, all, close }: { uid: string; all: boolean; close: () =>
     close()
   }
   return (
-    <form className="sheet" ref={form} onSubmit={(e) => { e.preventDefault(); void keep() }}>
+    <form className="sheet" ref={form} noValidate onSubmit={(e) => { e.preventDefault(); void keep() }}>
       {book.done && <Learned label={t.whatILearned} value={book.learned} autoFocus set={(learned) => edit({ learned })} />}
       {all && (
         <>
@@ -170,7 +178,7 @@ function BookForm({ name, setName, button, add, cancel, children }: {
     busy.current = false
   }
   return (
-    <form className="sheet" onSubmit={submit}>
+    <form className="sheet" noValidate onSubmit={submit}>
       <Field label={t.bookName} value={name} set={setName} autoFocus={!name} />
       {children}
       {failed && <NotSaved />}
@@ -182,14 +190,15 @@ function BookForm({ name, setName, button, add, cancel, children }: {
   )
 }
 
-/** The ribbon gets longer with every page. */
-function Cover({ book }: { book: OneBook }) {
+/** The ribbon gets longer with every page. Tapping the cover opens the form that corrects or removes the book. */
+function Cover({ book, editing, onClick }: { book: OneBook; editing: boolean; onClick: () => void }) {
+  const t = useText()
   const read = Number(book.pages) ? Math.min(1, Number(book.page) / Number(book.pages)) : 0.1
   return (
-    <div className="cover" aria-hidden="true">
+    <button className="cover" aria-label={`${t.edit}: ${book.text}`} aria-expanded={editing} onClick={onClick}>
       <span dir="auto">{book.text}</span>
       <i style={{ height: `${4 + 96 * read}%` }} />
-    </div>
+    </button>
   )
 }
 
@@ -226,22 +235,19 @@ function Reading({ book, today, onPage, onFinished }: {
   }
   return (
     <div className="reading">
-      <Cover book={book} />
+      <Cover book={book} editing={editing} onClick={() => setEditing(!editing)} />
       <div>
         <p className="name" dir="auto">{text}</p>
         <p className="at">{t.onPage(page || '0')}</p>
         {pages && <p className="small">{t.pagesLeft(pages, String(Math.max(0, Number(pages) - Number(page))))}</p>}
         {editing ? <EditBook uid={uid} all close={() => setEditing(false)} /> : (
           <>
-            <form className="stopped" onSubmit={save}>
+            <form className="stopped" noValidate onSubmit={save}>
               <Field label={t.stoppedAt} value={typed ?? page} number set={setTyped} />
               <button className="button solid">{t.save}</button>
             </form>
             {failed && <NotSaved />}
-            <div className="links">
-              <button className="link" onClick={finish}>{t.finishedIt}</button>
-              <button className="link" aria-label={`${t.edit}: ${text}`} onClick={() => setEditing(true)}>{t.edit}</button>
-            </div>
+            <button className="link" onClick={finish}>{t.finishedIt}</button>
           </>
         )}
       </div>
@@ -276,7 +282,7 @@ function StartBook() {
   )
 }
 
-const HEIGHTS = [132, 142, 120, 152, 126] // five heights and four colors, so few books look the same
+const HEIGHTS = [130, 140, 120, 150, 126] // five heights and four colors, so few books look the same
 
 function Bookshelf({ books, today, onPage }: { books: OneBook[]; today: string; onPage: (page: string) => void }) {
   const t = useText()
