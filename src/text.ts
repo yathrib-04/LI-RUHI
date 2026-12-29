@@ -30,6 +30,19 @@ const en = {
 
   prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
   columns: { qabliya: 'Qabliya', badiya: 'Ba’diya', khushoo: 'Khushoo', ontime: 'On time' },
+  prayerIn: (name: string, h: number, min: number) => `${name} in ${[h && `${h} h`, min && `${min} min`].filter(Boolean).join(' ')}`,
+  cityName: (city: { name: string; am?: string }) => city.name,
+  myLocation: 'My location', setLocation: 'Set my location', updateLocation: 'Update my location',
+  chooseCity: 'Your location is not available. Please choose a city.',
+  searchCity: 'Search for a city', moreCities: 'Search to see more cities.', noCity: 'No city found. Try a bigger city near you.',
+  timeSettings: 'Prayer time settings', method: 'Calculation method', hanafiAsr: 'Hanafi Asr (later)', adjustTimes: 'Adjust the times',
+  methods: {
+    MuslimWorldLeague: 'Muslim World League', Egyptian: 'Egypt', Karachi: 'Karachi', UmmAlQura: 'Umm al-Qura, Makkah',
+    Dubai: 'Dubai', Qatar: 'Qatar', Kuwait: 'Kuwait', MoonsightingCommittee: 'Moonsighting Committee',
+    NorthAmerica: 'North America (ISNA)', Turkey: 'Türkiye (Diyanet)', Tehran: 'Tehran', Singapore: 'Singapore',
+  },
+  minutes: (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)} min`,
+  earlier: (name: string) => `${name} 1 minute earlier`, later: (name: string) => `${name} 1 minute later`,
 
   from: 'From', to: 'To', juz: 'Juz', surah: 'Surah', verse: 'Verse',
   ayah: 'Do not despair of the mercy of Allah',
@@ -191,6 +204,19 @@ const am: Text = {
 
   prayers: { fajr: 'ፈጅር', dhuhr: 'ዙህር', asr: 'ዐስር', maghrib: 'መግሪብ', isha: 'ዒሻ' },
   columns: { qabliya: 'ቀብሊያ', badiya: 'በዕዲያ', khushoo: 'ኹሹዕ', ontime: 'በሰዓቱ' },
+  prayerIn: (name, h, min) => `ለ${name} ${[h && `${h} ሰዓት`, min && `${min} ደቂቃ`].filter(Boolean).join(' ከ')} ይቀራል`,
+  cityName: (city) => city.am ?? city.name,
+  myLocation: 'አካባቢዬ', setLocation: 'አካባቢዬን አስገባ', updateLocation: 'አካባቢዬን አድስ',
+  chooseCity: 'አካባቢዎን ማግኘት አልተቻለም። እባክዎ ከተማ ይምረጡ።',
+  searchCity: 'ከተማ ፈልግ', moreCities: 'ሌሎች ከተሞችን ለማየት ይፈልጉ።', noCity: 'ከተማው አልተገኘም። በአቅራቢያዎ ያለ ትልቅ ከተማ ይሞክሩ።',
+  timeSettings: 'የሶላት ሰዓት ቅንብሮች', method: 'የአሰላል ዘዴ', hanafiAsr: 'የሐነፊ ዐስር (ዘግይቶ)', adjustTimes: 'ሰዓቶቹን አስተካክል',
+  methods: {
+    MuslimWorldLeague: 'የዓለም ሙስሊም ሊግ', Egyptian: 'ግብፅ', Karachi: 'ካራቺ', UmmAlQura: 'ኡሙል ቁራ፣ መካ',
+    Dubai: 'ዱባይ', Qatar: 'ኳታር', Kuwait: 'ኩዌት', MoonsightingCommittee: 'የጨረቃ ዕይታ ኮሚቴ',
+    NorthAmerica: 'ሰሜን አሜሪካ (ISNA)', Turkey: 'ቱርክ (ዲያነት)', Tehran: 'ቴህራን', Singapore: 'ሲንጋፖር',
+  },
+  minutes: (n) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)} ደቂቃ`,
+  earlier: (name) => `${name} 1 ደቂቃ ቀደም`, later: (name) => `${name} 1 ደቂቃ ዘግየት`,
 
   from: 'ከ', to: 'እስከ', juz: 'ጁዝ', surah: 'ሱራ', verse: 'አንቀጽ',
   ayah: 'ከአላህ እዝነት ተስፋ አትቁረጡ',
