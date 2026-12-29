@@ -157,6 +157,13 @@ export const removeBook = (uid: string) => db.transaction('rw', db.books, db.out
   await note([`book:${uid}`])
 })
 
+/** Words of a form that is not sent yet, such as a new book. They stay on this device only. */
+export const loadDraft = async (name: string) => (await db.meta.get(`draft:${name}`))?.value as string | undefined
+export const saveDraft = async (name: string, words: string | null) => {
+  if (words) await db.meta.put({ key: `draft:${name}`, value: words })
+  else await db.meta.delete(`draft:${name}`)
+}
+
 /** The saved days from one date to another, both included. */
 export function daysFrom(first: string, last: string): Promise<Day[]> {
   return db.days.where('date').between(first, last, true, true).toArray()
