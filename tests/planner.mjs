@@ -19,7 +19,7 @@ const card = (p, i) => p.locator('.card').nth(i), link = (p, i) => p.locator('fo
 const says = async (p, i, words) => (await card(p, i).innerText()).includes(words)
 const home = async (p) => { await p.goBack(); await p.waitForSelector('footer') }
 const place = (o) => ({ juz: '', surah: '', verse: '', ...o })
-const day = (date, o) => ({ date, prayer: {}, quran: { from: place(), to: place(), reflection: '' }, azkar: {}, habits: {}, sadaqah: { kind: null, birr: '', own: '' }, book: { read: false, page: '' }, grateful: '', ...o })
+const day = (date, o) => ({ date, prayer: {}, quran: { from: place(), to: place(), reflection: '' }, azkar: {}, goals: {}, habits: {}, sadaqah: { kind: null, birr: '', own: '' }, book: { read: false, page: '' }, grateful: '', ...o })
 const book = (text, o) => ({ text, author: '', pages: '', page: '', done: false, finished: { year: '', month: '', day: '' }, learned: '', ...o })
 const seed = { app: 'li-ruhi', version: 1, savedAt: '2026-12-20T08:00:00.000Z', todos: [{ text: 'Call home', done: true }, { text: 'Buy dates', done: false }], duas: [{ text: 'اللهم اغفر لي' }], books: [
   book('The Sealed Nectar', { author: 'Safiur Rahman al-Mubarakpuri', pages: '580', page: '120' }), book('رياض الصالحين', { page: '7' }),
@@ -37,7 +37,7 @@ const parts = {
   async today() {
     const p = await make()
     await card(p, 0).click(); ok('16 prayer ticks', await p.getByRole('checkbox').count() === 16); await p.getByRole('checkbox').first().click()
-    await p.getByText('Next', { exact: true }).click(); await p.getByText('Next', { exact: true }).click(); await p.locator('.zikr').nth(0).click(); await p.locator('.zikr').nth(4).click(); await p.waitForSelector('.cell-done[opacity="0.5"]')
+    await p.getByText('Next', { exact: true }).click(); await p.getByText('Next', { exact: true }).click(); await p.locator('.zikr').nth(0).click(); await p.locator('.zikr').nth(4).click(); await p.locator('.cell-done').nth(1).waitFor()
     ok('azkar circle', await p.locator('.cell-done').count() === 2 && await p.evaluate(() => document.documentElement.scrollWidth) === 390)
     await home(p); ok('back returns to the cards', await says(p, 0, '1 of 16') && await says(p, 2, '200 of 1,000'))
     await card(p, 3).click(); await p.getByRole('checkbox').nth(5).click(); await p.getByText('Birr', { exact: true }).click(); await p.getByLabel('Amount in birr').fill('1,250.5'); await p.getByText('This month: 1,250.5 birr').waitFor(); ok('sadaqah total', true); await home(p)
