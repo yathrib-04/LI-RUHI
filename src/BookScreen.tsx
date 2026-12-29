@@ -32,13 +32,13 @@ const onlyDigits = (e: KeyboardEvent) => {
 }
 
 /** One short answer: words, or a number of pages. */
-function Field({ label, value, set, number, autoFocus }: {
-  label: string; value: string; set: (value: string) => void; number?: boolean; autoFocus?: boolean
+function Field({ label, value, set, number, max, autoFocus }: {
+  label: string; value: string; set: (value: string) => void; number?: boolean; max?: number; autoFocus?: boolean
 }) {
   return (
     <label className="field">{label}
       {number ? (
-        <input className="box" type="number" min={0} inputMode="numeric" autoComplete="off" value={value} onKeyDown={onlyDigits}
+        <input className="box" type="number" min={0} max={max} inputMode="numeric" autoComplete="off" value={value} onKeyDown={onlyDigits}
           onChange={(e) => { if (!e.target.validity.badInput) set(digits(e.target.value).replace(/^0+(?=\d)/, '').slice(0, 5)) }}
           onFocus={(e) => { if (e.target.value === '0') e.target.select() }} />
       ) : (
@@ -210,8 +210,11 @@ function Reading({ book, today, onPage, onFinished }: {
   const { uid, text, page, pages } = book
   const [typed, setTyped] = useState<string | null>(null) // it counts once Update is tapped
   const [updated, setUpdated] = useState(false)
+  const [refused, setRefused] = useState(false)
   const [editing, setEditing] = useState(false)
   const [failed, setFailed] = useState(false)
+  const last = Number(pages) || undefined // without a number of pages there is no limit
+  const beyond = (n: string) => !!last && Number(n) > last
   useEffect(() => setTyped((now) => (now === page ? null : now)), [page])
   useEffect(() => { // says so for a moment
     if (!updated) return
@@ -231,6 +234,8 @@ function Reading({ book, today, onPage, onFinished }: {
   const save = (e: FormEvent) => {
     e.preventDefault()
     const next = (typed ?? page).replace(/^0$/, '')
+    setRefused(beyond(next))
+    if (beyond(next)) return // the number stays in the box, to be corrected
     void store({ page: next }, () => {
       if (next) onPage(next)
       if (next === page) setTyped(null)
@@ -250,9 +255,11 @@ function Reading({ book, today, onPage, onFinished }: {
         {editing ? <EditBook uid={uid} all close={() => setEditing(false)} /> : (
           <>
             <form className="stopped" noValidate onSubmit={save}>
-              <Field label={t.currentPage} value={typed ?? (page || '0')} number set={(next) => { setTyped(next); setUpdated(false) }} />
+              <Field label={t.currentPage} value={typed ?? (page || '0')} number max={last}
+                set={(next) => { setTyped(next); setUpdated(false); setRefused(false) }} />
               <button className="button solid" aria-live="polite">{updated ? t.saved : t.update}</button>
             </form>
+            {refused && beyond(typed ?? page) && <p className="small beyond" role="alert">{t.beyondLast(pages)}</p>}
             {failed && <NotSaved />}
             <button className="link" onClick={finish}>{t.markFinished}</button>
           </>

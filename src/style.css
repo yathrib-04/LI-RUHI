@@ -186,6 +186,7 @@ select.box { font-family: inherit; appearance: none; cursor: pointer; }
 .reading .stopped .box { margin-top: 5px; color: var(--accent); }
 .reading .stopped .field { white-space: nowrap; }
 .reading .stopped .button { min-width: 68px; padding: 6px 10px; font-size: 13.5px; }
+.reading .beyond { margin: 5px 0 3px; color: var(--text); }
 .reading .stopped ~ .link { margin: 0 0 1px; font-size: 13.4px; }
 .sheet .does { margin-top: 3px; }
 .reading > .sheet { padding-top: 7px; }
