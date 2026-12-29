@@ -7,7 +7,7 @@ self.addEventListener('push', (event) => {
     .catch(() => {})
   event.waitUntil(
     words.then((text) =>
-      self.registration.showNotification(text || 'Time to tick your day', {
+      self.registration.showNotification(text || 'Time to update your planner', {
         tag: 'daily',
         renotify: true,
         icon: '/icon-192.png',

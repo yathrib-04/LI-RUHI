@@ -61,7 +61,7 @@ export function BackupScreen({ today, folder, onRestored }: {
                 setFound(null)
                 setNote(t.broughtIn)
                 onRestored()
-              })}>{t.bringIn}</button>
+              })}>{t.restore}</button>
               <button className="button" onClick={() => setFound(null)}>{t.cancel}</button>
             </div>
           </div>

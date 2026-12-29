@@ -68,7 +68,7 @@ export function SignIn() {
       return setSecond(true)
     }
     setBusy(true)
-    setNote(t.oneMoment)
+    setNote(t.pleaseWait)
     const refusal = await enter(email, password, create).catch(() => 'offline' as const)
     if (refusal) setNote(t.refusals[refusal]) // otherwise the planner opens
     setBusy(false)

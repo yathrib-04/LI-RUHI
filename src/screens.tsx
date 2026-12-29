@@ -105,7 +105,7 @@ function Azkar({ day, isToday, change }: Props) {
   )
 }
 
-function Habits({ day, isToday, change, kept }: Props) {
+function Habits({ day, change, kept }: Props) {
   const t = useText()
   const month = useLiveQuery(() => monthDays(day.date), [day.date]) ?? []
   const total = month.reduce((sum, d) => sum + birrOf(d), 0)
@@ -120,7 +120,7 @@ function Habits({ day, isToday, change, kept }: Props) {
       ))}
       {day.habits.sadaqah && (
         <>
-          <p className="ask">{isToday ? t.whatKindToday : t.whatKindThatDay}</p>
+          <p className="ask">{t.sadaqahType}</p>
           <div className="kinds">
             {SADAQAH.map((s) => (
               <button key={s} className={kind === s ? 'button solid' : 'button'}
@@ -129,7 +129,7 @@ function Habits({ day, isToday, change, kept }: Props) {
           </div>
           {kind === 'birr' && (
             <>
-              <label className="ask">{t.howManyBirr}
+              <label className="ask">{t.amountInBirr}
                 <input className="line" inputMode="decimal" autoComplete="off" value={birr}
                   onChange={(e) => sadaqah({ birr: amount(e.target.value) })} />
               </label>
@@ -137,7 +137,7 @@ function Habits({ day, isToday, change, kept }: Props) {
             </>
           )}
           {kind === 'own' && (
-            <label className="ask">{t.whatDidYouDo}
+            <label className="ask">{t.description}
               <input className="line" autoComplete="off" value={own}
                 onChange={(e) => sadaqah({ own: e.target.value })} />
             </label>
@@ -186,7 +186,7 @@ function Dua() {
   const duas = useLiveQuery(allDuas) ?? []
   return (
     <>
-      <AddLine placeholder={t.askAllah} add={(text) => addDuas([{ text }])} />
+      <AddLine placeholder={t.newDua} add={(text) => addDuas([{ text }])} />
       {duas.map((d) => (
         <div className="item" key={d.id}>
           <div className="row" dir="auto">{d.text}</div>

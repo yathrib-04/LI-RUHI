@@ -64,7 +64,7 @@ export function Save({ name, words, kept, read, children }: {
     <div className="save">
       <div className="kinds">
         <button className={done && !busy ? 'button done' : 'button solid'} onClick={save}>
-          {busy ? t.oneMoment : done ? t.saved : t.save}
+          {busy ? t.pleaseWait : done ? t.saved : t.save}
           {done && !busy && <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 13.5 11.3 17.5 19 9.5" /></svg>}
         </button>
         {children}

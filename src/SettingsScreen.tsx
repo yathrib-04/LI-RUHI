@@ -13,7 +13,7 @@ export function SettingsScreen({ today, dark, setDark, language, setLanguage }: 
   const [asking, setAsking] = useState(false)
   const saved = useLiveQuery(async () => (await isReady()) && !(await isWaiting()))
   const run = (under: 'account' | 'data' | 'delete', action: () => Promise<void>, done = '') => {
-    setNote({ under, text: t.oneMoment })
+    setNote({ under, text: t.pleaseWait })
     action().then(() => setNote({ under, text: done }), () => setNote({ under, text: t.noInternet }))
   }
   const says = (under: string) => <p className="ask" role="status">{note?.under === under && note.text}</p>
