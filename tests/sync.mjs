@@ -1,6 +1,12 @@
 // Pages in the account: two devices, no internet, lost answers, signing out, and what was written before accounts.
 import { U, GOOGLE, home, ok, b, device, signIn, rows, nudge, until, settled, meet, card, inCard, tick, write, add, page, names, says, eq, post, today, runAll } from './devices.mjs'
 
+/** The Save button of the open card, with its words beside it. */
+function button(p) {
+  const save = p.locator('.save .button')
+  return { save, note: p.locator('.save span'), text: p.locator('textarea'), label: (words) => save.filter({ hasText: new RegExp(`^${words}$`) }).waitFor().then(() => true, () => false) }
+}
+
 const parts = {
   // A phone with pages from the version that is live today (database 2), then a second device
   async before() {
@@ -116,6 +122,40 @@ const parts = {
     await signIn(other); ok('words wait for the next sign-in', await says(other, 0, '1 of 16') && await settled(other))
     const slow = await b.newContext(); await slow.addCookies([{ name: 'person', value: 'safe', url: GOOGLE }]); const q = await slow.newPage(); await q.route('**/api/sync', async (r) => { await new Promise((x) => setTimeout(x, 1500)); await r.continue() })
     await q.goto(U); await signIn(q); await q.getByText('Bringing your pages…').waitFor(); ok('says when pages are on their way', true); await q.getByText('Bringing your pages…').waitFor({ state: 'detached' }); ok('and then they are there', await says(q, 0, '1 of 16') || await says(q, 0, '2 of 16'))
+  },
+  // The Save button: at once in the account, honest without internet, and never needed
+  async button() {
+    const p = await device('sara'), { save, note, text, label } = button(p)
+    const where = []
+    for (const i of [0, 2, 6, 7]) { await card(p, i).click(); await p.waitForSelector('.paper'); where.push(await save.count()); await home(p) }
+    eq('no button where there are only ticks or an Add button', where, [0, 0, 0, 0])
+    await card(p, 1).click(); await text.fill('patience'); ok('the button is there', await label('Save'))
+    await save.click(); ok('it says saved', await label('Saved') && await note.innerText() === '')
+    ok('and it is in the account at once', !(await rows(p, 'outbox')).length && (await rows(p, 'synced')).some((x) => x.data?.includes('patience')))
+    await text.pressSequentially(' and hope'); ok('more words can be saved again', await label('Save'))
+    const c = p.context(); await c.setOffline(true); await save.click(); await note.filter({ hasText: 'Saved on this device' }).waitFor(); ok('without internet it says where the words are', await label('Saved'))
+    await c.setOffline(false); await nudge(p); await note.filter({ hasText: /^$/ }).waitFor({ state: 'attached' }); ok('and changes when they reach the account', await label('Saved') && !(await rows(p, 'outbox')).length)
+    // Written on another device at the same time
+    const q = await device('sara'); await card(q, 1).click(); await q.locator('textarea').fill('from the other one'); await q.locator('.save .button').click(); await q.locator('.save .done').waitFor()
+    await c.setOffline(true); await text.fill('patience, hope and thanks'); await c.setOffline(false); await save.click()
+    ok('saving joins what another device wrote', await label('Saved') && /thanks/.test(await text.inputValue()) && /other one/.test(await text.inputValue()), JSON.stringify([await text.inputValue(), await save.innerText(), await note.innerText()]))
+    // Words that arrive in the very moment someone types: stored here, but not on the screen yet
+    await p.evaluate(() => new Promise((done, no) => { const open = indexedDB.open(localStorage.owner === JSON.parse(localStorage.account).id ? 'li-ruhi' : 'li-ruhi-' + JSON.parse(localStorage.account).id); open.onerror = no; open.onsuccess = () => { const days = open.result.transaction('days', 'readwrite').objectStore('days'), all = days.getAll(); all.onsuccess = () => { const d = all.result[0]; d.quran.reflection += ' arrived'; d.prayer['fajr.ontime'] = true; days.put(d).onsuccess = () => { open.result.close(); done() } } } }))
+    await text.press('Home'); await p.keyboard.insertText('typed '); await save.click(); await label('Saved'); { const d = await page(p); ok('typing in that moment replaces nothing', /arrived/.test(d.quran.reflection) && /typed/.test(d.quran.reflection) && d.prayer['fajr.ontime'] && await text.inputValue() === d.quran.reflection, [d.quran.reflection, await text.inputValue()]) }
+    await home(p)
+    await card(p, 4).click(); await p.locator('.line').fill('42'); await save.click(); ok('Book', await label('Saved')); await p.getByRole('checkbox').click(); ok('a tick needs no saving', await label('Saved')); await home(p)
+    await card(p, 3).click(); ok('Sunnah Habits: not without something to write', await save.count() === 0); await p.getByText('Sadaqah').click(); await p.getByRole('button', { name: 'Birr' }).click(); await p.locator('.line').fill('50'); await save.click(); ok('Birr', await label('Saved'))
+    await p.getByRole('button', { name: 'My own' }).click(); ok('My own starts unsaved', await label('Save')); await p.locator('.line').fill('gave dates'); await save.click(); ok('My own', await label('Saved')); await home(p)
+  },
+  async buttonInTrouble() {
+    const p = await device('nadia'), { save, note, text, label } = button(p)
+    // Slow internet
+    await p.route('**/api/sync', async (r) => { await new Promise((d) => setTimeout(d, 15000)); await r.continue().catch(() => {}) })
+    await card(p, 5).click(); await text.fill('rain'); const start = Date.now(); await save.click(); ok('it says when it is busy', await label('One moment')); await note.filter({ hasText: 'Saved on this device' }).waitFor(); ok('slow internet keeps nobody waiting', Date.now() - start < 12000, Date.now() - start)
+    await p.unroute('**/api/sync', { behavior: 'ignoreErrors' }); await home(p)
+    // A device that cannot store anything must never say saved
+    await card(p, 5).click(); await p.evaluate(() => { window.realPut = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = () => { throw new DOMException('full', 'QuotaExceededError') } }); await text.fill('rain and light'); await save.click(); await note.filter({ hasText: 'could not be saved' }).waitFor(); ok('it never says saved when it is not, and keeps the words on the screen', await label('Save') && await text.inputValue() === 'rain and light', await text.inputValue())
+    await p.evaluate(() => { IDBObjectStore.prototype.put = window.realPut }); await save.click(); ok('trying again saves them', await label('Saved') && (await page(p)).grateful === 'rain and light')
   },
 }
 await runAll(parts)

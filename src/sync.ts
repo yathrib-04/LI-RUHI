@@ -66,6 +66,7 @@ const BATCH = 100, BATCH_SIZE = 1_000_000 // letters in one request; a single pa
 /** True once everything the account had has arrived on this device. */
 export const isReady = async () => !!(await db.meta.get(READY))
 export const isWaiting = async () => (await db.outbox.count()) > 0
+export const isDayWaiting = async (date: string) => !!(await db.outbox.get(`day:${date}`))
 
 /** The next request: how far we are, and what changed here. */
 function pack() {
@@ -173,6 +174,14 @@ export function sync(): Promise<void> {
   running ??= (navigator.locks ? navigator.locks.request(`sync-${db.name}`, everything) : everything())
     .finally(() => { running = null })
   return running
+}
+
+/** Brings one page to the account now, also what was written while it was on its way. */
+export async function saveNow(date: string) {
+  for (let round = 0; round < 3; round++) {
+    await sync()
+    if (!(await isDayWaiting(date))) return
+  }
 }
 
 export function useSync() {
