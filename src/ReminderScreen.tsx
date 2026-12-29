@@ -29,7 +29,7 @@ export function ReminderScreen({ today }: { today: string }) {
   const run = async (action: () => Promise<string>) => {
     if (busy.current) return
     busy.current = true
-    setNote(t.oneMoment)
+    setNote(t.pleaseWait)
     setNote(await action().catch(() => t.noInternet))
     setOn(await isOn())
     busy.current = false
@@ -73,7 +73,7 @@ export function ReminderScreen({ today }: { today: string }) {
   return (
     <>
       <TickRow on={on} set={set}>{t.remindMe}</TickRow>
-      <label className="ask">{t.atWhatTime}
+      <label className="ask">{t.reminderTime}
         <input className="line" type="time" required value={time} onChange={(e) => choose(e.target.value)}
           onBlur={() => { if (!time) setTime(saved.current) }} />
       </label>

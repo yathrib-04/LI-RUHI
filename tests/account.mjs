@@ -37,7 +37,7 @@ const parts = {
     await p.getByText('Done. The file is in your downloads.').waitFor()
     eq('the file has everything, also from the other device', [data.account.email, data.account.devicesSignedIn, data.days.length, data.days[0].grateful, data.todos[0].text, Date.now() - Date.parse(data.account.since) < 120_000], ['fatima@example.com', 2, 1, 'For my family', 'Call home', true])
     await home(p); await p.locator('footer button').nth(4).click(); await p.locator('input[type=file]').setInputFiles(path); await p.getByText('This backup has 1 day, 1 task, 0 duas and 0 books.').waitFor(); ok('Backup can open it again', true)
-    await home(p); await p.context().setOffline(true); await settings(p); await button(p, 'Download my data').click(); await p.getByText('That did not work').waitFor(); ok('says so without internet', true)
+    await home(p); await p.context().setOffline(true); await settings(p); await button(p, 'Download my data').click(); await p.getByText('Something went wrong').waitFor(); ok('says so without internet', true)
   },
 
   async delete() {
@@ -52,7 +52,7 @@ const parts = {
     // Changing one's mind, and no internet
     await settings(phone); await button(phone, 'Delete my account').click(); await phone.getByText('This cannot be undone').waitFor()
     ok('asks before deleting', await wide(phone) <= 390); await button(phone, 'Cancel').click(); await button(phone, 'Delete my account').waitFor()
-    await phone.context().setOffline(true); await button(phone, 'Delete my account').click(); await button(phone, 'Delete everything').click(); await phone.getByText('That did not work').waitFor(); await phone.context().setOffline(false)
+    await phone.context().setOffline(true); await button(phone, 'Delete my account').click(); await button(phone, 'Delete everything').click(); await phone.getByText('Something went wrong').waitFor(); await phone.context().setOffline(false)
     ok('nothing is lost by cancelling or without internet', (await page(phone)).grateful === 'My words' && (await call('api/me', 'GET', keyPhone)).status === 200)
     // The laptop is offline and has something the account does not know yet
     await laptop.context().setOffline(true); await tick(laptop, 7)

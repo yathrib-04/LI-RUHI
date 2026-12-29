@@ -72,10 +72,10 @@ export function status(id: CardId, day: Day, todos: { done: boolean }[], books: 
     case 'book': {
       if (!books) return t.onPage(day.book.page || '–')
       const reading = books.filter((x) => !x.done).length
-      return reading ? t.reading(reading) : t.startNew
+      return reading ? t.reading(reading) : t.addBook
     }
-    case 'grateful': return t.writeALittle
+    case 'grateful': return t.dailyGratitude
     case 'todo': return todos.length ? t.outOf(todos.filter((x) => x.done).length, todos.length) : t.addATask
-    case 'dua': return t.myWishes
+    case 'dua': return t.personalDuas
   }
 }

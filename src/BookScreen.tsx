@@ -39,7 +39,8 @@ function Field({ label, value, set, number, autoFocus }: {
     <label className="field">{label}
       {number ? (
         <input className="box" type="number" min={0} inputMode="numeric" autoComplete="off" value={value} onKeyDown={onlyDigits}
-          onChange={(e) => { if (!e.target.validity.badInput) set(digits(e.target.value).slice(0, 5)) }} />
+          onChange={(e) => { if (!e.target.validity.badInput) set(digits(e.target.value).replace(/^0+(?=\d)/, '').slice(0, 5)) }}
+          onFocus={(e) => { if (e.target.value === '0') e.target.select() }} />
       ) : (
         <input className="box" autoComplete="off" autoFocus={autoFocus} dir="auto" value={value} onChange={(e) => set(e.target.value)} />
       )}
@@ -110,26 +111,26 @@ function EditBook({ uid, all, close }: { uid: string; all: boolean; close: () =>
   }
   return (
     <form className="sheet" ref={form} noValidate onSubmit={(e) => { e.preventDefault(); void keep() }}>
-      {book.done && <Learned label={t.whatILearned} value={book.learned} autoFocus set={(learned) => edit({ learned })} />}
+      {book.done && <Learned label={t.takeaway} value={book.learned} autoFocus set={(learned) => edit({ learned })} />}
       {all && (
         <>
-          <Field label={t.bookName} value={nameless ? '' : book.text} set={(text) => {
+          <Field label={t.bookTitle} value={nameless ? '' : book.text} set={(text) => {
             setNameless(!text.trim())
             if (text.trim()) edit({ text })
           }} />
-          <Field label={t.pages} value={book.pages} number set={(pages) => edit({ pages })} />
-          {book.done && <DateField label={t.finishedOn} value={book.finished}
+          <Field label={t.totalPages} value={book.pages} number set={(pages) => edit({ pages })} />
+          {book.done && <DateField label={t.dateFinished} value={book.finished}
             set={(part) => change((b) => ({ ...b, finished: { ...b.finished, ...part } }))} />}
         </>
       )}
       {failed && <NotSaved />}
-      <div className="does"><button className="button solid">{t.keepThis}</button></div>
+      <div className="does"><button className="button solid">{t.save}</button></div>
       <div className="links">
         {book.done && (
           <button type="button" className="link" onClick={() => {
             edit({ done: false, finished: NO_DATE })
             void keep()
-          }}>{t.stillReading}</button>
+          }}>{t.backToReading}</button>
         )}
         {all && <RemoveBook uid={uid} />}
       </div>
@@ -179,7 +180,7 @@ function BookForm({ name, setName, button, add, cancel, children }: {
   }
   return (
     <form className="sheet" noValidate onSubmit={submit}>
-      <Field label={t.bookName} value={name} set={setName} autoFocus={!name} />
+      <Field label={t.bookTitle} value={name} set={setName} autoFocus={!name} />
       {children}
       {failed && <NotSaved />}
       <div className="does">
@@ -197,7 +198,7 @@ function Cover({ book, editing, onClick }: { book: OneBook; editing: boolean; on
   return (
     <button className="cover" aria-label={`${t.edit}: ${book.text}`} aria-expanded={editing} onClick={onClick}>
       <span dir="auto">{book.text}</span>
-      <i style={{ height: `${4 + 96 * read}%` }} />
+      <i style={{ height: `${Math.max(5, 100 * read)}%` }} />
     </button>
   )
 }
@@ -207,10 +208,16 @@ function Reading({ book, today, onPage, onFinished }: {
 }) {
   const t = useText()
   const { uid, text, page, pages } = book
-  const [typed, setTyped] = useState<string | null>(null) // it counts once Save is tapped
+  const [typed, setTyped] = useState<string | null>(null) // it counts once Update is tapped
+  const [updated, setUpdated] = useState(false)
   const [editing, setEditing] = useState(false)
   const [failed, setFailed] = useState(false)
   useEffect(() => setTyped((now) => (now === page ? null : now)), [page])
+  useEffect(() => { // says so for a moment
+    if (!updated) return
+    const timer = setTimeout(() => setUpdated(false), 2000)
+    return () => clearTimeout(timer)
+  }, [updated])
   const store = async (part: Partial<BookContent>, then: () => void) => {
     try {
       await saveBook(uid, (b) => ({ ...b, ...part }))
@@ -223,10 +230,11 @@ function Reading({ book, today, onPage, onFinished }: {
   }
   const save = (e: FormEvent) => {
     e.preventDefault()
-    const next = typed ?? page
+    const next = (typed ?? page).replace(/^0$/, '')
     void store({ page: next }, () => {
-      onPage(next)
+      if (next) onPage(next)
       if (next === page) setTyped(null)
+      setUpdated(true)
     })
   }
   const finish = () => {
@@ -238,16 +246,15 @@ function Reading({ book, today, onPage, onFinished }: {
       <Cover book={book} editing={editing} onClick={() => setEditing(!editing)} />
       <div>
         <p className="name" dir="auto">{text}</p>
-        <p className="at">{t.onPage(page || '0')}</p>
-        {pages && <p className="small">{t.pagesLeft(pages, String(Math.max(0, Number(pages) - Number(page))))}</p>}
+        {pages && <p className="small">{t.pageCount(pages)}</p>}
         {editing ? <EditBook uid={uid} all close={() => setEditing(false)} /> : (
           <>
             <form className="stopped" noValidate onSubmit={save}>
-              <Field label={t.stoppedAt} value={typed ?? page} number set={setTyped} />
-              <button className="button solid">{t.save}</button>
+              <Field label={t.currentPage} value={typed ?? (page || '0')} number set={(next) => { setTyped(next); setUpdated(false) }} />
+              <button className="button solid" aria-live="polite">{updated ? t.saved : t.update}</button>
             </form>
             {failed && <NotSaved />}
-            <button className="link" onClick={finish}>{t.finishedIt}</button>
+            <button className="link" onClick={finish}>{t.markFinished}</button>
           </>
         )}
       </div>
@@ -263,7 +270,7 @@ function StartBook() {
     return (
       <button className="reading start" onClick={() => setOpen(true)}>
         {cover}
-        <span><span className="name">{t.startNew}</span><span className="small">{t.goingToRead}</span></span>
+        <span><span className="name">{t.addBook}</span><span className="small">{t.trackProgress}</span></span>
       </button>
     )
   }
@@ -276,7 +283,7 @@ function StartBook() {
           clear()
           send(uid)
         }}>
-        <Field label={t.pages} value={words.pages} number set={(pages) => write({ pages })} />
+        <Field label={t.totalPages} value={words.pages} number set={(pages) => write({ pages })} />
       </BookForm>
     </div>
   )
@@ -324,7 +331,7 @@ function Bookshelf({ books, today, onPage }: { books: OneBook[]; today: string; 
                 aria-pressed={b.uid === shown?.uid} onClick={() => pick({ uid: b.uid })}><span dir="auto">{b.text}</span></button>
             )
           })}
-          <button className="spine new" style={{ minHeight: HEIGHTS[0] }} aria-pressed={adding} onClick={() => setAdding(true)}><span>+ {t.alreadyRead}</span></button>
+          <button className="spine new" style={{ minHeight: HEIGHTS[0] }} aria-pressed={adding} onClick={() => setAdding(true)}><span>+ {t.finishedBook}</span></button>
         </div>
         {shown && (
           <div className="leaf" ref={leaf}>
@@ -332,10 +339,10 @@ function Bookshelf({ books, today, onPage }: { books: OneBook[]; today: string; 
             {when && <p className="small">{t.finishedAt(when)}</p>}
             {edit ? <EditBook key={shown.uid} uid={shown.uid} all={edit === 'all'} close={() => setPicked({ uid: shown.uid })} /> : (
               <>
-                <p className="small lesson-name">{t.whatILearned}</p>
-                <p className="lesson" dir="auto">{shown.learned.trim() || t.nothingWritten}</p>
+                <p className="small lesson-name">{t.takeaway}</p>
+                <p className="lesson" dir="auto">{shown.learned.trim() || t.noTakeaway}</p>
                 <button className="link" onClick={() => pick({ uid: shown.uid, edit: 'all', at: sortKey(shown) })}>
-                  {shown.learned.trim() ? t.edit : t.writeSomething}
+                  {shown.learned.trim() ? t.edit : t.addTakeaway}
                 </button>
               </>
             )}
@@ -343,7 +350,7 @@ function Bookshelf({ books, today, onPage }: { books: OneBook[]; today: string; 
         )}
         {adding && (
           <div className="leaf" ref={leaf}>
-            <BookForm name={words.text} setName={(text) => write({ text })} button={t.putOnShelf} cancel={clear}
+            <BookForm name={words.text} setName={(text) => write({ text })} button={t.addToShelf} cancel={clear}
               add={async (text) => {
                 const { day, month, year, learned } = words
                 const [uid] = await addBooks([{ text, learned, done: true, finished: { year, month, day } }])
@@ -351,8 +358,8 @@ function Bookshelf({ books, today, onPage }: { books: OneBook[]; today: string; 
                 setPicked({ uid })
                 send(uid)
               }}>
-              <DateField label={t.optional(t.finishedOn)} value={words} set={write} />
-              <Learned label={t.optional(t.whatILearned)} value={words.learned} set={(learned) => write({ learned })} />
+              <DateField label={t.optional(t.dateFinished)} value={words} set={write} />
+              <Learned label={t.optional(t.takeaway)} value={words.learned} set={(learned) => write({ learned })} />
             </BookForm>
           </div>
         )}
@@ -372,7 +379,7 @@ export function Book({ day, isToday, change, kept }: Props) {
   }
   return (
     <>
-      <label className="ask">{t.stoppedAt}
+      <label className="ask">{t.currentPage}
         <input className="line" inputMode="numeric" autoComplete="off" value={day.book.page}
           onChange={(e) => book({ page: digits(e.target.value) })} />
       </label>
