@@ -20,13 +20,18 @@ const says = async (p, i, words) => (await card(p, i).innerText()).includes(word
 const home = async (p) => { await p.goBack(); await p.waitForSelector('footer') }
 const place = (o) => ({ juz: '', surah: '', verse: '', ...o })
 const day = (date, o) => ({ date, prayer: {}, quran: { from: place(), to: place(), reflection: '' }, azkar: {}, habits: {}, sadaqah: { kind: null, birr: '', own: '' }, book: { read: false, page: '' }, grateful: '', ...o })
-const seed = { app: 'li-ruhi', version: 1, savedAt: '2026-12-20T08:00:00.000Z', todos: [{ text: 'Call home', done: true }, { text: 'Buy dates', done: false }], duas: [{ text: 'اللهم اغفر لي' }], days: [
+const book = (text, o) => ({ text, author: '', pages: '', page: '', done: false, finished: { year: '', month: '', day: '' }, learned: '', ...o })
+const seed = { app: 'li-ruhi', version: 1, savedAt: '2026-12-20T08:00:00.000Z', todos: [{ text: 'Call home', done: true }, { text: 'Buy dates', done: false }], duas: [{ text: 'اللهم اغفر لي' }], books: [
+  book('The Sealed Nectar', { author: 'Safiur Rahman al-Mubarakpuri', pages: '580', page: '120' }), book('رياض الصالحين', { page: '7' }),
+  book('A very long name of a book that has to go over more than one line', { done: true, finished: { year: '2026', month: '12', day: '3' }, learned: 'Patience' }), book('Fortress of the Muslim', { done: true, finished: { year: '2026', month: '', day: '' } }), book('Averylongnamewithoutanyspaceinitsoitcannotbreak', { done: true })], days: [
   day('2025-12-31', { prayer: { 'fajr.qabliya': true } }),
   day('2026-03-02', { azkar: { salawat: 200 }, habits: { sadaqah: true }, sadaqah: { kind: 'birr', birr: '50', own: '' } }),
   day('2026-12-19', { prayer: { 'fajr.qabliya': true, 'dhuhr.ontime': true }, azkar: { subhanallah: 100, salawat: 100 }, habits: { sadaqah: true, quran: true }, sadaqah: { kind: 'birr', birr: '10.5', own: '' }, book: { read: true, page: '20' } }),
   day('2026-12-24', { grateful: 'x', azkar: { subhanallah: 100 } })] }
 fs.writeFileSync(S + '/seed.json', JSON.stringify(seed))
 const load = async (p) => { await link(p, 4).click(); await p.locator('input[type=file]').setInputFiles(S + '/seed.json'); await p.locator('.found .solid').click(); await p.getByRole('status').filter({ hasNot: p.locator('.found') }).first().waitFor(); await p.locator('.found').waitFor({ state: 'detached' }); await p.waitForTimeout(150); await home(p) }
+
+const sorted = (v) => (Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sorted(v[k])])) : v)
 
 const parts = {
   async today() {
@@ -52,12 +57,12 @@ const parts = {
     await p.locator('.date').nth(9).click(); await p.getByText('A quiet day').waitFor(); await card(p, 0).click(); await p.getByRole('checkbox').nth(1).click(); await p.goBack(); await p.waitForSelector('.cards'); ok('a past day can be edited', await says(p, 0, '1 of 16') && await p.locator('.card').count() === 6)
     await p.goBack(); await p.waitForSelector('.calendar'); await home(p); ok('today is untouched', await says(p, 0, '0 of 16'))
     await link(p, 1).click(); await p.waitForSelector('.week-tick'); const row = (await p.locator('.week tbody tr').first().locator('td').allInnerTexts()).join('|'); ok('7 days', row === '2||200|2||–', row); await home(p)
-    await link(p, 2).click(); await p.waitForTimeout(250); const n = async () => (await p.locator('.total-row .number').allInnerTexts()).join('|'); ok('month totals', await n() === '3|3|300|2|1|1|1|10.5', await n())
-    await p.getByText('Year', { exact: true }).click(); await p.waitForTimeout(250); ok('year totals', await n() === '4|3|500|3|1|1|1|60.5', await n())
+    await link(p, 2).click(); await p.waitForTimeout(250); const n = async () => (await p.locator('.total-row .number').allInnerTexts()).join('|'); ok('month totals', await n() === '3|3|300|2|1|1|1|1|10.5', await n())
+    await p.getByText('Year', { exact: true }).click(); await p.waitForTimeout(250); ok('year totals', await n() === '4|3|500|3|1|1|2|1|60.5', await n())
   },
   async backup() {
     const p = await make(); await load(p); await link(p, 4).click()
-    const [file] = await Promise.all([p.waitForEvent('download'), p.getByText('Save a file').click()]); await file.saveAs(S + '/out.json'); const o = JSON.parse(fs.readFileSync(S + '/out.json')); ok('file holds everything', JSON.stringify([o.days, o.todos, o.duas]) === JSON.stringify([seed.days, seed.todos, seed.duas]))
+    const [file] = await Promise.all([p.waitForEvent('download'), p.getByText('Save a file').click()]); await file.saveAs(S + '/out.json'); const o = JSON.parse(fs.readFileSync(S + '/out.json')); ok('file holds everything', JSON.stringify([o.days, o.todos, o.duas, o.books].map(sorted)) === JSON.stringify([seed.days, seed.todos, seed.duas, seed.books].map(sorted)))
     await p.locator('input[type=file]').setInputFiles(S + '/seed.json'); await p.locator('.found .solid').click(); await p.getByText('Your pages are back').waitFor(); await p.waitForTimeout(150); ok('a copy is kept before bringing in', await p.locator('.item').count() === 1)
     fs.writeFileSync(S + '/bad.json', '{"a":1}'); await p.locator('input[type=file]').setInputFiles(S + '/bad.json'); await p.getByText('not a Li Ruhi').waitFor(); ok('refuses other files', true)
     await p.evaluate(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory() }); await p.getByRole('button', { name: 'Choose a folder' }).click(); await p.getByText('Last saved').waitFor(); ok('saves to a folder', true)
@@ -66,7 +71,7 @@ const parts = {
     await Promise.all([[390, 'dark', 'en'], [320, 'light', 'am'], [360, 'light', 'en']].map(async ([w, theme, language]) => {
       const p = await make(undefined, w, { theme, language }), bad = []; await load(p)
       const fits = async (n) => { await p.waitForTimeout(150); const r = await p.evaluate(() => [document.documentElement.scrollWidth > innerWidth ? 'page' : '', ...[...document.querySelectorAll('button,th,td')].filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).map((e) => e.textContent)].filter(Boolean)); if (r.length) bad.push(n + ' ' + r) }
-      await fits('home'); for (const [s, k] of [['.card', 8], ['footer button', 6]]) for (let i = 0; i < k; i++) { await p.locator(s).nth(i).click(); await fits(s + i); await home(p) }
+      await fits('home'); for (const [s, k] of [['.card', 8], ['footer button', 6]]) for (let i = 0; i < k; i++) { await p.locator(s).nth(i).click(); await fits(s + i); if (s + i === '.card4') { await p.locator('.book .link').first().click(); await p.locator('.read').first().click(); await fits('book open') } await home(p) }
       ok(`everything fits ${w} ${theme} ${language}`, !bad.length, bad.join(' ; '))
     }))
   },

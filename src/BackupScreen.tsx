@@ -53,7 +53,7 @@ export function BackupScreen({ today, folder, onRestored }: {
       <div ref={answer} role="status">
         {found && (
           <div className="found">
-            <p>{t.found(found.days.length, found.todos.length, found.duas.length)}</p>
+            <p>{t.found(found.days.length, found.todos.length, found.duas.length, found.books.length)}</p>
             <p className="hint left">{t.mergeHint}</p>
             <div className="kinds">
               <button className="button solid" onClick={() => run(async () => {

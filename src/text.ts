@@ -56,7 +56,15 @@ const en = {
   whatDidYouDo: 'What did you do?',
   thisMonthBirr: (n: number) => `This month: ${num(n)} birr`,
 
-  iRead: 'I read 10 pages', stoppedAt: 'I stopped at page',
+  iRead: 'I read 10 pages', stoppedAt: 'I stopped at page', ofPages: (n: string) => `of ${n}`,
+  readingNow: 'Reading now', newBook: 'A book I am reading',
+  readBooks: (n: number) => (n ? `Books I have read (${num(n)})` : 'Books I have read'), oldBook: 'A book I have read',
+  finishedIt: 'I finished it', stillReading: 'I am still reading it',
+  edit: 'Edit', close: 'Close',
+  bookName: 'Name', author: 'Author', pages: 'Number of pages',
+  finishedOn: 'When I finished it', day: 'Day',
+  whatILearned: 'What I learned',
+  removeBook: 'Remove this book', removeBookAsk: 'Remove this book and what you wrote about it?', yesRemove: 'Remove',
   thankful: 'Today I thank Allah for',
   newTask: 'New task', askAllah: 'What I want to ask Allah',
 
@@ -67,7 +75,7 @@ const en = {
   nothingYet: 'Nothing here yet, and that is fine.',
   totalRows: {
     days: 'Days I wrote', prayers: 'Prayer ticks', azkar: 'Azkar', habits: 'Sunnah habits',
-    quran: 'Days with Qur’an', book: 'Days I read 10 pages', grateful: 'Days I gave thanks',
+    quran: 'Days with Qur’an', book: 'Days I read 10 pages', books: 'Books I finished', grateful: 'Days I gave thanks',
     birr: 'Sadaqah in birr',
   },
 
@@ -133,8 +141,8 @@ const en = {
   myFile: 'My backup file',
   fileHint: 'Everything you wrote, in one file. It is not locked, so keep it somewhere private.',
   export: 'Save a file', import: 'Open a file',
-  found: (days: number, todos: number, duas: number) =>
-    `This backup has ${some(days, 'day')}, ${some(todos, 'task')} and ${some(duas, 'dua')}.`,
+  found: (days: number, todos: number, duas: number, books: number) =>
+    `This backup has ${some(days, 'day')}, ${some(todos, 'task')}, ${some(duas, 'dua')} and ${some(books, 'book')}.`,
   mergeHint: 'If a day is in both, the page from the backup is kept. Nothing else is removed.',
   bringIn: 'Bring it in', cancel: 'Cancel',
   broughtIn: 'Done. Your pages are back.',
@@ -208,7 +216,15 @@ const am: Text = {
   whatDidYouDo: 'ምን አደረጉ?',
   thisMonthBirr: (n) => `በዚህ ወር፦ ${num(n)} ብር`,
 
-  iRead: '10 ገጽ አንብቤያለሁ', stoppedAt: 'ያቆምኩበት ገጽ',
+  iRead: '10 ገጽ አንብቤያለሁ', stoppedAt: 'ያቆምኩበት ገጽ', ofPages: (n) => `ከ${n}`,
+  readingNow: 'አሁን የማነበው', newBook: 'የማነበው መጽሐፍ',
+  readBooks: (n) => (n ? `ያነበብኳቸው መጻሕፍት (${num(n)})` : 'ያነበብኳቸው መጻሕፍት'), oldBook: 'ያነበብኩት መጽሐፍ',
+  finishedIt: 'ጨርሻለሁ', stillReading: 'ገና እያነበብኩት ነው',
+  edit: 'አስተካክል', close: 'ዝጋ',
+  bookName: 'ስም', author: 'ደራሲ', pages: 'የገጽ ብዛት',
+  finishedOn: 'የጨረስኩበት ቀን', day: 'ቀን',
+  whatILearned: 'የተማርኩት',
+  removeBook: 'ይህን መጽሐፍ አስወግድ', removeBookAsk: 'ይህ መጽሐፍና ስለ እሱ የጻፉት ይወገድ?', yesRemove: 'አስወግድ',
   thankful: 'ዛሬ አላህን የማመሰግንበት',
   newTask: 'አዲስ ሥራ', askAllah: 'አላህን የምጠይቀው',
 
@@ -219,7 +235,7 @@ const am: Text = {
   nothingYet: 'እስካሁን ምንም የለም፣ ችግር የለውም።',
   totalRows: {
     days: 'የጻፍኩባቸው ቀናት', prayers: 'የሶላት ምልክቶች', azkar: 'አዝካር', habits: 'የሱና ልማዶች',
-    quran: 'ቁርኣን ያነበብኩባቸው ቀናት', book: '10 ገጽ ያነበብኩባቸው ቀናት', grateful: 'ያመሰገንኩባቸው ቀናት',
+    quran: 'ቁርኣን ያነበብኩባቸው ቀናት', book: '10 ገጽ ያነበብኩባቸው ቀናት', books: 'የጨረስኳቸው መጻሕፍት', grateful: 'ያመሰገንኩባቸው ቀናት',
     birr: 'ሶደቃ በብር',
   },
 
@@ -285,8 +301,8 @@ const am: Text = {
   myFile: 'የመጠባበቂያ ፋይሌ',
   fileHint: 'የጻፉት ሁሉ በአንድ ፋይል። ፋይሉ አልተቆለፈም፣ ስለዚህ በግል ቦታ ያስቀምጡት።',
   export: 'ፋይል አስቀምጥ', import: 'ፋይል ክፈት',
-  found: (days, todos, duas) =>
-    `ይህ መጠባበቂያ ${num(days)} ቀናት፣ ${num(todos)} ሥራዎች እና ${num(duas)} ዱዓዎች አሉት።`,
+  found: (days, todos, duas, books) =>
+    `ይህ መጠባበቂያ ${num(days)} ቀናት፣ ${num(todos)} ሥራዎች፣ ${num(duas)} ዱዓዎች እና ${num(books)} መጻሕፍት አሉት።`,
   mergeHint: 'አንድ ቀን በሁለቱም ካለ፣ የመጠባበቂያው ገጽ ይቀመጣል። ሌላ ምንም አይጠፋም።',
   bringIn: 'አስገባ', cancel: 'ይቅር',
   broughtIn: 'ተጠናቋል። ገጾችዎ ተመልሰዋል።',

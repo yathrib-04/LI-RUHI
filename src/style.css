@@ -110,6 +110,7 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .lines.eight { height: auto; min-height: 272px; margin-top: 8px; }
 .ask { display: block; margin-top: 14px; }
 .save { margin-top: 18px; }
+.save .kinds { margin-top: 0; }
 .save .button { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 112px; }
 .save .done { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .save svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; }
@@ -148,6 +149,28 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 /* Sunnah Habits */
 .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .month-birr { color: var(--accent); margin-top: 10px; }
+
+/* Book */
+.book { margin-top: 18px; }
+.book-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.book-head p { min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
+.author { display: block; color: var(--muted); font-size: 14px; }
+.book-head .link { flex: none; min-height: 44px; margin-top: -9px; font-size: 14px; }
+.stopped { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.stopped .line { width: 84px; text-align: center; }
+.book .save { margin-top: 14px; }
+.book + .add { margin-top: 20px; }
+.lined { box-shadow: inset 0 0 0 1px var(--border); }
+.read { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 50px; padding: 11px 0; text-align: left; }
+.read span { min-width: 0; overflow-wrap: anywhere; }
+.read span + span { flex: none; color: var(--muted); font-size: 14px; }
+.finished { border-bottom: 1px dashed var(--border); }
+.about { padding-bottom: 20px; }
+.when { display: grid; grid-template-columns: 1fr 1.8fr 1.2fr; gap: 14px; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; }
+select.line { font: inherit; color: inherit; background: var(--paper); border-width: 0 0 1px; border-radius: 0; appearance: none; cursor: pointer; }
+.end { margin-top: 14px; }
 
 /* To Do and Dua */
 .add { display: flex; gap: 8px; }

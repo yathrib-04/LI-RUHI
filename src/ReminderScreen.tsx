@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { canRemind, changeTime, isOn, savedTime, sendTest, turnOff, turnOn } from './reminder'
-import { TickRow } from './screens'
+import { TickRow } from './parts'
 import { useText } from './text'
 
 // The same clock the time field uses on this phone, such as 7:45 PM or 19:45

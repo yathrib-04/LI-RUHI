@@ -143,7 +143,7 @@ const parts = {
     await p.evaluate(() => new Promise((done, no) => { const open = indexedDB.open(localStorage.owner === JSON.parse(localStorage.account).id ? 'li-ruhi' : 'li-ruhi-' + JSON.parse(localStorage.account).id); open.onerror = no; open.onsuccess = () => { const days = open.result.transaction('days', 'readwrite').objectStore('days'), all = days.getAll(); all.onsuccess = () => { const d = all.result[0]; d.quran.reflection += ' arrived'; d.prayer['fajr.ontime'] = true; days.put(d).onsuccess = () => { open.result.close(); done() } } } }))
     await text.press('Home'); await p.keyboard.insertText('typed '); await save.click(); await label('Saved'); { const d = await page(p); ok('typing in that moment replaces nothing', /arrived/.test(d.quran.reflection) && /typed/.test(d.quran.reflection) && d.prayer['fajr.ontime'] && await text.inputValue() === d.quran.reflection, [d.quran.reflection, await text.inputValue()]) }
     await home(p)
-    await card(p, 4).click(); await p.locator('.line').fill('42'); await save.click(); ok('Book', await label('Saved')); await p.getByRole('checkbox').click(); ok('a tick needs no saving', await label('Saved')); await home(p)
+    
     await card(p, 3).click(); ok('Sunnah Habits: not without something to write', await save.count() === 0); await p.getByText('Sadaqah').click(); await p.getByRole('button', { name: 'Birr' }).click(); await p.locator('.line').fill('50'); await save.click(); ok('Birr', await label('Saved'))
     await p.getByRole('button', { name: 'My own' }).click(); ok('My own starts unsaved', await label('Save')); await p.locator('.line').fill('gave dates'); await save.click(); ok('My own', await label('Saved')); await home(p)
   },

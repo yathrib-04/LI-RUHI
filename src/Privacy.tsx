@@ -9,7 +9,7 @@ const WORDS: Record<Language, { intro: string; parts: [string, string][]; change
       ['Where your pages are',
         'What you write is saved on your device first, and then in your account on Cloudflare’s servers. That is why it opens on any device you sign in to.'],
       ['What is kept',
-        'Your email address, so you can sign in, with your Google account number or a scrambled form of your password. The password itself never leaves your device. Your pages, tasks and duas. If you turn on the reminder, also your time, your time zone and the address your device gives for notifications. These are not linked to your email.'],
+        'Your email address, so you can sign in, with your Google account number or a scrambled form of your password. The password itself never leaves your device. Your pages, tasks, duas and books. If you turn on the reminder, also your time, your time zone and the address your device gives for notifications. These are not linked to your email.'],
       ['Who can read it',
         'Nobody else who uses Li Ruhi can open your pages. They are encrypted on the way and where they are stored, but not with a key that only you have. So the person who runs Li Ruhi could technically open them. Your pages are never read, sold or shared.'],
       ['No ads, no tracking',
@@ -19,7 +19,7 @@ const WORDS: Record<Language, { intro: string; parts: [string, string][]; change
       ['Deleting it',
         'In Settings you can delete your account. Your pages are removed at once. Your other devices clear the next time they open with internet, and safety copies at Cloudflare are gone within 30 days. Backup files you saved yourself stay where you put them.'],
     ],
-    changed: 'Last changed on 28 December 2026.',
+    changed: 'Last changed on 29 December 2026.',
   },
   am: {
     intro: 'Li Ruhi የግል ማስታወሻ ነው። ገጾችዎ የሚቀመጡት እንዲህ ነው።',
@@ -27,7 +27,7 @@ const WORDS: Record<Language, { intro: string; parts: [string, string][]; change
       ['ገጾችዎ የት ናቸው',
         'የሚጽፉት መጀመሪያ በመሣሪያዎ ላይ፣ ከዚያም በCloudflare ሰርቨሮች ላይ ባለው መለያዎ ውስጥ ይቀመጣል። ስለዚህ በገቡበት መሣሪያ ሁሉ ይከፈታል።'],
       ['ምን ይቀመጣል',
-        'ለመግባት የኢሜይል አድራሻዎ፣ ከGoogle መለያ ቁጥርዎ ወይም ከተመሰጠረ የይለፍ ቃልዎ ጋር። የይለፍ ቃሉ ራሱ ከመሣሪያዎ አይወጣም። ገጾችዎ፣ ሥራዎችዎና ዱዓዎችዎ። ማስታወሻውን ካበሩ ሰዓትዎ፣ የሰዓት ክልልዎ እና መሣሪያዎ ለማሳወቂያ የሚሰጠው አድራሻም ይቀመጣሉ። እነዚህ ከኢሜይልዎ ጋር አይያያዙም።'],
+        'ለመግባት የኢሜይል አድራሻዎ፣ ከGoogle መለያ ቁጥርዎ ወይም ከተመሰጠረ የይለፍ ቃልዎ ጋር። የይለፍ ቃሉ ራሱ ከመሣሪያዎ አይወጣም። ገጾችዎ፣ ሥራዎችዎ፣ ዱዓዎችዎና መጻሕፍትዎ። ማስታወሻውን ካበሩ ሰዓትዎ፣ የሰዓት ክልልዎ እና መሣሪያዎ ለማሳወቂያ የሚሰጠው አድራሻም ይቀመጣሉ። እነዚህ ከኢሜይልዎ ጋር አይያያዙም።'],
       ['ማን ማንበብ ይችላል',
         'ሌላ የLi Ruhi ተጠቃሚ ገጾችዎን መክፈት አይችልም። በመንገድ ላይም ሆነ በተቀመጡበት ቦታ የተመሰጠሩ ናቸው፣ ግን እርስዎ ብቻ ባለዎት ቁልፍ አይደለም። ስለዚህ Li Ruhiን የሚያስተዳድረው ሰው በቴክኒክ ሊከፍታቸው ይችላል። ገጾችዎ በፍጹም አይነበቡም፣ አይሸጡም፣ ለሌላም አይሰጡም።'],
       ['ማስታወቂያም ክትትልም የለም',
@@ -37,7 +37,7 @@ const WORDS: Record<Language, { intro: string; parts: [string, string][]; change
       ['መሰረዝ',
         'በቅንብሮች ውስጥ መለያዎን መሰረዝ ይችላሉ። ገጾችዎ ወዲያውኑ ይጠፋሉ። ሌሎች መሣሪያዎችዎ በኢንተርኔት ሲከፈቱ ይጸዳሉ፣ በCloudflare ያሉ የጥንቃቄ ቅጂዎችም በ30 ቀን ውስጥ ይጠፋሉ። እርስዎ ያስቀመጧቸው የመጠባበቂያ ፋይሎች ባስቀመጡበት ይቆያሉ።'],
     ],
-    changed: 'መጨረሻ የተቀየረው ዲሴምበር 28፣ 2026።',
+    changed: 'መጨረሻ የተቀየረው ዲሴምበር 29፣ 2026።',
   },
 }
 

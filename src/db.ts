@@ -16,9 +16,17 @@ export interface Day {
   grateful: string
 }
 // `uid` is the same on every device; `at` is when it was added, and keeps the order
-interface Listed { id: number; uid: string; at: number; text: string }
+export interface Listed { id: number; uid: string; at: number; text: string }
 export interface Todo extends Listed { done: boolean }
 export type Dua = Listed
+/** `text` is its name. Only that is needed. */
+export interface BookContent {
+  text: string; author: string; pages: string; page: string
+  done: boolean
+  finished: { year: string; month: string; day: string } // as much of it as is remembered
+  learned: string
+}
+export type Book = Listed & BookContent
 interface Meta { key: string; value: string | FileSystemDirectoryHandle }
 export interface Copy { at: string; data: string } // a whole backup file, kept in the app
 
@@ -27,12 +35,13 @@ interface Waiting { key: string; sent?: string | null }
 /** What the account has, as this device last saw it. */
 interface Synced { key: string; rev: number; data: string | null }
 
-// To add something later (such as the Ramadan plan), add a version(4) with the new
+// To add something later (such as the Ramadan plan), add a version(5) with the new
 // table, and its kind to KINDS in sync.ts. Existing days are carried over untouched.
 const db = new Dexie(databaseName()) as Dexie & {
   days: EntityTable<Day, 'date'>
   todos: EntityTable<Todo, 'id'>
   duas: EntityTable<Dua, 'id'>
+  books: EntityTable<Book, 'id'>
   meta: EntityTable<Meta, 'key'>
   copies: EntityTable<Copy, 'at'>
   outbox: EntityTable<Waiting, 'key'>
@@ -53,6 +62,12 @@ db.version(3).stores({ todos: '++id, &uid, at', duas: '++id, &uid, at', outbox: 
     }
     await tx.table('outbox').bulkAdd(keys.map((key) => ({ key })))
   })
+db.version(4).stores({ books: '++id, &uid, at' }).upgrade(async (tx) => {
+  // Books added on a newer device may have come here before this version knew them
+  for (const { key, data } of await tx.table('synced').where('key').startsWith('book:').toArray() as Synced[]) {
+    if (data) await tx.table('books').add({ ...JSON.parse(data), uid: key.slice('book:'.length) })
+  }
+})
 export { db }
 
 export function emptyDay(date: string): Day {
@@ -118,6 +133,28 @@ export const addDuas = (items: Pick<Dua, 'text'>[]) => db.transaction('rw', db.d
 export const removeDua = ({ id, uid }: Dua) => db.transaction('rw', db.duas, db.outbox, async () => {
   await db.duas.delete(id)
   await note([`dua:${uid}`])
+})
+
+export const allBooks = () => db.books.orderBy('at').toArray()
+export const loadBook = (uid: string) => db.books.where('uid').equals(uid).first()
+/** Returns their uids. */
+export const addBooks = (items: (Pick<Book, 'text'> & Partial<BookContent>)[]) => db.transaction('rw', db.books, db.outbox, async () => {
+  const empty = { author: '', pages: '', page: '', done: false, finished: { year: '', month: '', day: '' }, learned: '' }
+  const added = listed(items.map((x) => ({ ...empty, ...x })))
+  await db.books.bulkAdd(added)
+  await note(added.map((x) => `book:${x.uid}`))
+  return added.map((x) => x.uid)
+})
+/** Applies one change to the stored book. If it was removed meanwhile, it stays removed. */
+export const saveBook = (uid: string, change: (book: Book) => Book) => db.transaction('rw', db.books, db.outbox, async () => {
+  const book = await loadBook(uid)
+  if (!book) return
+  await db.books.put(change(book))
+  await note([`book:${uid}`])
+})
+export const removeBook = (uid: string) => db.transaction('rw', db.books, db.outbox, async () => {
+  await db.books.where('uid').equals(uid).delete()
+  await note([`book:${uid}`])
 })
 
 /** The saved days from one date to another, both included. */
