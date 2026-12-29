@@ -18,7 +18,7 @@ interface Kind {
   twin?: (content: Content) => Promise<string | undefined>
 }
 
-const LISTS = { todo: db.todos, dua: db.duas, book: db.books } as unknown as Record<string, EntityTable<Listed, 'id'>>
+const LISTS = { todo: db.todos, dua: db.duas, book: db.books, azkar: db.azkar } as unknown as Record<string, EntityTable<Listed, 'id'>>
 
 function list(name: string): Kind {
   const table = LISTS[name]
@@ -52,6 +52,7 @@ const KINDS: Record<string, Kind | undefined> = {
   todo: list('todo'),
   dua: list('dua'),
   book: list('book'),
+  azkar: { ...list('azkar'), twin: undefined }, // each day's counts hold on to its uid, so it can never change
 }
 const kindOf = (key: string): [Kind | undefined, string] => {
   const at = key.indexOf(':')
@@ -65,7 +66,7 @@ const readData = async (key: string) => {
 const parse = (data: string | null | undefined): Content => (data ? JSON.parse(data) : null)
 
 const CURSOR = 'syncCursor', READY = 'syncReady'
-const TABLES = [db.days, db.todos, db.duas, db.books, db.meta, db.outbox, db.synced]
+const TABLES = [db.days, db.todos, db.duas, db.books, db.azkar, db.meta, db.outbox, db.synced]
 const BATCH = 100, BATCH_SIZE = 1_000_000 // letters in one request; a single page may not be longer
 
 /** True once everything the account had has arrived on this device. */
