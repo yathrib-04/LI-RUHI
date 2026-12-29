@@ -50,6 +50,11 @@ const en = {
     bihamdihi: 'SubhanAllahi wa bihamdihi', lahawla: 'La hawla wa la quwwata illa billah',
   },
   circleLabel: (month: string, n: number) => `${month}: ${num(n)} azkar`,
+  setAzkar: 'Set my azkar',
+  nameAndNumber: 'Name, and how many each day', dhikrName: 'Name', dhikrGoal: 'How many each day',
+  addDhikr: 'Add a dhikr', mostAzkar: (most: number) => `You can have up to ${most} azkar.`,
+  dhikrNeeds: 'Each dhikr needs a name and a whole number above 0.',
+  removeDhikrAsk: (name: string) => `Remove ${name}? It leaves your list and the circle from this month on. Older months and your totals keep it.`,
 
   habits: {
     tahajjud: 'Tahajjud', morning: 'Morning azkar', evening: 'Evening azkar',
@@ -216,6 +221,11 @@ const am: Text = {
     bihamdihi: 'ሱብሓነላሂ ወቢሐምዲሂ', lahawla: 'ላ ሐውለ ወላ ቁወተ ኢላ ቢላህ',
   },
   circleLabel: (month, n) => `${month}፦ ${num(n)} አዝካር`,
+  setAzkar: 'አዝካሬን አስተካክል',
+  nameAndNumber: 'ስም፣ እና በቀን ስንት ጊዜ', dhikrName: 'ስም', dhikrGoal: 'በቀን ስንት ጊዜ',
+  addDhikr: 'ዚክር ጨምር', mostAzkar: (most) => `እስከ ${most} አዝካር ማስገባት ይችላሉ።`,
+  dhikrNeeds: 'እያንዳንዱ ዚክር ስም እና ከ0 በላይ የሆነ ሙሉ ቁጥር ያስፈልገዋል።',
+  removeDhikrAsk: (name) => `${name} ይወገድ? ከዚህ ወር ጀምሮ ከዝርዝርዎና ከክቡ ይወጣል። ያለፉት ወራትና ድምርዎ ግን ይዘውት ይቆያሉ።`,
 
   habits: {
     tahajjud: 'ተሀጁድ', morning: 'የጠዋት አዝካር', evening: 'የማታ አዝካር',

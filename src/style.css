@@ -164,6 +164,16 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .day.today { font-size: 24px; fill: var(--accent); }
 .month { font: 16px var(--title); fill: var(--text); }
 .total { font-size: 21px; fill: var(--accent); }
+.ends { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; }
+.azkar .link { min-height: 44px; color: var(--text); text-align: left; }
+.my-azkar { --thin: var(--faint); --edge: var(--border); --ring: var(--text); display: grid; gap: 9px; min-width: 0; padding-top: 8px; }
+:root:not([data-theme='dark']) .my-azkar { --thin: #DDD2BB; --edge: #B9AB8E; --ring: #1A2531; }
+.my-azkar > .link { justify-self: start; }
+.my-azkar .button.solid { padding: 6px 18px; }
+.dhikr { display: grid; grid-template-columns: minmax(0, 1fr) 80px 44px; gap: 7px; }
+.dhikr .box { height: 46px; margin: 0; padding: 0 10px; line-height: 1.8; }
+.dhikr button.box { padding: 0; }
+.dhikr button.box:disabled { opacity: .4; cursor: default; }
 
 /* Sunnah Habits */
 .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
