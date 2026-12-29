@@ -17,8 +17,8 @@ import { useStored } from './stored'
 import { isReady, useSync } from './sync'
 import { LANGUAGES, TextContext, useText } from './text'
 
-/** The white box every opened screen sits in. */
-function Paper({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+/** The white box every opened screen sits in. The bookshelf has no box. */
+function Paper({ title, close, shelf, children }: { title: string; close: () => void; shelf?: boolean; children: ReactNode }) {
   const t = useText()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
@@ -26,7 +26,7 @@ function Paper({ title, close, children }: { title: string; close: () => void; c
     heading.current?.focus({ preventScroll: true })
   }, [])
   return (
-    <main className="paper">
+    <main className={shelf ? 'paper bookshelf' : 'paper'}>
       <button className="button" onClick={close}>← {t.back}</button>
       <h2 ref={heading} tabIndex={-1}>{title}</h2>
       {children}
@@ -69,11 +69,13 @@ function OpenCard({ id, route, day, today, change, kept, turn, close }: Omit<Pag
   const at = cards.findIndex((c) => c.id === id)
   const nav = cards[at]?.nav
   const Screen = SCREENS[id]
+  const isToday = day.date === today
+  const shelf = id === 'book' && isToday // a past day has only its own page number
   const step = (by: number) =>
     turn({ ...route, screen: cards[(at + by + cards.length) % cards.length].id })
   return (
-    <Paper title={t.cards[id]} close={close}>
-      <Screen day={day} isToday={day.date === today} change={change} kept={kept} />
+    <Paper title={shelf ? t.myBookshelf : t.cards[id]} close={close} shelf={shelf}>
+      <Screen day={day} isToday={isToday} change={change} kept={kept} />
       {nav && (
         <nav>
           <button className="button" onClick={() => step(-1)}>{t.previous}</button>
