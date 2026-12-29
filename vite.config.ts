@@ -20,7 +20,7 @@ export default defineConfig({
         description: 'A quiet daily planner',
         start_url: '/',
         display: 'standalone',
-        orientation: 'portrait',
+        orientation: 'any',
         background_color: '#FBF9F4',
         theme_color: '#FBF9F4',
         icons: [
