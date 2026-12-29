@@ -18,6 +18,14 @@ const GoogleMark = () => (
   </svg>
 )
 
+const Eye = ({ crossed }: { crossed: boolean }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 12Q6.5 5 12 5T22 12Q17.5 19 12 19T2 12Z" />
+    <circle cx="12" cy="12" r="3.2" />
+    {crossed && <path d="M4 20 20 4" />}
+  </svg>
+)
+
 export function SignIn() {
   const { language, setLanguage } = useSettings()
   const t = LANGUAGES[language]
@@ -95,15 +103,17 @@ export function SignIn() {
           </label>
           {second && (
             <>
-              <label>{create ? t.choosePassword : t.password}
-                <input type={shown ? 'text' : 'password'} name="password" required autoFocus maxLength={200}
+              <div className="secret">
+                <label htmlFor="password">{create ? t.choosePassword : t.password}</label>
+                <input id="password" type={shown ? 'text' : 'password'} name="password" required autoFocus maxLength={200}
                   autoComplete={create ? 'new-password' : 'current-password'} minLength={create ? SHORTEST : undefined}
                   autoCapitalize="none" spellCheck={false}
                   value={password} onChange={(e) => setPassword(e.target.value)} />
-              </label>
-              <button type="button" className="link" aria-pressed={shown} onClick={() => setShown(!shown)}>
-                {shown ? t.hidePassword : t.showPassword}
-              </button>
+                {/* Pressing it leaves the typing place, and the phone's keyboard, as they are */}
+                <button type="button" className="eye" aria-label={shown ? t.hidePassword : t.showPassword}
+                  title={shown ? t.hidePassword : t.showPassword}
+                  onMouseDown={(e) => e.preventDefault()} onClick={() => setShown(!shown)}><Eye crossed={shown} /></button>
+              </div>
               {create && <p className="hint left">{t.passwordHint(SHORTEST)}</p>}
             </>
           )}
