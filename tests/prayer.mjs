@@ -1,4 +1,4 @@
-// The Prayer page: times, the frame, midnight, location given, refused and offline, settings, past days, small phones, and that the place stays here.
+// The Prayer page: times, the frame, midnight, location given, refused and offline, past days, small phones, and that the place stays here.
 import fs from 'fs'
 import { chromium } from 'playwright-core'
 import { b, card, eq, GOOGLE, home, ok, rows, runAll, signIn, U } from './devices.mjs'
@@ -69,15 +69,10 @@ const parts = {
     await c.clearPermissions(); await pin(p).click(); await p.locator('.cities li').first().waitFor(); ok('offline: the list of cities', (await typed(p, 'harar'))[0].includes('Ethiopia')); await c.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
   },
 
-  async settings() {
-    const p = await open(); await locate(p, 'Addis Ababa'); const link = p.getByRole('button', { name: 'Prayer time settings' }); await link.click()
-    await p.getByRole('checkbox', { name: 'Hanafi Asr' }).click(); eq('Hanafi Asr', (await times(p))[2], '4:38 PM')
-    await p.getByLabel('Calculation method').selectOption({ label: 'Umm al-Qura, Makkah' }); const makkah = await times(p); ok('another method', makkah[4] === '7:45 PM' && makkah[3] === '6:15 PM', makkah); await p.getByLabel('Calculation method').selectOption('MuslimWorldLeague')
-    for (let i = 0; i < 3; i++) await p.getByRole('button', { name: 'Fajr 1 minute later' }).click(); for (let i = 0; i < 2; i++) await p.getByRole('button', { name: 'Isha 1 minute earlier' }).click()
-    eq('minutes added and taken off', [await times(p), (await p.locator('.adjust .number').allInnerTexts()).join()], [['5:27 AM', '12:28 PM', '4:38 PM', '6:15 PM', '7:24 PM'], '+3 min,0 min,0 min,0 min,−2 min'])
-    await go(p, at('05:25')); ok('the frame follows them', await frame(p) === '' && await next(p) === 'Fajr in 2 min'); await p.reload(); await p.locator('.at').first().waitFor(); eq('kept', (await times(p))[0], '5:27 AM')
-    await link.click(); for (let i = 0; i < 27; i++) await p.getByRole('button', { name: 'Fajr 1 minute later' }).click(); ok('30 minutes at most', await p.getByRole('button', { name: 'Fajr 1 minute later' }).isDisabled())
-    for (const m of await p.getByLabel('Calculation method').locator('option').evaluateAll((all) => all.map((o) => o.value))) { await p.getByLabel('Calculation method').selectOption(m); if ((await times(p)).some((x) => !/^\d+:\d\d [AP]M$/.test(x))) ok(`method ${m}`, false, await times(p)) } ok('every method gives times', true)
+  // The settings were live for a short time: what someone chose then no longer counts
+  async standard() {
+    const p = await open(); await p.evaluate(() => localStorage.setItem('prayer-times', JSON.stringify({ method: 'Egyptian', hanafi: true, minutes: { fajr: 9 } }))); await locate(p, 'Addis Ababa'); await p.reload(); await p.locator('.at').first().waitFor()
+    eq('everyone has the standard times, without settings', [await times(p), await p.locator('.paper .link, .paper select').count()], [['5:24 AM', '12:28 PM', '3:47 PM', '6:15 PM', '7:26 PM'], 0])
   },
 
   // Where the sun does not keep to the calendar
@@ -106,7 +101,7 @@ const parts = {
     await Promise.all([[320, 'en'], [320, 'am'], [390, 'am'], [360, 'en'], [768, 'en'], [1280, 'am']].map(async ([width, language]) => {
       const p = await open({ width, language, time: at('19:30') }); await pin(p).click(); await p.locator('.at').first().waitFor(); const name = `${width} ${language}`
       const seen = await p.evaluate(() => { const lines = (e) => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)), cells = [...document.querySelectorAll('.prayer th, .prayer td')]; return [lines(document.querySelector('.next-prayer')), Math.max(...[...document.querySelectorAll('.at')].map(lines)), cells.every((c) => c.scrollWidth <= c.clientWidth + 2)] })
-      ok(`fits ${name}`, await wide(p) <= width && seen.join() === '1,1,true', [await wide(p), seen]); await p.locator('.time-link').click(); await p.locator('.adjust').first().waitFor(); ok(`settings fit ${name}`, await wide(p) <= width)
+      ok(`fits ${name}`, await wide(p) <= width && seen.join() === '1,1,true', [await wide(p), seen]);
       await p.context().clearPermissions(); await pin(p).click(); await p.locator('.cities li').first().waitFor(); ok(`cities fit ${name}`, await wide(p) <= width)
       if (language === 'am') ok(`Amharic ${name}`, /^ለፈጅር \d+ ሰዓት ከ\d+ ደቂቃ ይቀራል$/.test(await next(p)) && await city(p) === 'አዲስ አበባ', [await next(p), await city(p)])
     }))
