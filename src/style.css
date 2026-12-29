@@ -421,6 +421,9 @@ section { margin-top: 28px; }
   .paper { width: 100%; max-width: 760px; margin: 0 auto; }
   .paper:has(.beside) { max-width: 880px; }
   .beside { gap: 48px; }
+  /* As wide as the line with the app's name */
+  .paper:has(.azkar) { max-width: none; padding-inline: 56px; }
+  .beside.azkar { gap: 84px; }
   .zikr { min-height: 50px; font-size: 17px; }
 
   /* Reading now, and beside it the shelf */

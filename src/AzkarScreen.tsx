@@ -119,7 +119,7 @@ export function Azkar({ day, isToday, change }: Props) {
   const stored = useLiveQuery(allAzkar)
   const taps = useLiveQuery(todaysTaps) ?? []
   const { edits, open, write, close } = useEdits(isToday)
-  if (!stored) return null
+  if (!stored) return <div className="beside azkar" /> // so the page has its width from the start
   const all = edits ? edited(stored, edits, day.date, t) : stored // the circle shows changes while they are made
   const list = listOn(all, day.date)
   const { said, goal } = progress(all, day)
