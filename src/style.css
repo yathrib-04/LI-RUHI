@@ -123,7 +123,32 @@ nav .button { min-height: 52px; padding: 8px 4px; }
 .prayer td { padding: 0; }
 .prayer thead tr { height: 41px; }
 .prayer tbody tr { height: 54px; }
-.prayer tbody td { border-top: 2px solid var(--paper); }
+.prayer tbody tr > * { border-top: 1px solid var(--paper); }
+.prayer .at { display: block; color: var(--muted); font: 11.5px/1.35 var(--hand); white-space: nowrap; }
+/* The prayer whose time it is now */
+.prayer [aria-current] { background: var(--paper); }
+.prayer [aria-current] > * { border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
+.prayer [aria-current] > :first-child { border-left: 2px solid var(--accent); }
+.prayer [aria-current] > :last-child { border-right: 2px solid var(--accent); }
+.next-prayer { color: var(--accent); font-size: clamp(16.5px, 5.3vw, 21px); text-align: center; }
+.place { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin: 0 auto 6px; padding: 0 12px; color: var(--muted); font-size: 14.5px; }
+.place svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.cities { margin: 0 0 18px; padding: 14px; border: 1px solid var(--border); }
+.cities ul { max-height: 264px; margin: 6px 0; padding: 0; overflow-y: auto; list-style: none; }
+.cities li button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 4px 12px; text-align: left; }
+.cities li:not(.hint) { border-bottom: 1px dashed var(--faint); }
+.cities li.hint { margin: 0; padding: 12px; }
+.cities .country { color: var(--muted); font-size: 14px; text-align: right; }
+.cities [type='search'] { appearance: none; }
+.time-link { display: block; min-height: 44px; margin: 10px auto 0; font-size: 14px; }
+.time-link + .time-settings { margin-top: 4px; }
+select.line { appearance: none; padding-right: 32px; border-width: 0 0 1px; background: none; color: inherit; font: 16px var(--hand); cursor: pointer; }
+.pick { position: relative; }
+.pick::after { content: ''; position: absolute; right: 14px; bottom: 21px; width: 8px; height: 8px; border: solid var(--accent); border-width: 0 1.5px 1.5px 0; rotate: 45deg; pointer-events: none; }
+select.line option { background: var(--paper); color: var(--text); }
+.adjust { display: grid; grid-template-columns: 1fr 48px 76px 48px; align-items: center; min-height: 50px; border-bottom: 1px dashed var(--border); }
+.adjust .button { padding: 0; font-size: 20px; }
+.adjust .number { color: var(--accent); text-align: center; white-space: nowrap; }
 
 /* Qur'an */
 .places { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -361,7 +386,10 @@ section { margin-top: 28px; }
 
   .prayer th { font-size: 15px; }
   .prayer thead tr { height: 50px; }
-  .prayer tbody tr { height: 66px; }
+  .prayer tbody tr { height: 68px; }
+  .prayer .at { font-size: 13px; }
+  .next-prayer { font-size: 24px; }
+  .place { margin-bottom: 10px; font-size: 15px; }
   .week .picture { max-width: 60px; }
   .week tbody tr { height: 56px; }
   .calendar { gap: 6px; }

@@ -4,6 +4,7 @@ import { account, checkAccount, signOut } from './account'
 import type { EntityTable } from 'dexie'
 import { db, emptyDay, written, type Day, type Listed } from './db'
 import { merge, same } from './merge'
+import { forgetPlace } from './prayerTimes'
 import { isOn, turnOff } from './reminder'
 
 // Everything is written on this device first. This file carries it to the account and
@@ -219,6 +220,7 @@ export function useSync() {
 /** Takes this person's pages off the device and stops its reminder. */
 export async function clearDevice() {
   if (await isOn()) await turnOff().catch(() => {})
+  forgetPlace()
   await db.delete()
 }
 

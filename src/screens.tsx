@@ -2,46 +2,17 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import type { ReactNode } from 'react'
 import { AzkarCircle } from './AzkarCircle'
 import { Book } from './BookScreen'
-import { AZKAR, azkarTotal, HABITS, PRAYER_COLUMNS, PRAYERS, SADAQAH } from './content'
+import { AZKAR, azkarTotal, HABITS, SADAQAH } from './content'
 import {
   addDuas, addTodos, allDuas, allTodos, birrOf, monthDays, removeDua, removeTodo, tickTodo,
   type Day, type Place,
 } from './db'
-import { AddLine, digits, Remove, SaveDay, Tick, TickRow, type Props } from './parts'
+import { AddLine, digits, Remove, SaveDay, TickRow, type Props } from './parts'
 import type { CardId } from './Pictures'
+import { Prayer } from './PrayerScreen'
 import { useText } from './text'
 
-
 const amount = (s: string) => s.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1')
-
-function Prayer({ day, change }: Props) {
-  const t = useText()
-  return (
-    <table className="prayer">
-      <thead>
-        <tr><td />{PRAYER_COLUMNS.map((c) => <th key={c} scope="col">{t.columns[c]}</th>)}</tr>
-      </thead>
-      <tbody>
-        {PRAYERS.map((p) => (
-          <tr key={p.id}>
-            <th scope="row">{t.prayers[p.id]}</th>
-            {PRAYER_COLUMNS.map((c) => {
-              const key = `${p.id}.${c}`
-              return (
-                <td key={c}>
-                  {p.without === c ? '–' : (
-                    <Tick on={!!day.prayer[key]} label={`${t.prayers[p.id]} ${t.columns[c]}`}
-                      set={(on) => change((d) => ({ ...d, prayer: { ...d.prayer, [key]: on } }))} />
-                  )}
-                </td>
-              )
-            })}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  )
-}
 
 function Quran({ day, change, kept }: Props) {
   const t = useText()

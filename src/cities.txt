@@ -1,0 +1,3483 @@
+= Li Ruhi's own list of cities, so that finding one needs no internet and tells nobody where someone is.
+= From Natural Earth (public domain), with more towns in Ethiopia. Time zones and places checked with GeoNames (CC BY 4.0, geonames.org).
+= # time zone, then: name | country | latitude | longitude | Amharic name
+# Africa/Abidjan
+Abengourou|CI|6.73|-3.49
+Abidjan|CI|5.32|-4.04
+Bouaké|CI|7.69|-5.03
+Daloa|CI|6.89|-6.45
+Divo|CI|5.84|-5.36
+Gagnoa|CI|6.15|-5.88
+Korhogo|CI|9.46|-5.64
+Man|CI|7.40|-7.55
+San-Pedro|CI|4.77|-6.64
+Soubré|CI|5.79|-6.61
+Yamoussoukro|CI|6.82|-5.28
+# Africa/Accra
+Accra|GH|5.55|-0.22
+Cape Coast|GH|5.11|-1.25
+Koforidua|GH|6.09|-0.26
+Kumasi|GH|6.69|-1.63
+Obuasi|GH|6.19|-1.66
+Sekondi|GH|4.94|-1.70
+Tamale|GH|9.40|-0.84
+Tema|GH|5.64|0.01
+# Africa/Addis_Ababa
+Adama|ET|8.55|39.27|አዳማ
+Addis Ababa|ET|9.04|38.70|አዲስ አበባ
+Adigrat|ET|14.28|39.47|አዲግራት
+Adwa|ET|14.16|38.90|አድዋ
+Agaro|ET|7.85|36.65|አጋሮ
+Aksum|ET|14.13|38.72|አክሱም
+Alamata|ET|12.42|39.56|አላማጣ
+Ambo|ET|8.98|37.85|አምቦ
+Arba Minch|ET|6.04|37.55|አርባ ምንጭ
+Asella|ET|7.95|39.14|አሰላ
+Asosa|ET|10.07|34.53|አሶሳ
+Bahir Dar|ET|11.60|37.38|ባሕር ዳር
+Bati|ET|11.18|40.02|ባቲ
+Batu|ET|7.93|38.72|ባቱ
+Bishoftu|ET|8.75|38.98|ቢሾፍቱ
+Bonga|ET|7.29|36.24|ቦንጋ
+Butajira|ET|8.12|38.37|ቡታጅራ
+Chiro|ET|9.08|40.87|ጭሮ
+Dangila|ET|11.27|36.83|ዳንግላ
+Debre Berhan|ET|9.68|39.53|ደብረ ብርሃን
+Debre Markos|ET|10.34|37.72|ደብረ ማርቆስ
+Debre Tabor|ET|11.85|38.02|ደብረ ታቦር
+Degehabur|ET|8.22|43.56|ደገሃቡር
+Dembi Dolo|ET|8.53|34.80|ደምቢ ዶሎ
+Dessie|ET|11.13|39.63|ደሴ
+Dilla|ET|6.41|38.31|ዲላ
+Dire Dawa|ET|9.59|41.86|ድሬዳዋ
+Durame|ET|7.23|37.88|ዱራሜ
+Fiche|ET|9.80|38.73|ፍቼ
+Finote Selam|ET|10.70|37.27|ፍኖተ ሰላም
+Gambela|ET|8.25|34.58|ጋምቤላ
+Gimbi|ET|9.17|35.83|ጊምቢ
+Goba|ET|7.01|39.97|ጎባ
+Gode|ET|5.95|43.45|ጎዴ
+Gondar|ET|12.61|37.46|ጎንደር
+Gore|ET|8.15|35.54|ጎሬ
+Halaba Kulito|ET|7.32|38.08|ሀላባ ቁሊቶ
+Harar|ET|9.32|42.15|ሐረር
+Hawassa|ET|7.06|38.48|ሐዋሳ
+Hossana|ET|7.55|37.85|ሆሳዕና
+Jijiga|ET|9.35|42.79|ጅጅጋ
+Jimma|ET|7.68|36.83|ጅማ
+Jinka|ET|5.65|36.65|ጂንካ
+Kebri Dehar|ET|6.74|44.28|ቀብሪ ደሃር
+Kemise|ET|10.72|39.87|ከሚሴ
+Kombolcha|ET|11.08|39.74|ኮምቦልቻ
+Lalibela|ET|12.03|39.04|ላሊበላ
+Maychew|ET|12.79|39.54|ማይጨው
+Mekelle|ET|13.50|39.47|መቀሌ
+Meki|ET|8.15|38.82|መቂ
+Metu|ET|8.30|35.58|መቱ
+Mizan Teferi|ET|7.00|35.59|ሚዛን ተፈሪ
+Mojo|ET|8.59|39.12|ሞጆ
+Mota|ET|11.08|37.87|ሞጣ
+Moyale|ET|3.53|39.05|ሞያሌ
+Negele Borana|ET|5.32|39.58|ነገሌ ቦረና
+Nekemte|ET|9.09|36.53|ነቀምት
+Robe|ET|7.12|40.00|ሮቤ
+Sekota|ET|12.63|39.03|ሰቆጣ
+Semera|ET|11.79|41.01|ሰመራ
+Shashemene|ET|7.20|38.59|ሻሸመኔ
+Shire|ET|14.10|38.28|ሽሬ
+Tepi|ET|7.20|35.45|ቴፒ
+Welkite|ET|8.28|37.78|ወልቂጤ
+Werabe|ET|7.84|38.19|ወራቤ
+Wolaita Sodo|ET|6.90|37.75|ወላይታ ሶዶ
+Woldia|ET|11.83|39.59|ወልዲያ
+Woliso|ET|8.53|37.97|ወሊሶ
+Yabelo|ET|4.88|38.10|ያቤሎ
+Yirgalem|ET|6.75|38.41|ይርጋለም
+# Africa/Algiers
+Algiers|DZ|36.77|3.05
+Annaba|DZ|36.92|7.76
+Batna|DZ|35.57|6.17
+Biskra|DZ|34.86|5.73
+Blida|DZ|36.42|2.83
+Bordj Bou Arréridj|DZ|36.08|4.76
+Bouïra|DZ|36.38|3.90
+Béchar|DZ|31.61|-2.23
+Béjaïa|DZ|36.76|5.07
+Chlef|DZ|36.17|1.32
+Constantine|DZ|36.36|6.60
+Djelfa|DZ|34.68|3.25
+El Oued|DZ|33.37|6.86
+Ghardaia|DZ|32.49|3.67
+Guelma|DZ|36.47|7.43
+Jijel|DZ|36.82|5.77
+Laghouat|DZ|33.81|2.88
+M'sila|DZ|35.70|4.55
+Mascara|DZ|35.40|0.14
+Mostaganem|DZ|35.94|0.09
+Médéa|DZ|36.27|2.77
+Oran|DZ|35.71|-0.62
+Ouargla|DZ|31.97|5.34
+Oum el Bouaghi|DZ|35.85|7.15
+Saïda|DZ|34.84|0.14
+Sidi bel Abbes|DZ|35.19|-0.64
+Skikda|DZ|36.88|6.90
+Souk Ahras|DZ|36.29|7.95
+Sétif|DZ|36.18|5.40
+Tiarat|DZ|35.38|1.32
+Tizi-Ouzou|DZ|36.71|4.05
+Tlimcen|DZ|34.89|-1.32
+Touggourt|DZ|33.10|6.06
+Tébessa|DZ|35.41|8.12
+# Africa/Asmara
+Agordat|ER|15.55|37.89
+Asmara|ER|15.33|38.93|አስመራ
+Assab|ER|13.01|42.73
+Keren|ER|15.68|38.45
+Massawa|ER|15.61|39.45
+Mendefera|ER|14.89|38.82
+Tessenei|ER|15.11|36.66
+# Africa/Bamako
+Bamako|ML|12.65|-8.00
+Gao|ML|16.27|-0.05
+Koutiala|ML|12.39|-5.47
+Mopti|ML|14.49|-4.18
+Sikasso|ML|11.32|-5.68
+Ségou|ML|13.44|-6.26
+# Africa/Bangui
+Bangui|CF|4.37|18.56
+# Africa/Banjul
+Banjul|GM|13.45|-16.59
+Brikama|GM|13.28|-16.66
+# Africa/Bissau
+Bissau|GW|11.87|-15.60
+# Africa/Blantyre
+Blantyre|MW|-15.79|34.99
+Lilongwe|MW|-13.98|33.78
+Mzuzu|MW|-11.46|34.02
+# Africa/Brazzaville
+Brazzaville|CG|-4.26|15.28
+Loubomo|CG|-4.18|12.67
+Pointe-Noire|CG|-4.77|11.88
+# Africa/Bujumbura
+Bujumbura|BI|-3.38|29.36
+# Africa/Cairo
+Alexandria|EG|31.20|29.95
+Aswan|EG|24.09|32.90
+Asyut|EG|27.19|31.18
+Benha|EG|30.47|31.18
+Beni Suef|EG|29.08|31.09
+Bur Said|EG|31.26|32.29
+Cairo|EG|30.05|31.25|ካይሮ
+Damanhûr|EG|31.05|30.47
+Dumyat|EG|31.42|31.82
+El Arish|EG|31.12|33.80
+El Faiyum|EG|29.31|30.84
+El Mansura|EG|31.05|31.38
+El Minya|EG|28.09|30.75
+Girga|EG|26.33|31.88
+Giza|EG|30.01|31.19
+Hurghada|EG|27.23|33.83
+Ismaïlia|EG|30.59|32.26
+Isna|EG|25.29|32.55
+Kafr el Sheikh|EG|31.11|30.94
+Kom Ombo|EG|24.47|32.95
+Luxor|EG|25.70|32.65
+Mallawi|EG|27.73|30.84
+Matruh|EG|31.35|27.23
+Qena|EG|26.15|32.72
+Rashid|EG|31.46|30.39
+Samalut|EG|28.30|30.71
+Shibin el Kom|EG|30.59|30.90
+Sohag|EG|26.55|31.70
+Suez|EG|30.00|32.55
+Tanta|EG|30.79|31.00
+Zagazig|EG|30.58|31.52
+# Africa/Casablanca
+Agadir|MA|30.44|-9.62
+Casablanca|MA|33.60|-7.62
+El Jadida|MA|33.26|-8.51
+Er Rachidia|MA|31.94|-4.45
+Fez|MA|34.06|-5.00
+Goulimine|MA|28.98|-10.07
+Kenitra|MA|34.27|-6.58
+Ksar El Kebir|MA|35.02|-5.91
+Larache|MA|35.20|-6.16
+Marrakesh|MA|31.63|-8.00
+Meknes|MA|33.90|-5.56
+Oujda|MA|34.69|-1.91
+Rabat|MA|34.03|-6.84
+Safi|MA|32.32|-9.24
+Settat|MA|33.01|-7.62
+Tangier|MA|35.75|-5.83
+Taza|MA|34.22|-4.02
+# Africa/Ceuta
+Melilla|ES|35.30|-2.95
+# Africa/Conakry
+Boké|GN|10.94|-14.30
+Conakry|GN|9.53|-13.68
+Gueckedou|GN|8.55|-10.15
+Kankan|GN|10.39|-9.31
+Kindia|GN|10.06|-12.87
+Labé|GN|11.32|-12.30
+Nzérékoré|GN|7.76|-8.83
+# Africa/Dakar
+Dakar|SN|14.72|-17.48
+Diourbel|SN|14.66|-16.24
+Kaolack|SN|14.15|-16.10
+Saint-Louis|MR|16.02|-16.51
+Thiès|SN|14.81|-16.93
+Ziguinchor|SN|12.59|-16.29
+# Africa/Dar_es_Salaam
+Arusha|TZ|-3.36|36.67
+Bukoba|TZ|-1.32|31.80
+Dar es Salaam|TZ|-6.80|39.27
+Dodoma|TZ|-6.18|35.75
+Iringa|TZ|-7.77|35.69
+Kigoma|TZ|-4.88|29.61
+Mbeya|TZ|-8.89|33.43
+Morogoro|TZ|-6.82|37.66
+Moshi|TZ|-3.34|37.34
+Musoma|TZ|-1.49|33.80
+Mwanza|TZ|-2.52|32.93
+Shinyanga|TZ|-3.66|33.42
+Songea|TZ|-10.68|35.65
+Tabora|TZ|-5.02|32.80
+Tanga|TZ|-5.07|39.09
+Tukuyu|TZ|-9.25|33.64
+Zanzibar|TZ|-6.16|39.20
+# Africa/Djibouti
+Ali Sabih|DJ|11.16|42.71
+Dikhil|DJ|11.10|42.37
+Djibouti|DJ|11.60|43.15|ጅቡቲ
+Obock|DJ|11.97|43.29
+Tadjoura|DJ|11.78|42.90
+# Africa/Douala
+Bafoussam|CM|5.49|10.41
+Bamenda|CM|5.96|10.15
+Bertoua|CM|4.58|13.68
+Douala|CM|4.06|9.71
+Edéa|CM|3.80|10.12
+Garoua|CM|9.30|13.39
+Kumba|CM|4.64|9.44
+Kumbo|CM|6.22|10.68
+Limbe|CM|4.03|9.19
+Maroua|CM|10.60|14.32
+Ngaoundéré|CM|7.32|13.58
+Nkongsamba|CM|4.96|9.94
+Yaoundé|CM|3.87|11.51
+# Africa/El_Aaiun
+Laayoune|MA|27.15|-13.20
+# Africa/Freetown
+Bo|SL|7.97|-11.74
+Freetown|SL|8.47|-13.24
+Kenema|SL|7.88|-11.19
+# Africa/Gaborone
+Gaborone|BW|-24.65|25.91
+# Africa/Harare
+Bulawayo|ZW|-20.17|28.58
+Chitungwiza|ZW|-18.00|31.10
+Gweru|ZW|-19.45|29.82
+Harare|ZW|-17.82|31.04
+Mutare|ZW|-18.97|32.65
+# Africa/Johannesburg
+Benoni|ZA|-26.15|28.33
+Bethal|ZA|-26.47|29.45
+Bhisho|ZA|-32.87|27.39
+Bloemfontein|ZA|-29.12|26.23
+Brits|ZA|-25.63|27.78
+Cape Town|ZA|-33.92|18.43
+Durban|ZA|-29.86|30.98
+East London|ZA|-32.97|27.87
+George|ZA|-33.95|22.45
+Johannesburg|ZA|-26.17|28.03|ጆሃንስበርግ
+Kimberley|ZA|-28.75|24.77
+Klerksdorp|ZA|-26.88|26.62
+Kroonstad|ZA|-27.66|27.21
+Mbombela|ZA|-25.47|30.98
+Middelburg|ZA|-25.76|29.47
+Mmabatho|ZA|-25.83|25.61
+Paarl|ZA|-33.70|18.96
+Pietermaritzburg|ZA|-29.61|30.39
+Polokwane|ZA|-23.89|29.45
+Port Elizabeth|ZA|-33.97|25.60
+Potchefstroom|ZA|-26.70|27.10
+Pretoria|ZA|-25.70|28.23
+Queenstown|ZA|-31.90|26.88
+Rustenburg|ZA|-25.65|27.24
+Springs|ZA|-26.27|28.43
+Thohoyandou|ZA|-22.95|30.48
+Uitenhage|ZA|-33.76|25.39
+Umtata|ZA|-31.58|28.79
+Vereeniging|ZA|-26.65|27.96
+Vryheid|ZA|-27.76|30.79
+Welkom|ZA|-27.97|26.73
+Worcester|ZA|-33.64|19.44
+# Africa/Juba
+Juba|SS|4.83|31.58|ጁባ
+Malakal|SS|9.54|31.66
+Wau|SS|7.70|27.99
+Yei|SS|4.09|30.68
+# Africa/Kampala
+Arua|UG|3.02|30.90
+Entebbe|UG|0.06|32.46
+Gulu|UG|2.78|32.28
+Jinja|UG|0.44|33.20
+Kampala|UG|0.32|32.58|ካምፓላ
+Lira|UG|2.26|32.89
+Mbale|UG|1.09|34.17
+Tororo|UG|0.71|34.17
+# Africa/Khartoum
+Ad Damazin|SD|11.77|34.35
+Ad-Damir|SD|17.59|33.96
+Al-Ubayyid|SD|13.18|30.22
+Atbarah|SD|17.71|33.98
+El Fasher|SD|13.63|25.35
+El Manaqil|SD|14.25|32.98
+En Nuhud|SD|12.69|28.42
+Gedaref|SD|14.04|35.38
+Geneina|SD|13.45|22.44
+Kadugli|SD|11.01|29.70
+Kassala|SD|15.46|36.39
+Khartoum|SD|15.59|32.53|ካርቱም
+Kosti|SD|13.17|32.66
+Medani|SD|14.40|33.52
+Nyala|SD|12.06|24.89
+Omdurman|SD|15.62|32.48
+Port Sudan|SD|19.62|37.22
+Sennar|SD|13.55|33.60
+Shendi|SD|16.68|33.42
+# Africa/Kigali
+Kigali|RW|-1.95|30.06
+Nyanza|RW|-2.35|29.74
+# Africa/Kinshasa
+Bandundu|CD|-3.31|17.38
+Boma|CD|-5.83|13.05
+Bumba|CD|2.19|22.46
+Gemena|CD|3.26|19.77
+Kikwit|CD|-5.03|18.85
+Kinshasa|CD|-4.33|15.31
+Matadi|CD|-5.82|13.45
+Mbandaka|CD|0.04|18.26
+Mbanza-Ngungu|CD|-5.25|14.86
+Moanda|CD|-5.92|12.35
+# Africa/Lagos
+Aba|NG|5.10|7.35
+Abeokuta|NG|7.16|3.35
+Abuja|NG|9.09|7.53
+Ado Ekiti|NG|7.63|5.22
+Akure|NG|7.25|5.20
+Awka|NG|6.21|7.07
+Azare|NG|11.68|10.19
+Bama|NG|11.52|13.69
+Bauchi|NG|10.31|9.84
+Benin City|NG|6.34|5.62
+Bida|NG|9.08|6.01
+Birnin Kebbi|NG|12.45|4.20
+Calabar|NG|4.96|8.33
+Damaturu|NG|11.75|11.97
+Enugu|NG|6.45|7.50
+Funtua|NG|11.52|7.32
+Gashua|NG|12.87|11.04
+Gombe|NG|10.29|11.17
+Gusau|NG|12.17|6.66
+Ibadan|NG|7.38|3.93
+Ife|NG|7.48|4.56
+Ijebu Ode|NG|6.82|3.92
+Ikare|NG|7.53|5.76
+Ilorin|NG|8.49|4.55
+Iwo|NG|7.63|4.18
+Jalingo|NG|8.90|11.36
+Jos|NG|9.93|8.89
+Kaduna|NG|10.52|7.44
+Kano|NG|12.00|8.52
+Katsina|NG|12.99|7.60
+Lafia|NG|8.49|8.52
+Lagos|NG|6.45|3.39
+Maiduguri|NG|11.85|13.16
+Makurdi|NG|7.73|8.53
+Minna|NG|9.62|6.55
+Mubi|NG|10.27|13.27
+Nguru|NG|12.88|10.45
+Nsukka|NG|6.87|7.38
+Ogbomosho|NG|8.13|4.24
+Ondo|NG|7.09|4.84
+Oshogbo|NG|7.77|4.56
+Owerri|NG|5.49|7.03
+Owo|NG|7.20|5.59
+Oyo|NG|7.85|3.93
+Port Harcourt|NG|4.81|7.01
+Sapele|NG|5.89|5.68
+Sokoto|NG|13.06|5.24
+Umuahia|NG|5.53|7.49
+Uyo|NG|5.01|7.85
+Warri|NG|5.52|5.76
+Zaria|NG|11.08|7.71
+# Africa/Libreville
+Libreville|GA|0.39|9.46
+Port-Gentil|GA|-0.72|8.78
+# Africa/Lome
+Kpalimé|TG|6.90|0.63
+Lomé|TG|6.13|1.22
+Sokodé|TG|8.99|1.15
+# Africa/Luanda
+Benguela|AO|-12.58|13.41
+Huambo|AO|-12.75|15.76
+Kuito|AO|-12.38|16.94
+Lobito|AO|-12.37|13.54
+Luanda|AO|-8.84|13.23
+Lubango|AO|-14.91|13.49
+Malanje|AO|-9.54|16.34
+Moçâmedes|AO|-15.19|12.16
+# Africa/Lubumbashi
+Beni|CD|0.49|29.45
+Bukavu|CD|-2.51|28.84
+Butembo|CD|0.13|29.28
+Gandajika|CD|-6.74|23.96
+Goma|CD|-1.68|29.22
+Ilebo|CD|-4.32|20.61
+Isiro|CD|2.76|27.62
+Kalemie|CD|-5.93|29.20
+Kamina|CD|-8.73|25.01
+Kananga|CD|-5.89|22.40
+Kindu|CD|-2.96|25.91
+Kipushi|CD|-11.76|27.25
+Kisangani|CD|0.52|25.22
+Kolwezi|CD|-10.72|25.47
+Kongolo|CD|-5.38|26.98
+Likasi|CD|-10.97|26.78
+Lubumbashi|CD|-11.68|27.48
+Mbuji-Mayi|CD|-6.15|23.60
+Mwene-Ditu|CD|-7.00|23.44
+Tshikapa|CD|-6.41|20.77
+Uvira|CD|-3.37|29.14
+Wamba|CD|2.14|27.99
+# Africa/Lusaka
+Chingola|ZM|-12.54|27.85
+Kabwe|ZM|-14.44|28.45
+Kasama|ZM|-10.20|31.18
+Kitwe|ZM|-12.81|28.22
+Livingstone|ZM|-17.86|25.86
+Luanshya|ZM|-13.13|28.40
+Lusaka|ZM|-15.41|28.28
+Mufulira|ZM|-12.55|28.26
+Ndola|ZM|-13.00|28.65
+# Africa/Malabo
+Bata|GQ|1.87|9.77
+Malabo|GQ|3.75|8.78
+# Africa/Maputo
+Beira|MZ|-19.82|34.87
+Chimoio|MZ|-19.12|33.47
+Inhambane|MZ|-23.86|35.34
+Lichinga|MZ|-13.30|35.24
+Maputo|MZ|-25.95|32.59
+Matola|MZ|-25.97|32.46
+Maxixe|MZ|-23.87|35.39
+Nacala|MZ|-14.52|40.72
+Nampula|MZ|-15.14|39.29
+Pemba|MZ|-12.98|40.53
+Quelimane|MZ|-17.88|36.89
+Tete|MZ|-16.17|33.58
+Xai-Xai|MZ|-25.04|33.64
+# Africa/Maseru
+Maseru|LS|-29.32|27.48
+# Africa/Mbabane
+Manzini|SZ|-26.50|31.39
+Mbabane|SZ|-26.32|31.13
+# Africa/Mogadishu
+Bandarbeyla|SO|9.48|50.82
+Baydhabo|SO|3.12|43.65
+Beledweyne|SO|4.74|45.20
+Berbera|SO|10.44|45.02
+Boorama|SO|9.94|43.18
+Boosaaso|SO|11.28|49.18
+Bu'aale|SO|1.08|42.58
+Burco|SO|9.52|45.54
+Buur Gaabo|SO|-1.20|41.85
+Buurhakaba|SO|2.78|44.08
+Caluula|SO|11.97|50.75
+Ceerigaabo|SO|10.58|47.33
+Dhuusa Mareeb|SO|5.74|46.51
+Eyl|SO|7.98|49.83
+Ferfer|SO|5.09|45.17
+Gaalkacyo|SO|6.77|47.43
+Garbahaarey|SO|3.33|42.23
+Garoowe|SO|8.40|48.50
+Hargeisa|SO|9.56|44.07|ሃርጌሳ
+Hudur|SO|4.18|43.87
+Jamaame|SO|0.07|42.75
+Jawhar|SO|2.77|45.52
+Kismaayo|SO|-0.36|42.52
+Laascaanood|SO|8.43|47.32
+Luuq|SO|3.80|42.55
+Marka|SO|1.78|44.85
+Mereeg|SO|3.77|47.30
+Mogadishu|SO|2.07|45.36|ሞቃዲሾ
+# Africa/Monrovia
+Monrovia|LR|6.31|-10.80
+# Africa/Nairobi
+Eldoret|KE|0.52|35.27
+Kisumu|KE|-0.09|34.75
+Kitale|KE|1.03|34.99
+Machakos|KE|-1.51|37.26
+Mandera|SO|3.94|41.86
+Mombasa|KE|-4.04|39.69
+Nairobi|KE|-1.28|36.81|ናይሮቢ
+Nakuru|KE|-0.28|36.07
+# Africa/Ndjamena
+Abéché|TD|13.84|20.83
+Bongor|TD|10.29|15.39
+Moundou|TD|8.55|16.09
+N'Djamena|TD|12.12|15.05
+Sarh|TD|9.15|18.39
+# Africa/Niamey
+Agadez|NE|17.00|7.98
+Arlit|NE|18.82|7.33
+Niamey|NE|13.52|2.11
+Tahoua|NE|14.90|5.26
+Zinder|NE|13.80|8.98
+# Africa/Nouakchott
+Nema|MR|16.62|-7.25
+Nouakchott|MR|18.09|-15.98
+# Africa/Ouagadougou
+Bobo Dioulasso|BF|11.18|-4.29
+Ouagadougou|BF|12.37|-1.53
+# Africa/Porto-Novo
+Cotonou|BJ|6.40|2.52
+Djougou|BJ|9.70|1.68
+Kandi|BJ|11.13|2.94
+Parakou|BJ|9.34|2.62
+Porto-Novo|BJ|6.48|2.62
+# Africa/Sao_Tome
+São Tomé|ST|0.33|6.73
+# Africa/Tripoli
+Ajdabiya|LY|30.77|20.22
+Al Khums|LY|32.66|14.26
+Al Marj|LY|32.50|20.83
+Az Zawiyah|LY|32.76|12.72
+Banghazi|LY|32.12|20.06
+Darnah|LY|32.76|22.64
+Gharyan|LY|32.17|13.02
+Misrata|LY|32.38|15.10
+Sabha|LY|27.03|14.43
+Surt|LY|31.21|16.59
+Tripoli|LY|32.89|13.18
+Tubruq|LY|32.08|23.96
+Zuwara|LY|32.93|12.08
+# Africa/Tunis
+Bizerte|TN|37.29|9.85
+Gabès|TN|33.90|10.10
+Gafsa|TN|34.42|8.78
+Nabeul|TN|36.46|10.73
+Qairouan|TN|35.68|10.10
+Sfax|TN|34.75|10.72
+Sousse|TN|35.83|10.63
+Tunis|TN|36.80|10.18
+Zarzis|TN|33.51|11.10
+# Africa/Windhoek
+Windhoek|NA|-22.57|17.08
+# America/Anchorage
+Anchorage|US|61.22|-149.90
+# America/Antigua
+Saint John's|AG|17.12|-61.85
+# America/Araguaina
+Palmas|BR|-10.24|-48.29
+# America/Argentina/Buenos_Aires
+Bahía Blanca|AR|-38.74|-62.27
+Buenos Aires|AR|-34.60|-58.40
+La Plata|AR|-34.91|-57.96
+Mar del Plata|AR|-38.00|-57.58
+San Nicolas|AR|-33.33|-60.24
+Tandil|AR|-37.32|-59.15
+# America/Argentina/Catamarca
+Catamarca|AR|-28.47|-65.78
+Comodoro Rivadavia|AR|-45.87|-67.50
+# America/Argentina/Cordoba
+Concordia|AR|-31.39|-58.03
+Corrientes|AR|-27.49|-58.81
+Córdoba|AR|-31.40|-64.18
+Formosa|AR|-26.17|-58.18
+Paraná|AR|-31.73|-60.53
+Resistencia|AR|-27.46|-58.99
+Rosario|AR|-32.95|-60.67
+Río Cuarto|AR|-33.13|-64.35
+Santa Fe|AR|-31.62|-60.69
+Santiago del Estero|AR|-27.78|-64.27
+# America/Argentina/Jujuy
+San Salvador de Jujuy|AR|-24.18|-65.30
+# America/Argentina/La_Rioja
+La Rioja|AR|-29.41|-66.85
+# America/Argentina/Mendoza
+Mendoza|AR|-32.88|-68.82
+San Martín|AR|-33.07|-68.49
+San Rafael|AR|-34.60|-68.33
+# America/Argentina/Salta
+Neuquén|AR|-38.95|-68.06
+Salta|AR|-24.78|-65.42
+Santa Rosa|AR|-36.62|-64.30
+# America/Argentina/San_Juan
+San Juan|AR|-31.55|-68.52
+# America/Argentina/San_Luis
+San Luis|AR|-33.30|-66.35
+# America/Argentina/Tucuman
+Tucumán|AR|-26.81|-65.22
+# America/Asuncion
+Asunción|PY|-25.29|-57.64
+Ciudad del Este|PY|-25.52|-54.62
+Encarnación|PY|-27.35|-55.87
+Pedro Juan Caballero|PY|-22.54|-55.76
+Posadas|AR|-27.36|-55.89
+San Lorenzo|PY|-25.34|-57.52
+# America/Bahia
+Alagoinhas|BR|-12.14|-38.43
+Barreiras|BR|-12.14|-45.00
+Feira de Santana|BR|-12.25|-38.97
+Ilhéus|BR|-14.78|-39.05
+Itabuna|BR|-14.79|-39.28
+Jequié|BR|-13.85|-40.08
+Porto Seguro|BR|-16.43|-39.08
+Salvador|BR|-12.97|-38.48
+Vitória da Conquista|BR|-14.85|-40.84
+# America/Barbados
+Bridgetown|BB|13.10|-59.62
+# America/Belem
+Belém|BR|-1.45|-48.48
+Castanhal|BR|-1.29|-47.93
+Macapá|BR|0.03|-51.05
+Marabá|BR|-5.35|-49.12
+# America/Belize
+Belmopan|BZ|17.25|-88.77
+# America/Boa_Vista
+Boa Vista|BR|2.82|-60.67
+# America/Bogota
+Armenia|CO|4.53|-75.68
+Barrancabermeja|CO|7.09|-73.85
+Barranquilla|CO|10.96|-74.80
+Bello|CO|6.33|-75.57
+Bogota|CO|4.60|-74.09
+Bucaramanga|CO|7.13|-73.13
+Buenaventura|CO|3.87|-77.05
+Cali|CO|3.40|-76.50
+Cartagena|CO|10.40|-75.52
+Cartago|CO|4.75|-75.91
+Ciénaga|CO|11.01|-74.25
+Cúcuta|CO|7.92|-72.52
+Duitama|CO|5.83|-73.02
+Florencia|CO|1.61|-75.62
+Girardot|CO|4.31|-74.81
+Ibagué|CO|4.44|-75.23
+Ipiales|CO|0.83|-77.65
+Magangué|CO|9.23|-74.74
+Manizales|CO|5.06|-75.52
+Medellín|CO|6.28|-75.58
+Montería|CO|8.76|-75.89
+Neiva|CO|2.93|-75.33
+Pasto|CO|1.21|-77.28
+Pereira|CO|4.81|-75.68
+Popayán|CO|2.42|-76.61
+Riohacha|CO|11.54|-72.91
+Santa Marta|CO|11.25|-74.20
+Sincelejo|CO|9.29|-75.38
+Sogamoso|CO|5.72|-72.94
+Soledad|CO|10.92|-74.77
+Tuluá|CO|4.09|-76.21
+Tunja|CO|5.55|-73.37
+Valledupar|CO|10.48|-73.25
+Villavicencio|CO|4.15|-73.63
+# America/Boise
+Boise|US|43.61|-116.23
+Caldwell|US|43.66|-116.67
+# America/Campo_Grande
+Campo Grande|BR|-20.45|-54.62
+Dourados|BR|-22.23|-54.81
+# America/Cancun
+Cancún|MX|21.17|-86.83
+Chetumal|MX|18.50|-88.30
+# America/Caracas
+Acarigua|VE|9.58|-69.20
+Anaco|VE|9.44|-64.46
+Barcelona|VE|10.13|-64.72
+Barinas|VE|8.60|-70.25
+Barquisimeto|VE|10.05|-69.30
+Cabimas|VE|10.43|-71.45
+Calabozo|VE|8.93|-67.44
+Caracas|VE|10.50|-66.92
+Carora|VE|10.19|-70.08
+Carúpano|VE|10.67|-63.23
+Ciudad Bolívar|VE|8.10|-63.60
+Ciudad Guayana|VE|8.37|-62.62
+Coro|VE|11.42|-69.68
+Cumaná|VE|10.45|-64.18
+El Tigre|VE|8.89|-64.26
+Guanare|VE|9.05|-69.75
+Los Teques|VE|10.42|-67.02
+Maiquetía|VE|10.60|-66.97
+Maracaibo|VE|10.73|-71.66
+Maracay|VE|10.25|-67.60
+Maturín|VE|9.75|-63.17
+Mérida|VE|8.40|-71.13
+Ocumare del Tuy|VE|10.12|-66.78
+Porlamar|VE|10.96|-63.85
+Puerto Cabello|VE|10.47|-68.17
+Puerto la Cruz|VE|10.17|-64.68
+Punto Fijo|VE|11.72|-70.21
+San Cristóbal|VE|7.77|-72.25
+San Fernando de Apure|VE|7.90|-67.47
+Valencia|VE|10.23|-67.98
+Valera|VE|9.32|-70.62
+# America/Chicago
+Abilene|US|32.45|-99.73
+Amarillo|US|35.23|-101.83
+Appleton|US|44.27|-88.40
+Arlington|US|32.68|-97.02
+Aurora (Illinois)|US|41.77|-88.30
+Austin|US|30.27|-97.74
+Barlett|US|35.22|-89.84
+Baton Rouge|US|30.46|-91.14
+Beaumont|US|30.09|-94.10
+Belleville|US|38.53|-90.00
+Birmingham|US|33.53|-86.82
+Bloomington (Illinois)|US|40.48|-88.99
+Brownsville|US|25.92|-97.50
+Bryan|US|30.67|-96.37
+Cedar Rapids|US|41.97|-91.66
+Chicago|US|41.83|-87.75
+Clarksville|US|36.53|-87.36
+Columbia (Missouri)|US|38.95|-92.33
+Columbia (Tennessee)|US|35.61|-87.04
+Corpus Christi|US|27.74|-97.40
+Council Bluffs|US|41.26|-95.86
+Dallas|US|32.82|-96.84
+Davenport|US|41.55|-90.59
+Denton|US|33.22|-97.13
+Des Moines|US|41.58|-93.62
+Edinburg|US|26.30|-98.16
+Elgin|US|42.04|-88.29
+Evanston|US|42.05|-87.70
+Evansville|US|37.97|-87.56
+Fargo|US|46.88|-96.79
+Fayetteville (Arkansas)|US|36.06|-94.16
+Ft.  Worth|US|32.74|-97.34
+Gary|US|41.58|-87.33
+Green Bay|US|44.53|-88.00
+Harlingen|US|26.20|-97.69
+Houston|US|29.82|-95.34
+Huntsville|US|34.72|-86.61
+Independence|US|39.09|-94.42
+Jackson|US|32.30|-90.18
+Joliet|US|41.53|-88.11
+Kansas City|US|39.11|-94.61
+Killeen|US|31.12|-97.73
+Lafayette (Louisiana)|US|30.20|-92.02
+Lakeville|US|44.65|-93.24
+Laredo|US|27.51|-99.51
+Lincoln|US|40.82|-96.68
+Little Rock|US|34.74|-92.33
+Lubbock|US|33.58|-101.88
+Madison|US|43.07|-89.40
+McAllen|US|26.20|-98.23
+Memphis|US|35.12|-90.00
+Metairie|US|29.98|-90.15
+Milwaukee|US|43.05|-87.92
+Minneapolis|US|44.98|-93.25|ሚኒያፖሊስ
+Mobile|US|30.68|-88.05
+Monroe|US|32.51|-92.12
+Montgomery|US|32.36|-86.28
+Murfreesboro|US|35.85|-86.39
+Nashville|US|36.17|-86.78
+New Orleans|US|30.00|-90.04
+Norman|US|35.23|-97.34
+Odessa|US|31.85|-102.37
+Oklahoma City|US|35.47|-97.52
+Omaha|US|41.24|-96.01
+Panama City|US|30.16|-85.66
+Pasadena (Texas)|US|29.66|-95.15
+Pensacola|US|30.42|-87.22
+Peoria|US|40.70|-89.67
+Racine|US|42.73|-87.81
+Rochester (Minnesota)|US|44.02|-92.47
+Rock Island|US|41.49|-90.53
+Rockford|US|42.27|-89.07
+San Antonio|US|29.49|-98.51
+Shreveport|US|32.50|-93.77
+Sioux Falls|US|43.55|-96.73
+Southaven|US|34.97|-90.00
+Springfield (Illinois)|US|39.82|-89.65
+Springfield (Missouri)|US|37.18|-93.32
+St.  Paul|US|44.94|-93.08
+St. Charles|US|38.78|-90.51
+St. Cloud|US|45.56|-94.16
+St. Louis|US|38.64|-90.24
+Topeka|US|39.05|-95.67
+Tulsa|US|36.12|-95.93
+Tuscaloosa|US|33.23|-87.54
+Tyler|US|32.35|-95.30
+Urbana|US|40.11|-88.20
+Waco|US|31.55|-97.15
+Waukegan|US|42.36|-87.84
+Waukesha|US|43.01|-88.23
+Wichita|US|37.72|-97.33
+Wichita Falls|US|33.91|-98.49
+# America/Chihuahua
+Chihuahua|MX|28.65|-106.09
+Delicias|MX|28.20|-105.50
+Hidalgo del Parral|MX|26.93|-105.67
+# America/Costa_Rica
+Alajuela|CR|10.02|-84.23
+Cartago|CR|9.87|-83.93
+San José|CR|9.94|-84.09
+# America/Cuiaba
+Cuiabá|BR|-15.57|-56.09
+Rondonópolis|BR|-16.47|-54.64
+Várzea Grande|BR|-15.65|-56.14
+# America/Curacao
+Willemstad|CW|12.20|-69.02
+# America/Denver
+Albuquerque|US|35.10|-106.64
+Aurora (Colorado)|US|39.70|-104.81
+Billings|US|45.79|-108.54
+Boulder|US|40.04|-105.25
+Ciudad Juárez|MX|31.69|-106.49
+Colorado Springs|US|38.86|-104.79
+Denver|US|39.74|-104.99
+El Paso|US|31.78|-106.51
+Fort Collins|US|40.56|-105.06
+Grand Junction|US|39.09|-108.55
+Greeley|US|40.42|-104.74
+Las Cruces|US|32.31|-106.78
+Ogden|US|41.23|-111.97
+Provo|US|40.25|-111.64
+Pueblo|US|38.28|-104.63
+Salt Lake City|US|40.78|-111.93
+# America/Detroit
+Ann Arbor|US|42.30|-83.72
+Detroit|US|42.33|-83.08
+Flint|US|43.01|-83.69
+Grand Rapids|US|42.96|-85.67
+Kalamazoo|US|42.29|-85.59
+Lansing|US|42.73|-84.55
+Muskegon|US|43.23|-86.25
+Saginaw|US|43.42|-83.95
+Windsor|CA|42.32|-83.04
+# America/Dominica
+Roseau|DM|15.30|-61.39
+# America/Edmonton
+Calgary|CA|51.08|-114.08
+Edmonton|CA|53.55|-113.50
+# America/El_Salvador
+Nueva San Salvador|SV|13.67|-89.29
+San Miguel|SV|13.48|-88.18
+San Salvador|SV|13.71|-89.20
+Santa Ana|SV|13.99|-89.56
+Sonsonate|SV|13.72|-89.73
+# America/Fortaleza
+Campina Grande|BR|-7.23|-35.88
+Caxias|BR|-4.83|-43.35
+Crato|BR|-7.23|-39.42
+Fortaleza|BR|-3.75|-38.58
+Imperatriz|BR|-5.52|-47.49
+João Pessoa|BR|-7.10|-34.88
+Juazeiro do Norte|BR|-7.21|-39.32
+Mossoró|BR|-5.19|-37.34
+Natal|BR|-5.78|-35.24
+Parnaíba|BR|-2.91|-41.77
+Sobral|BR|-3.69|-40.35
+São Luís|BR|-2.51|-44.27
+Teresina|BR|-5.09|-42.78
+Timon|BR|-5.11|-42.84
+# America/Grenada
+Saint George's|GD|12.05|-61.74
+# America/Guadeloupe
+Pointe-à-Pitre|GP|16.24|-61.53
+# America/Guatemala
+El Progreso|GT|14.85|-90.02
+Escuintla|GT|14.30|-90.78
+Guatemala City|GT|14.62|-90.53
+Quetzaltenango|GT|14.83|-91.52
+San Luis|GT|16.20|-89.44
+# America/Guayaquil
+Ambato|EC|-1.27|-78.62
+Cuenca|EC|-2.90|-79.00
+Esmeraldas|EC|0.93|-79.67
+Guayaquil|EC|-2.22|-79.92
+Ibarra|EC|0.36|-78.13
+Loja|EC|-3.99|-79.21
+Machala|EC|-3.26|-79.96
+Manta|EC|-0.98|-80.73
+Milagro|EC|-2.18|-79.60
+Portoviejo|EC|-1.06|-80.46
+Quito|EC|-0.21|-78.50
+Riobamba|EC|-1.67|-78.65
+Sangolquí|EC|-0.31|-78.46
+# America/Guyana
+Georgetown|GY|6.80|-58.17
+# America/Halifax
+Halifax|CA|44.65|-63.60
+# America/Havana
+Bayamo|CU|20.38|-76.64
+Camagüey|CU|21.38|-77.92
+Ciego de Ávila|CU|21.84|-78.76
+Cienfuegos|CU|22.14|-80.44
+Guantánamo|CU|20.15|-75.21
+Havana|CU|23.13|-82.37
+Holguín|CU|20.89|-76.26
+Las Tunas|CU|20.96|-76.95
+Manzanillo|CU|20.34|-77.12
+Matanzas|CU|23.04|-81.58
+Palma Soriano|CU|20.22|-76.00
+Pinar del Rio|CU|22.42|-83.70
+Sancti Spíritus|CU|21.93|-79.44
+Santa Clara|CU|22.40|-79.97
+Santiago de Cuba|CU|20.03|-75.82
+# America/Hermosillo
+Ciudad Obregon|MX|27.47|-109.92
+Guaymas|MX|27.93|-110.89
+Hermosillo|MX|29.10|-110.95
+Navajoa|MX|27.08|-109.45
+Nogales|MX|31.30|-110.94
+# America/Indiana/Indianapolis
+Bloomington (Indiana)|US|39.17|-86.53
+Elkhart|US|41.68|-85.97
+Fort Wayne|US|41.08|-85.13
+Indianapolis|US|39.75|-86.17
+Lafayette (Indiana)|US|40.42|-86.88
+South Bend|US|41.68|-86.25
+# America/Jamaica
+Kingston|JM|17.98|-76.77
+May Pen|JM|17.97|-77.23
+Montego Bay|JM|18.47|-77.92
+Spanish Town|JM|17.98|-76.95
+# America/Kentucky/Louisville
+Louisville|US|38.23|-85.75
+New Albany|US|38.31|-85.82
+# America/La_Paz
+Cochabamba|BO|-17.41|-66.17
+La Paz|BO|-16.50|-68.15
+Oruro|BO|-17.98|-67.13
+Potosí|BO|-19.57|-65.75
+Quillacollo|BO|-17.40|-66.28
+Santa Ana|BO|-13.76|-65.58
+Santa Cruz|BO|-17.75|-63.23
+Sucre|BO|-19.04|-65.26
+Tarija|BO|-21.52|-64.75
+# America/Lima
+Arequipa|PE|-16.42|-71.53
+Ayacucho|PE|-13.18|-74.22
+Cajamarca|PE|-7.15|-78.53
+Callao|PE|-12.07|-77.13
+Cerro de Pasco|PE|-10.69|-76.27
+Chiclayo|PE|-6.76|-79.84
+Chimbote|PE|-9.07|-78.57
+Chincha Alta|PE|-13.42|-76.14
+Cusco|PE|-13.53|-71.97
+Huancayo|PE|-12.08|-75.20
+Huánuco|PE|-9.92|-76.24
+Ica|PE|-14.07|-75.73
+Iquitos|PE|-3.75|-73.25
+Juliaca|PE|-15.50|-70.14
+Lima|PE|-12.05|-77.05
+Piura|PE|-5.21|-80.63
+Pucallpa|PE|-8.37|-74.53
+Puno|PE|-15.83|-70.03
+Sullana|PE|-4.89|-80.68
+Tacna|PE|-18.00|-70.25
+Trujillo|PE|-8.12|-79.02
+Tumbes|PE|-3.57|-80.46
+# America/Los_Angeles
+Bakersfield|US|35.37|-119.02
+Berkeley|US|37.87|-122.27
+Bremerton|US|47.57|-122.64
+Eugene|US|44.05|-123.10
+Everett|US|47.96|-122.20
+Fresno|US|36.75|-119.77
+Irvine|US|33.68|-117.83
+Kennewick|US|46.21|-119.14
+Lancaster (California)|US|34.70|-118.14
+Las Vegas|US|36.21|-115.22
+Long Beach|US|33.79|-118.16
+Los Angeles|US|33.99|-118.18
+Medford|US|42.33|-122.87
+Mexicali|MX|32.65|-115.48
+Modesto|US|37.66|-120.99
+Monterey|US|36.60|-121.89
+National City|US|32.67|-117.10
+Oakland|US|37.77|-122.22
+Oceanside|US|33.22|-117.33
+Olympia|US|47.04|-122.90
+Palm Springs|US|33.78|-116.53
+Pasadena (California)|US|34.16|-118.14
+Portland (Oregon)|US|45.52|-122.68
+Reno|US|39.53|-119.82
+Riverside|US|33.94|-117.40
+Sacramento|US|38.58|-121.47
+Salem (Oregon)|US|44.93|-123.02
+Salinas|US|36.68|-121.64
+San Bernardino|US|34.12|-117.30
+San Diego|US|32.82|-117.18
+San Francisco|US|37.77|-122.42
+San Jose|US|37.30|-121.85
+San Mateo|US|37.56|-122.31
+Santa Barbara|US|34.43|-119.72
+Santa Cruz|US|36.97|-122.03
+Santa Maria|US|34.94|-120.44
+Santa Rosa|US|38.45|-122.70
+Seattle|US|47.57|-122.34
+Spokane|US|47.67|-117.42
+Stockton|US|37.96|-121.29
+Tacoma|US|47.21|-122.52
+Vallejo|US|38.11|-122.26
+Vancouver|US|45.63|-122.64
+Visalia|US|36.33|-119.32
+Yuba City|US|39.14|-121.62
+# America/Maceio
+Aracaju|BR|-10.90|-37.12
+Arapiraca|BR|-9.75|-36.67
+Maceió|BR|-9.62|-35.73
+Rio Largo|BR|-9.48|-35.84
+# America/Managua
+Chinandega|NI|12.63|-87.13
+Estelí|NI|13.09|-86.36
+Granada|NI|11.93|-85.95
+León|NI|12.44|-86.88
+Managua|NI|12.15|-86.27
+Masaya|NI|11.97|-86.09
+Matagalpa|NI|12.92|-85.92
+# America/Manaus
+Manaus|BR|-3.10|-60.00
+# America/Martinique
+Fort-de-France|MQ|14.61|-61.08
+# America/Matamoros
+Matamoros|MX|25.88|-97.50
+Nuevo Laredo|MX|27.50|-99.55
+Piedras Negras|MX|28.71|-100.53
+Reynosa|MX|26.08|-98.30
+# America/Mazatlan
+Culiacán|MX|24.83|-107.38
+La Paz|MX|24.14|-110.32
+Los Mochis|MX|25.79|-109.00
+Mazatlán|MX|23.22|-106.42
+Tepic|MX|21.51|-104.88
+# America/Merida
+Campeche|MX|19.83|-90.50
+Ciudad del Carmen|MX|18.65|-91.82
+Mérida|MX|20.97|-89.62
+San Cristobal de Las Casas|MX|16.75|-92.63
+Tapachula|MX|14.90|-92.27
+Tuxtla Gutiérrez|MX|16.75|-93.15
+Villahermosa|MX|18.00|-92.90
+# America/Mexico_City
+Acapulco|MX|16.85|-99.92
+Aguascalientes|MX|21.88|-102.29
+Celaya|MX|20.53|-100.80
+Chilpancingo|MX|17.55|-99.50
+Ciudad Valles|MX|21.98|-99.02
+Coatzacoalcos|MX|18.12|-94.42
+Colima|MX|19.23|-103.72
+Cuernavaca|MX|18.92|-99.24
+Córdoba|MX|18.92|-96.92
+Escuintla|MX|15.33|-92.63
+Fresnillo|MX|23.17|-102.86
+Guadalajara|MX|20.67|-103.33
+Guanajuato|MX|21.02|-101.28
+Iguala|MX|18.37|-99.54
+Irapuato|MX|20.67|-101.50
+León|MX|21.15|-101.70
+Lázaro Cárdenas|MX|17.96|-102.20
+Manzanillo|MX|19.05|-104.32
+Mexico City|MX|19.44|-99.13
+Minatitlán|MX|17.98|-94.53
+Morelia|MX|19.73|-101.19
+Nezahualcoyotl|MX|19.41|-99.03
+Oaxaca|MX|17.08|-96.67
+Orizaba|MX|18.85|-97.13
+Pachuca|MX|20.17|-98.73
+Poza Rica de Hidalgo|MX|20.55|-97.47
+Puebla|MX|19.05|-98.20
+Puerto Vallarta|MX|20.68|-105.24
+Querétaro|MX|20.63|-100.38
+Salamanca|MX|20.57|-101.20
+San Juan del Río|MX|20.38|-100.00
+Tehuacan|MX|18.45|-97.38
+Teziutlán|MX|19.82|-97.36
+Tlaxcala|MX|19.32|-98.23
+Toluca|MX|19.33|-99.67
+Tuxpam|MX|20.96|-97.41
+Uruapan|MX|19.42|-102.07
+Veracruz|MX|19.18|-96.16
+Xalapa|MX|19.53|-96.92
+Zacatecas|MX|22.77|-102.58
+Zamora|MX|19.98|-102.28
+Zumpango|MX|19.81|-99.11
+# America/Monterrey
+Ciudad Madero|MX|22.32|-97.84
+Ciudad Victoria|MX|23.72|-99.13
+Durango|MX|24.03|-104.67
+Gómez Palacio|MX|25.57|-103.50
+Monclova|MX|26.90|-101.42
+Monterrey|MX|25.67|-100.33
+Saltillo|MX|25.42|-101.01
+San Luis Potosí|MX|22.17|-101.00
+Tampico|MX|22.30|-97.87
+Torreón|MX|25.57|-103.42
+# America/Montevideo
+Montevideo|UY|-34.86|-56.17
+Punta del Este|UY|-34.97|-54.95
+Rivera|UY|-30.90|-55.56
+Salto|UY|-31.39|-57.97
+# America/Nassau
+Nassau|BS|25.08|-77.35
+# America/New_York
+Akron|US|41.07|-81.52
+Albany|US|42.67|-73.82
+Alexandria|US|38.82|-77.10
+Allentown|US|40.60|-75.50
+Asheville|US|35.60|-82.55
+Athens|US|33.96|-83.38
+Atlanta|US|33.83|-84.40
+Augusta|US|33.46|-81.98
+Baltimore|US|39.30|-76.62
+Beaver Falls|US|40.75|-80.32
+Binghamton|US|42.10|-75.92
+Boston|US|42.33|-71.07
+Bridgeport|US|41.18|-73.20
+Buffalo|US|42.88|-78.88
+Canton|US|40.80|-81.38
+Cape Coral|US|26.60|-81.98
+Charleston (South Carolina)|US|32.79|-79.99
+Charleston (West Virginia)|US|38.35|-81.63
+Charlotte|US|35.21|-80.83
+Chattanooga|US|35.07|-85.25
+Cincinnati|US|39.16|-84.46
+Cleveland|US|41.47|-81.70
+Columbia (South Carolina)|US|34.04|-80.90
+Columbus (Georgia)|US|32.47|-84.98
+Columbus (Ohio)|US|39.98|-82.99
+Coral Gables|US|25.72|-80.29
+Coral Springs|US|26.27|-80.27
+Covington|US|39.08|-84.51
+Dayton|US|39.75|-84.20
+Daytona Beach|US|29.21|-81.02
+Durham|US|36.00|-78.92
+Erie|US|42.13|-80.08
+Fayetteville (North Carolina)|US|35.06|-78.88
+Fort Lauderdale|US|26.14|-80.14
+Fort Pierce|US|27.45|-80.33
+Fredericksburg|US|38.30|-77.46
+Ft. Myers|US|26.64|-81.86
+Gainesville|US|29.65|-82.33
+Greensboro|US|36.07|-79.80
+Greenville|US|34.85|-82.39
+Hampton|US|37.03|-76.35
+Harrisburg|US|40.27|-76.88
+Hartford|US|41.77|-72.68
+Jacksonville|US|30.33|-81.67
+Kissimmee|US|28.29|-81.41
+Knoxville|US|35.97|-83.92
+Lancaster (Pennsylvania)|US|40.04|-76.31
+Lexington|US|38.05|-84.50
+Lowell|US|42.63|-71.32
+Lynchburg|US|37.41|-79.14
+Macon|US|32.85|-83.63
+Manchester|US|43.00|-71.46
+Melbourne|US|28.08|-80.61
+Miami|US|25.79|-80.23
+Miami Beach|US|25.81|-80.13
+Naples|US|26.14|-81.79
+New Bedford|US|41.66|-70.94
+New Haven|US|41.33|-72.90
+New York|US|40.75|-73.98|ኒው ዮርክ
+Newark|US|40.70|-74.17
+Niagara Falls|US|43.09|-79.04
+Norfolk|US|36.85|-76.28
+Ocala|US|29.19|-82.14
+Orlando|US|28.51|-81.38
+Paterson|US|40.92|-74.17
+Petersburg|US|37.23|-77.40
+Philadelphia|US|40.00|-75.17
+Pittsburgh|US|40.43|-80.00
+Portland (Maine)|US|43.67|-70.25
+Poughkeepsie|US|41.70|-73.92
+Providence|US|41.82|-71.42
+Raleigh|US|35.82|-78.64
+Richmond|US|37.55|-77.45
+Roanoke|US|37.27|-79.94
+Rochester (New York)|US|43.17|-77.62
+Salem (Massachusetts)|US|42.52|-70.88
+Sanford|US|28.79|-81.28
+Sarasota|US|27.34|-82.53
+Savannah|US|32.02|-81.11
+Schenectady|US|42.81|-73.94
+Scranton|US|41.41|-75.66
+Spartanburg|US|34.95|-81.93
+Spring Hill|US|28.48|-82.55
+Springfield (Massachusetts)|US|42.12|-72.58
+St. Petersburg|US|27.77|-82.68
+Stamford|US|41.05|-73.54
+Syracuse|US|43.05|-76.15
+Tallahassee|US|30.45|-84.28
+Tampa|US|27.95|-82.46
+Toledo|US|41.67|-83.58
+Trenton|US|40.22|-74.74
+Utica|US|43.10|-75.23
+Virginia Beach|US|36.86|-75.98
+Washington,  D.C.|US|38.90|-77.01
+Waterbury|US|41.55|-73.05
+West Palm Beach|US|26.75|-80.12
+Wilkes-Barre|US|41.25|-75.88
+Wilmington (Delaware)|US|39.75|-75.55
+Wilmington (North Carolina)|US|34.23|-77.95
+Winston-Salem|US|36.11|-80.26
+Winter Haven|US|28.02|-81.73
+Worcester|US|42.27|-71.80
+York|US|39.96|-76.73
+Youngstown|US|41.10|-80.65
+# America/Panama
+Colón|PA|9.37|-79.87
+David|PA|8.43|-82.43
+Panama City|PA|8.97|-79.53
+# America/Paramaribo
+Paramaribo|SR|5.84|-55.17
+# America/Phoenix
+Glendale|US|33.58|-112.20
+Mesa|US|33.42|-111.74
+Phoenix|US|33.54|-112.07
+Tucson|US|32.21|-110.89
+# America/Port-au-Prince
+Cap-Haïtien|HT|19.76|-72.21
+Gonaïves|HT|19.45|-72.68
+Les Cayes|HT|18.20|-73.75
+Port-au-Prince|HT|18.54|-72.34
+# America/Port_of_Spain
+Port-of-Spain|TT|10.65|-61.52
+San Fernando|TT|10.28|-61.46
+# America/Porto_Velho
+Porto Velho|BR|-8.75|-63.90
+# America/Puerto_Rico
+Mayagüez|PR|18.20|-67.14
+Ponce|PR|18.00|-66.62
+San Juan|PR|18.44|-66.13
+# America/Punta_Arenas
+Punta Arenas|CL|-53.16|-70.94
+# America/Recife
+Cabo de Santo Agostinho|BR|-8.29|-35.03
+Carpina|BR|-7.84|-35.26
+Caruaru|BR|-8.28|-35.98
+Garanhuns|BR|-8.89|-36.50
+Jaboatao|BR|-8.11|-35.02
+Olinda|BR|-8.00|-34.85
+Petrolina|BR|-9.38|-40.51
+Recife|BR|-8.07|-34.92
+# America/Regina
+Regina|CA|50.45|-104.62
+Saskatoon|CA|52.17|-106.67
+# America/Rio_Branco
+Rio Branco|BR|-9.97|-67.80
+# America/Santarem
+Santarém|BR|-2.43|-54.70
+# America/Santiago
+Antofagasta|CL|-23.65|-70.40
+Arica|CL|-18.50|-70.29
+Calama|CL|-22.45|-68.92
+Chillán|CL|-36.60|-72.11
+Concepción|CL|-36.83|-73.05
+Copiapó|CL|-27.36|-70.34
+Coquimbo|CL|-29.95|-71.34
+Curicó|CL|-34.98|-71.24
+Iquique|CL|-20.25|-70.13
+La Serena|CL|-29.90|-71.25
+Los Angeles|CL|-37.46|-72.36
+Osorno|CL|-40.57|-73.16
+Puerto Montt|CL|-41.47|-72.93
+Rancagua|CL|-34.17|-70.74
+San Antonio|CL|-33.60|-71.61
+San Bernardo|CL|-33.60|-70.70
+Santiago|CL|-33.45|-70.67
+Talca|CL|-35.46|-71.67
+Talcahuano|CL|-36.72|-73.12
+Temuco|CL|-38.73|-72.58
+Valdivia|CL|-39.80|-73.25
+Valparaíso|CL|-33.05|-71.62
+Viña del Mar|CL|-33.03|-71.54
+# America/Santo_Domingo
+Higuey|DO|18.62|-68.71
+La Romana|DO|18.42|-68.97
+La Vega|DO|19.22|-70.52
+Puerto Plata|DO|19.79|-70.69
+San Cristóbal|DO|18.42|-70.11
+San Francisco de Macorís|DO|19.30|-70.25
+San Pedro de Macorís|DO|18.45|-69.30
+Santiago|DO|19.50|-70.67
+Santo Domingo|DO|18.47|-69.90
+# America/Sao_Paulo
+Americana|BR|-22.75|-47.33
+Anápolis|BR|-16.32|-48.96
+Apucarana|BR|-23.55|-51.47
+Araçatuba|BR|-21.21|-50.45
+Bagé|BR|-31.32|-54.10
+Barbacena|BR|-21.22|-43.77
+Barra Mansa|BR|-22.56|-44.17
+Barretos|BR|-20.55|-48.58
+Bauru|BR|-22.33|-49.08
+Belo Horizonte|BR|-19.91|-43.92
+Blumenau|BR|-26.92|-49.09
+Botucatu|BR|-22.88|-48.45
+Bragança Paulista|BR|-22.95|-46.55
+Brasília|BR|-15.78|-47.92
+Cabo Frio|BR|-22.89|-42.04
+Cachoeiro de Itapemirim|BR|-20.85|-41.13
+Campinas|BR|-22.90|-47.10
+Campos|BR|-21.75|-41.32
+Canoas|BR|-29.92|-51.18
+Cascavel|BR|-24.96|-53.46
+Catanduva|BR|-21.14|-48.98
+Caxias do Sul|BR|-29.18|-51.17
+Conselheiro Lafaiete|BR|-20.67|-43.79
+Criciúma|BR|-28.68|-49.39
+Curitiba|BR|-25.42|-49.32
+Divinópolis|BR|-20.15|-44.90
+Duque de Caxias|BR|-22.77|-43.31
+Florianópolis|BR|-27.58|-48.52
+Foz do Iguaçu|BR|-25.52|-54.53
+Franca|BR|-20.53|-47.39
+Goiânia|BR|-16.72|-49.30
+Governador Valadares|BR|-18.87|-41.97
+Guarapuava|BR|-25.38|-51.48
+Guaratinguetá|BR|-22.82|-45.19
+Ipatinga|BR|-19.48|-42.52
+Itajaí|BR|-26.90|-48.68
+Itapetininga|BR|-23.59|-48.04
+Itu|BR|-23.26|-47.30
+Jaraguá do Sul|BR|-26.48|-49.10
+Jaú|BR|-22.29|-48.57
+Joinville|BR|-26.32|-48.84
+Juiz de Fora|BR|-21.77|-43.37
+Jundiaí|BR|-23.20|-46.88
+Lajes|BR|-27.81|-50.31
+Limeira|BR|-22.55|-47.40
+Linhares|BR|-19.39|-40.05
+Londrina|BR|-23.30|-51.18
+Macaé|BR|-22.38|-41.79
+Maringá|BR|-23.41|-51.93
+Marília|BR|-22.21|-49.95
+Montes Claros|BR|-16.72|-43.86
+Niterói|BR|-22.90|-43.10
+Nova Friburgo|BR|-22.26|-42.54
+Nova Iguaçu|BR|-22.74|-43.47
+Novo Hamburgo|BR|-29.71|-51.14
+Paranaguá|BR|-25.53|-48.53
+Passo Fundo|BR|-28.25|-52.42
+Pelotas|BR|-31.75|-52.33
+Petrópolis|BR|-22.51|-43.20
+Pindamonhangaba|BR|-22.92|-45.47
+Piracicaba|BR|-22.71|-47.64
+Ponta Grossa|BR|-25.09|-50.16
+Porto Alegre|BR|-30.05|-51.20
+Pouso Alegre|BR|-22.22|-45.94
+Poços de Caldas|BR|-21.78|-46.57
+Presidente Prudente|BR|-22.12|-51.39
+Ribeirão Preto|BR|-21.17|-47.83
+Rio Claro|BR|-22.41|-47.56
+Rio Grande|BR|-32.05|-52.12
+Rio de Janeiro|BR|-22.92|-43.23
+Santa Cruz do Sul|BR|-29.71|-52.44
+Santa Maria|BR|-29.68|-53.80
+Santo André|BR|-23.65|-46.53
+Santos|BR|-23.95|-46.33
+Sete Lagoas|BR|-19.45|-44.25
+Sorocaba|BR|-23.49|-47.47
+São Carlos|BR|-22.02|-47.89
+São José do Rio Preto|BR|-20.80|-49.39
+São José dos Campos|BR|-23.20|-45.88
+São José dos Pinhais|BR|-25.57|-49.18
+São Paulo|BR|-23.56|-46.63
+Taubaté|BR|-23.02|-45.56
+Teófilo Otoni|BR|-17.87|-41.50
+Uberaba|BR|-19.78|-47.95
+Uberlândia|BR|-18.90|-48.28
+Uruguaiana|BR|-29.77|-57.09
+Vila Velha|BR|-20.37|-40.32
+Vitória|BR|-20.32|-40.37
+Volta Redonda|BR|-22.52|-44.09
+Xapeco|BR|-27.10|-52.64
+# America/St_Johns
+St. John's|CA|47.58|-52.68
+# America/St_Kitts
+Basseterre|KN|17.30|-62.72
+# America/St_Lucia
+Castries|LC|14.00|-61.00
+# America/St_Vincent
+Kingstown|VC|13.15|-61.21
+# America/Tegucigalpa
+La Ceiba|HN|15.76|-86.80
+San Pedro Sula|HN|15.50|-88.03
+Tegucigalpa|HN|14.10|-87.22
+# America/Tijuana
+Ensenada|MX|31.87|-116.62
+Tijuana|MX|32.50|-117.08
+# America/Toronto
+Barrie|CA|44.38|-79.70
+Hamilton|CA|43.25|-79.83
+Kingston|CA|44.23|-76.48
+Kitchener|CA|43.45|-80.50
+London|CA|42.97|-81.25
+Montréal|CA|45.50|-73.59
+Oshawa|CA|43.88|-78.85
+Ottawa|CA|45.42|-75.70
+Québec|CA|46.84|-71.25
+Sarnia|CA|42.97|-82.40
+Sherbrooke|CA|45.40|-71.90
+Sudbury|CA|46.50|-80.97
+Toronto|CA|43.70|-79.42|ቶሮንቶ
+Trois-Rivières|CA|46.35|-72.55
+# America/Vancouver
+Abbotsford|CA|49.05|-122.30
+Kelowna|CA|49.90|-119.48
+Vancouver|CA|49.28|-123.12
+Victoria|CA|48.43|-123.35
+# America/Winnipeg
+Winnipeg|CA|49.88|-97.17
+# Asia/Aden
+Aden|YE|12.78|45.01
+Al Hudaydah|YE|14.80|42.95
+Al Mukalla|YE|14.54|49.13
+Dhamar|YE|14.56|44.39
+Hajjah|YE|15.69|43.60
+Ibb|YE|13.98|44.17
+Sadah|YE|16.94|43.85
+Sanaa|YE|15.36|44.20|ሰንዓ
+Taizz|YE|13.61|44.04
+Zabid|YE|14.20|43.32
+# Asia/Almaty
+Almaty|KZ|43.33|76.91
+Ekibastuz|KZ|51.73|75.32
+Kokshetau|KZ|53.30|69.42
+Nur-Sultan|KZ|51.18|71.43
+Oskemen|KZ|49.99|82.61
+Pavlodar|KZ|52.30|76.95
+Petropavlovsk|KZ|54.88|69.22
+Qaraghandy|KZ|49.88|73.12
+Semey|KZ|50.43|80.28
+Shymkent|KZ|42.32|69.60
+Taraz|KZ|42.90|71.36
+Temirtau|KZ|50.07|72.96
+Zhezqazghan|KZ|47.78|67.77
+# Asia/Amman
+Amman|JO|31.95|35.93|አማን
+As Salt|JO|32.04|35.73
+Az Zarqa|JO|32.07|36.10
+Irbid|JO|32.55|35.85
+# Asia/Aqtau
+Mangyshlak|KZ|43.69|51.14
+# Asia/Aqtobe
+Aqtobe|KZ|50.28|57.17
+# Asia/Ashgabat
+Ashgabat|TM|37.95|58.38
+Balkanabat|TM|39.51|54.36
+Dasoguz|TM|41.84|59.96
+Mary|TM|37.60|61.83
+Türkmenabat|TM|39.11|63.58
+# Asia/Atyrau
+Atyrau|KZ|47.11|51.92
+# Asia/Baghdad
+Ad Diwaniyah|IQ|31.99|44.92
+Al Amarah|IQ|31.84|47.15
+Al Fallujah|IQ|33.35|43.78
+Al Hillah|IQ|32.47|44.42
+Al Kut|IQ|32.49|45.83
+An Nasiriyah|IQ|31.04|46.27
+Ar Ramadi|IQ|33.42|43.30
+As Samawah|IQ|31.31|45.28
+As Sulaymaniyah|IQ|35.56|45.43
+Ash Shatrah|IQ|31.42|46.18
+Az Aubayr|IQ|30.39|47.71
+Baghdad|IQ|33.34|44.39|ባግዳድ
+Baqubah|IQ|33.75|44.66
+Basra|IQ|30.52|47.81
+Duhok|IQ|36.87|43.00
+Irbil|IQ|36.18|44.01
+Karbala|IQ|32.61|44.02
+Kirkuk|IQ|35.47|44.39
+Mosul|IQ|36.35|43.14
+Najaf|IQ|32.00|44.34
+Samarra|IQ|34.19|43.88
+Zakho|IQ|37.14|42.69
+# Asia/Bahrain
+Manama|BH|26.24|50.58|ማናማ
+# Asia/Baku
+Baku|AZ|40.40|49.86
+Ganca|AZ|40.68|46.35
+Sumqayt|AZ|40.58|49.63
+# Asia/Bangkok
+Ayutthaya|TH|14.36|100.57
+Bangkok|TH|13.75|100.51
+Chiang Mai|TH|18.80|98.98
+Chiang Rai|TH|19.91|99.83
+Chon Buri|TH|13.40|101.00
+Dong Hoi|VN|17.48|106.60
+Ha Tinh|VN|18.33|105.90
+Haiphong|VN|20.83|106.68
+Hanoi|VN|21.04|105.85
+Hat Yai|TH|7.00|100.47
+Hoa Binh|VN|20.81|105.34
+Hong Gai|VN|20.96|107.10
+Hue|VN|16.47|107.58
+Khon Kaen|TH|16.42|102.83
+Lampang|TH|18.29|99.48
+Lang Son|VN|21.85|106.76
+Nakhon Pathom|TH|13.82|100.06
+Nakhon Ratchasima|TH|15.00|102.10
+Nakhon Sawan|TH|15.70|100.07
+Nakhon Si Thammarat|TH|8.40|99.97
+Nam Dinh|VN|20.42|106.20
+Ninh Bình|VN|20.25|105.98
+Nong Khai|TH|17.87|102.75
+Nonthaburi|TH|13.83|100.48
+Pathum Thani|TH|14.02|100.53
+Pattani|TH|6.86|101.25
+Phitsanulok|TH|16.83|100.27
+Phuket|TH|7.88|98.38
+Ratchaburi|TH|13.54|99.82
+Samut Prakan|TH|13.61|100.61
+Si Racha|TH|13.16|100.93
+Son Tay|VN|21.14|105.51
+Surat Thani|TH|9.15|99.34
+Thanh Hóa|VN|19.82|105.80
+Thái Bình|VN|20.45|106.33
+Thái Nguyên|VN|21.60|105.83
+Trang|TH|7.56|99.61
+Ubon Ratchathani|TH|15.25|104.83
+Udon Thani|TH|17.40|102.79
+Viet Tri|VN|21.33|105.43
+Vinh|VN|18.70|105.68
+Yala|TH|6.55|101.29
+# Asia/Barnaul
+Barnaul|RU|53.35|83.75
+Biysk|RU|52.53|85.18
+Rubtsovsk|RU|51.52|81.21
+# Asia/Beirut
+Beirut|LB|33.87|35.51|ቤይሩት
+Saida|LB|33.56|35.37
+Tarabulus|LB|34.42|35.87
+# Asia/Bishkek
+Bishkek|KG|42.88|74.58
+Jalal Abad|KG|40.94|73.00
+Osh|KG|40.54|72.79
+Tokmak|KG|42.83|75.28
+# Asia/Brunei
+Bandar Seri Begawan|BN|4.88|114.93
+# Asia/Chita
+Chita|RU|52.06|113.47
+# Asia/Colombo
+Anuradhapura|LK|8.35|80.38
+Batticaloa|LK|7.72|81.70
+Colombo|LK|6.93|79.86
+Jaffna|LK|9.68|80.01
+Kandy|LK|7.28|80.67
+Kilinochchi|LK|9.40|80.40
+Moratuwa|LK|6.78|79.88
+Sri Jayawardenepura Kotte|LK|6.90|79.95
+Trincomalee|LK|8.57|81.23
+# Asia/Damascus
+Al Hasakah|SY|36.48|40.75
+Al Qamishli|SY|37.03|41.23
+Aleppo|SY|36.23|37.17
+Ar Raqqah|SY|35.93|39.02
+Damascus|SY|33.50|36.30
+Dar'a|SY|32.62|36.11
+Dayr az Zawr|SY|35.33|40.13
+Douma|SY|33.58|36.40
+Hamah|SY|35.15|36.73
+Homs|SY|34.73|36.72
+Idlib|SY|35.93|36.63
+Latakia|SY|35.54|35.78
+Manbij|SY|36.53|37.96
+Tartus|SY|34.88|35.89
+# Asia/Dhaka
+Barishal|BD|22.70|90.37
+Chattogram|BD|22.33|91.80
+Comilla|BD|23.47|91.17
+Dhaka|BD|23.73|90.41
+Jamalpur|BD|24.90|89.95
+Jashore|BD|23.17|89.20
+Khulna|BD|22.84|89.56
+Mymensingh|BD|24.75|90.38
+Narayanganj|BD|23.62|90.50
+Nawabganj|BD|24.58|88.35
+Pabna|BD|24.00|89.25
+Rajshahi|BD|24.38|88.60
+Rangpur|BD|25.75|89.28
+Saidpur|BD|25.80|89.00
+Sylhet|BD|24.90|91.87
+Tangail|BD|24.25|89.92
+# Asia/Dili
+Dili|TL|-8.56|125.58
+# Asia/Dubai
+Abu Dhabi|AE|24.47|54.37|አቡ ዳቢ
+Al Ayn|AE|24.23|55.74
+Dubai|AE|25.23|55.28|ዱባይ
+Ras al Khaymah|AE|25.79|55.94
+Sharjah|AE|25.37|55.41
+# Asia/Dushanbe
+Dushanbe|TJ|38.56|68.77
+Khujand|TJ|40.29|69.62
+Konibodom|TJ|40.29|70.43
+Kulob|TJ|37.92|69.78
+Qurghonteppa|TJ|37.84|68.77
+Uroteppa|TJ|39.92|69.00
+# Asia/Gaza
+Gaza City|PS|31.53|34.45
+# Asia/Hebron
+Al Khalil|PS|31.54|35.10
+Nablus|PS|32.22|35.25
+# Asia/Ho_Chi_Minh
+Bac Lieu|VN|9.28|105.72
+Biên Hòa|VN|10.97|106.83
+Buon Me Thuot|VN|12.67|108.05
+Cam Pha|VN|21.04|107.32
+Cam Ranh|VN|11.90|109.22
+Can Tho|VN|10.05|105.77
+Cao Lãnh|VN|10.47|105.64
+Cà Mau|VN|9.18|105.15
+Da Lat|VN|11.93|108.42
+Da Nang|VN|16.06|108.25
+Ho Chi Minh City|VN|10.78|106.69
+Kon Tum|VN|14.38|107.98
+Long Xuyen|VN|10.38|105.42
+My Tho|VN|10.35|106.35
+Nha Trang|VN|12.25|109.17
+Phan Rang|VN|11.57|108.98
+Phan Thiet|VN|10.93|108.10
+Play Ku|VN|13.98|108.00
+Quang Ngai|VN|15.15|108.83
+Qui Nhon|VN|13.78|109.18
+Rach Gia|VN|10.02|105.09
+Soc Trang|VN|9.60|105.98
+Tan An|VN|10.53|106.42
+Thu Dau Mot|VN|10.97|106.65
+Tra Vinh|VN|9.93|106.33
+Tây Ninh|VN|11.32|106.15
+Vinh Long|VN|10.26|105.96
+Vung Tau|VN|10.36|107.08
+# Asia/Hong_Kong
+Hong Kong|HK|22.31|114.18
+# Asia/Irkutsk
+Angarsk|RU|52.56|103.92
+Bratsk|RU|56.16|101.62
+Irkutsk|RU|52.32|104.25
+Ulan-Ude|RU|51.82|107.62
+Ust-Ilimsk|RU|57.99|102.63
+# Asia/Jakarta
+Banda Aceh|ID|5.55|95.32
+Bandar Lampung|ID|-5.45|105.30
+Bandung|ID|-6.95|107.57
+Banyuwangi|ID|-8.20|114.37
+Bekasi|ID|-6.22|106.97
+Bengkulu|ID|-3.80|102.27
+Binjai|ID|3.62|98.50
+Blitar|ID|-8.07|112.15
+Bogor|ID|-6.57|106.75
+Bukittinggi|ID|-0.30|100.36
+Cilacap|ID|-7.72|109.02
+Cirebon|ID|-6.73|108.57
+Indramayu|ID|-6.34|108.32
+Jakarta|ID|-6.17|106.83
+Jambi|ID|-1.59|103.61
+Jember|ID|-8.17|113.69
+Kediri|ID|-7.79|112.00
+Langsa|ID|4.67|97.97
+Lhokseumawe|ID|5.19|97.14
+Madiun|ID|-7.63|111.51
+Magelang|ID|-7.47|110.18
+Malang|ID|-7.98|112.61
+Medan|ID|3.58|98.65
+Mojokerto|ID|-7.47|112.43
+Padang|ID|-0.96|100.36
+Padangsidempuan|ID|1.39|99.27
+Pakalongan|ID|-6.88|109.67
+Palembang|ID|-2.98|104.75
+Pangkalpinang|ID|-2.08|106.15
+Pasuruan|ID|-7.63|112.90
+Pati|ID|-6.74|111.03
+Pekanbaru|ID|0.57|101.42
+Pematangsiantar|ID|2.96|99.06
+Perabumulih|ID|-3.44|104.23
+Probolinggo|ID|-7.75|113.15
+Salatiga|ID|-7.31|110.49
+Semarang|ID|-6.96|110.42
+Serang|ID|-6.11|106.15
+Sibolga|ID|1.75|98.80
+Sukabumi|ID|-6.91|106.90
+Surabaya|ID|-7.25|112.75
+Surakarta|ID|-7.56|110.83
+Tanjungpinang|ID|0.92|104.47
+Tasikmalaya|ID|-7.33|108.21
+Tebingtinggi|ID|3.33|99.13
+Tegal|ID|-6.87|109.12
+Yogyakarta|ID|-7.78|110.38
+# Asia/Jayapura
+Ambon|ID|-3.72|128.20
+Biak|ID|-1.16|136.05
+Jayapura|ID|-2.53|140.70
+Sorong|ID|-0.86|131.28
+Ternate|ID|0.79|127.36
+# Asia/Jerusalem
+Beer Sheva|IL|31.25|34.83
+Haifa|IL|32.82|34.98
+Jerusalem||31.78|35.21|እየሩሳሌም
+Nazareth|IL|32.70|35.30
+Tel Aviv|IL|32.08|34.77
+# Asia/Kabul
+Baghlan|AF|36.14|68.70
+Balkh|AF|36.75|66.90
+Gardiz|AF|33.60|69.21
+Ghazni|AF|33.56|68.42
+Herat|AF|34.33|62.17
+Jalalabad|AF|34.44|70.44
+Kabul|AF|34.52|69.18
+Kandahar|AF|31.61|65.69
+Kondoz|AF|36.73|68.87
+Lashkar Gah|AF|31.58|64.36
+Mazar-i-Sharif|AF|36.70|67.10
+Meymaneh|AF|35.93|64.77
+# Asia/Kamchatka
+Petropavlovsk-Kamchatsky|RU|53.06|158.62
+# Asia/Karachi
+Abbottabad|PK|34.15|73.20
+Bahawalpur|PK|29.39|71.67
+Bannu|PK|32.99|70.60
+Chiniot|PK|31.72|72.98
+Dera Ghazi Khan|PK|30.06|70.64
+Dera Ismail Khan|PK|31.83|70.90
+Faisalabad|PK|31.41|73.11
+Gilgit|PK|35.92|74.30
+Gujranwala|PK|32.16|74.18
+Gujrat|PK|32.58|74.08
+Hyderabad|PK|25.38|68.37
+Islamabad|PK|33.70|73.16
+Jhang|PK|31.28|72.32
+Karachi|PK|24.87|66.99
+Kasur|PK|31.13|74.46
+Kohat|PK|33.60|71.43
+Lahore|PK|31.56|74.35
+Larkana|PK|27.56|68.21
+Mardan|PK|34.20|72.04
+Mirpur Khas|PK|25.53|69.01
+Multan|PK|30.20|71.45
+Nawabshah|PK|26.25|68.40
+Okara|PK|30.81|73.45
+Peshawar|PK|34.01|71.53
+Quetta|PK|30.22|67.02
+Rahim Yar Khan|PK|28.42|70.30
+Rawalpindi|PK|33.60|73.04
+Sadiqabad|PK|28.30|70.13
+Sahiwal|PK|30.67|73.11
+Saidu|PK|34.75|72.35
+Sargodha|PK|32.09|72.67
+Sheikhu Pura|PK|31.72|73.99
+Sialkote|PK|32.52|74.56
+Sukkur|PK|27.71|68.85
+Turbat|PK|25.99|63.07
+# Asia/Kathmandu
+Biratnagar|NP|26.48|87.28
+Birganj|NP|27.00|84.87
+Hetauda|NP|27.42|85.03
+Kathmandu|NP|27.72|85.31
+Lalitpur|NP|27.67|85.33
+Pokhara|NP|28.26|83.97
+# Asia/Kolkata
+Abohar|IN|30.12|74.29
+Agartala|IN|23.84|91.28
+Agra|IN|27.17|78.01
+Ahmedabad|IN|23.03|72.58
+Ahmednagar|IN|19.11|74.75
+Aizawl|IN|23.71|92.72
+Ajmer|IN|26.45|74.64
+Akola|IN|20.71|77.01
+Alappuzha|IN|9.50|76.37
+Aligarh|IN|27.89|78.06
+Alipur Duar|IN|26.48|89.57
+Allahabad|IN|25.46|81.84
+Alwar|IN|27.55|76.60
+Amaravati|IN|16.53|80.52
+Ambala|IN|30.32|76.82
+Amravati|IN|20.95|77.77
+Amritsar|IN|31.64|74.87
+Asansol|IN|23.69|86.98
+Aurangabad|IN|19.90|75.32
+Bahraich|IN|27.62|81.67
+Ballari|IN|15.15|76.92
+Baramula|IN|34.20|74.35
+Barddhaman|IN|23.25|87.86
+Bareilly|IN|28.35|79.42
+Belagavi|IN|15.87|74.51
+Bengaluru|IN|12.97|77.56
+Bhagalpur|IN|25.23|86.98
+Bharatpur|IN|27.25|77.50
+Bhatpara|IN|22.85|88.52
+Bhavnagar|IN|21.78|72.13
+Bhilai|IN|21.22|81.43
+Bhilwara|IN|25.35|74.64
+Bhiwandi|IN|19.35|73.13
+Bhiwani|IN|28.81|76.13
+Bhopal|IN|23.25|77.41
+Bhubaneswar|IN|20.27|85.83
+Bhuj|IN|23.25|69.81
+Bhusawal|IN|21.02|75.83
+Bidar|IN|17.92|77.52
+Bikaner|IN|28.03|73.33
+Bilaspur|IN|22.09|82.16
+Brahmapur|IN|19.32|84.80
+Budaun|IN|28.03|79.09
+Bulandshahr|IN|28.41|77.85
+Burhanpur|IN|21.30|76.13
+Chandigarh|IN|30.72|76.78
+Chandrapur|IN|19.97|79.30
+Chennai|IN|13.09|80.28
+Chirala|IN|15.86|80.34
+Coimbatore|IN|11.00|76.95
+Cuddalore|IN|11.72|79.77
+Cuttack|IN|20.47|85.89
+Davangere|IN|14.47|75.92
+Dehra Dun|IN|30.32|78.05
+Delhi|IN|28.67|77.23
+Dhanbad|IN|23.80|86.42
+Dhule|IN|20.90|74.77
+Dibrugarh|IN|27.48|94.90
+Dindigul|IN|10.38|78.00
+Etawah|IN|26.79|79.01
+Faizabad|IN|26.75|82.17
+Faridabad|IN|28.44|77.31
+Fatehpur|IN|25.88|80.80
+Firozabad|IN|27.15|78.39
+Gandhinagar|IN|23.30|72.64
+Gaya|IN|24.80|85.00
+Ghaziabad|IN|28.66|77.41
+Gorakhpur|IN|26.75|83.38
+Guntur|IN|16.33|80.45
+Gurgaon|IN|28.45|77.02
+Guwahati|IN|26.16|91.77
+Gwalior|IN|26.23|78.18
+Haldia|IN|22.03|88.06
+Haora|IN|22.58|88.33
+Hapur|IN|28.74|77.76
+Hathras|IN|27.60|78.05
+Hindupur|IN|13.78|77.49
+Hisar|IN|29.17|75.73
+Hosapete|IN|15.28|76.38
+Hoshiarpur|IN|31.52|75.98
+Hubballi|IN|15.36|75.12
+Hyderabad|IN|17.40|78.48
+Imphal|IN|24.80|93.95
+Indore|IN|22.72|75.86
+Jabalpur|IN|23.18|79.95
+Jaipur|IN|26.92|75.81
+Jammu|IN|32.71|74.84
+Jamshedpur|IN|22.79|86.20
+Jhansi|IN|25.45|78.56
+Jodhpur|IN|26.29|73.01
+Jullundur|IN|31.34|75.57
+Kakinada|IN|16.97|82.24
+Kalaburagi|IN|17.35|76.82
+Kalyan|IN|19.25|73.16
+Kanchipuram|IN|12.83|79.72
+Kanpur|IN|26.46|80.32
+Karimnagar|IN|18.46|79.11
+Karnal|IN|29.68|76.97
+Khammam|IN|17.28|80.16
+Kochi|IN|10.02|76.22
+Kolar|IN|13.13|78.13
+Kolhapur|IN|16.70|74.22
+Kolkata|IN|22.50|88.32
+Kollam|IN|8.90|76.57
+Kota|IN|25.18|75.83
+Kozhikode|IN|11.25|75.77
+Krishnanagar|IN|23.38|88.53
+Kumbakonam|IN|10.98|79.40
+Kurnool|IN|15.83|78.03
+Latur|IN|18.40|76.57
+Lucknow|IN|26.86|80.91
+Ludhiana|IN|30.93|75.87
+Machilipatnam|IN|16.20|81.18
+Madurai|IN|9.92|78.12
+Malegaon|IN|20.56|74.53
+Mandya|IN|12.57|76.92
+Mangaluru|IN|12.90|74.85
+Mathura|IN|27.50|77.67
+Medinipur|IN|22.33|87.15
+Meerut|IN|29.00|77.70
+Mirzapur|IN|25.15|82.57
+Moradabad|IN|28.84|78.75
+Mumbai|IN|19.02|72.86
+Muzaffarnagar|IN|29.49|77.70
+Muzaffarpur|IN|26.12|85.38
+Mysuru|IN|12.31|76.66
+Nagercoil|IN|8.18|77.43
+Nagpur|IN|21.17|79.09
+Nanded|IN|19.17|77.30
+Nandyal|IN|15.52|78.48
+Nasik|IN|20.00|73.78
+Navsari|IN|20.85|72.92
+Nellore|IN|14.44|79.99
+New Delhi|IN|28.60|77.20
+Nizamabad|IN|18.67|78.10
+Ongole|IN|15.56|80.05
+Pali|IN|25.79|73.33
+Panipat|IN|29.40|76.97
+Parbhani|IN|19.27|76.76
+Pathankot|IN|32.27|75.72
+Patiala|IN|30.32|76.38
+Patna|IN|25.63|85.13
+Pilibhit|IN|28.64|79.81
+Porbandar|IN|21.67|69.67
+Port Blair|IN|11.67|92.74
+Proddatur|IN|14.75|78.57
+Puducherry|IN|11.93|79.83
+Pune|IN|18.53|73.85
+Puri|IN|19.82|85.90
+Purnia|IN|25.79|87.48
+Raichur|IN|16.21|77.36
+Raipur|IN|21.24|81.63
+Rajahmundry|IN|17.03|81.79
+Rajapalaiyam|IN|9.42|77.58
+Rajkot|IN|22.31|70.80
+Rampur|IN|28.82|79.02
+Ranchi|IN|23.37|85.33
+Ratlam|IN|23.35|75.03
+Raurkela|IN|22.23|84.83
+Rohtak|IN|28.90|76.58
+Sagar|IN|23.85|78.75
+Saharanpur|IN|29.97|77.55
+Salem|IN|11.67|78.18
+Sambalpur|IN|21.47|83.97
+Sangli|IN|16.86|74.58
+Shahjahanpur|IN|27.88|79.91
+Shillong|IN|25.57|91.88
+Shivamogga|IN|13.93|75.56
+Sholapur|IN|17.67|75.90
+Sikar|IN|27.61|75.14
+Silchar|IN|24.79|92.79
+Siliguri|IN|26.72|88.46
+Simla|IN|31.10|77.17
+Sirsa|IN|29.49|75.03
+Sitapur|IN|27.63|80.75
+Sonipat|IN|29.00|77.02
+Srinagar|IN|34.10|74.81
+Surat|IN|21.20|72.84
+Thanjavur|IN|10.77|79.15
+Thiruvananthapuram|IN|8.50|76.95
+Tiruchirappalli|IN|10.81|78.69
+Tirunelveli|IN|8.73|77.69
+Tirupati|IN|13.65|79.42
+Tiruppur|IN|11.08|77.33
+Tiruvannamalai|IN|12.26|79.10
+Tonk|IN|26.15|75.79
+Tumakuru|IN|13.33|77.10
+Tuticorin|IN|8.82|78.13
+Udaipur|IN|24.60|73.73
+Ujjain|IN|23.19|75.79
+Vadodara|IN|22.31|73.18
+Valparai|IN|10.32|76.97
+Varanasi|IN|25.33|83.00
+Vellore|IN|12.92|79.15
+Vijayapura|IN|16.84|75.71
+Vijayawada|IN|16.52|80.63
+Vishakhapatnam|IN|17.73|83.30
+Vizianagaram|IN|18.12|83.50
+Warangal|IN|18.01|79.58
+# Asia/Krasnoyarsk
+Abakan|RU|53.70|91.45
+Achinsk|RU|56.27|90.50
+Kansk|RU|56.19|95.71
+Krasnoyarsk|RU|56.02|92.86
+Kyzyl|RU|51.71|94.38
+Norilsk|RU|69.34|88.22
+# Asia/Kuala_Lumpur
+Alor Setar|MY|6.11|100.37
+Batu Pahat|MY|1.85|102.93
+Butterworth|MY|5.42|100.40
+George Town|MY|5.41|100.33
+Ipoh|MY|4.60|101.06
+Johor Bahru|MY|1.48|103.73
+Kelang|MY|3.02|101.55
+Keluang|MY|2.04|103.32
+Kota Baharu|MY|6.12|102.23
+Kuala Lumpur|MY|3.17|101.70
+Kuala Terengganu|MY|5.33|103.12
+Kuantan|MY|3.83|103.32
+Malacca|MY|2.21|102.25
+Muar|MY|2.03|102.57
+Seremban|MY|2.71|101.94
+Shah Alam|MY|3.07|101.55
+Sungai Petani|MY|5.65|100.48
+Taiping|MY|4.86|100.72
+Teluk Intan|MY|4.01|101.03
+# Asia/Kuching
+Bintulu|MY|3.17|113.04
+Kota Kinabalu|MY|5.98|116.11
+Kuching|MY|1.53|110.33
+Lahad Datu|MY|5.05|118.34
+Miri|MY|4.40|113.98
+Sandakan|MY|5.84|118.11
+Sibu|MY|2.30|111.84
+Tawau|MY|4.27|117.90
+# Asia/Kuwait
+Al Jahra|KW|29.34|47.66
+Hawalli|KW|29.33|48.00
+Kuwait City|KW|29.37|47.98|ኩዌት ሲቲ
+# Asia/Macau
+Macau|MO|22.20|113.55
+# Asia/Makassar
+Balikpapan|ID|-1.25|116.83
+Bandjarmasin|ID|-3.33|114.58
+Bontang|ID|0.13|117.50
+Denpasar|ID|-8.65|115.22
+Gorontalo|ID|0.55|123.07
+Kendari|ID|-3.96|122.60
+Kupang|ID|-10.18|123.58
+Majene|ID|-3.53|118.97
+Makassar|ID|-5.14|119.43
+Manado|ID|1.48|124.85
+Martapura|ID|-3.41|114.84
+Mataram|ID|-8.58|116.14
+Maumere|ID|-8.62|122.21
+Palu|ID|-0.91|119.83
+Pinrang|ID|-3.79|119.65
+Raba|ID|-8.45|118.77
+Samarinda|ID|-0.50|117.15
+Singaraja|ID|-8.12|115.09
+Tarakan|ID|3.30|117.63
+# Asia/Manila
+Angeles|PH|15.15|120.55
+Bacolod|PH|10.63|122.98
+Baguio|PH|16.43|120.57
+Batangas|PH|13.78|121.02
+Butuan|PH|8.95|125.54
+Cabanatuan|PH|15.50|120.96
+Cadiz|PH|10.96|123.31
+Cagayan de Oro|PH|8.45|124.69
+Cebu|PH|10.32|123.90
+Cotabato|PH|7.22|124.25
+Dagupan|PH|16.05|120.34
+Davao|PH|7.11|125.63
+General Santos|PH|6.11|125.17
+Iligan|PH|8.17|124.22
+Iloilo|PH|10.71|122.55
+Laoag|PH|18.20|120.59
+Legazpi|PH|13.17|123.75
+Manila|PH|14.61|120.98
+Naga|PH|13.62|123.18
+Olongapo|PH|14.83|120.28
+Ormac|PH|11.06|124.61
+Pagadian|PH|7.85|123.51
+Pasay City|PH|14.55|121.00
+Puerto Princesa|PH|9.75|118.74
+Quezon City|PH|14.65|121.03
+Roxas|PH|11.59|122.75
+San Pablo|PH|14.07|121.32
+Tacloban|PH|11.25|125.00
+Tarlac|PH|15.48|120.58
+Tuguegarao|PH|17.61|121.73
+Zamboanga|PH|6.92|122.08
+# Asia/Muscat
+Ibri|OM|23.23|56.52
+Muscat|OM|23.61|58.59|ሙስካት
+Salalah|OM|17.03|54.09
+Seeb|OM|23.68|58.18
+Suhar|OM|24.36|56.73
+# Asia/Nicosia
+Lemosos|CY|34.68|33.03
+Nicosia|CY|35.17|33.37
+# Asia/Novokuznetsk
+Kemerovo|RU|55.34|86.09
+Kiselevsk|RU|54.00|86.64
+Leninsk Kuznetsky|RU|54.66|86.17
+Novokuznetsk|RU|53.75|87.11
+Prokopyevsk|RU|53.90|86.71
+# Asia/Novosibirsk
+Novosibirsk|RU|55.03|82.96
+# Asia/Omsk
+Omsk|RU|54.99|73.40
+# Asia/Oral
+Oral|KZ|51.27|51.33
+# Asia/Phnom_Penh
+Battambang|KH|13.10|103.20
+Phnom Penh|KH|11.55|104.91
+Siem Reap|KH|13.37|103.85
+# Asia/Pontianak
+Palangkaraya|ID|-2.21|113.91
+Pontianak|ID|-0.03|109.32
+Singkawang|ID|0.91|108.97
+# Asia/Pyongyang
+Chongjin|KP|41.78|129.79
+Chongju|KP|39.68|125.22
+Haeju|KP|38.04|125.71
+Hamhung|KP|39.91|127.54
+Hyeson|KP|41.39|128.19
+Kaesong|KP|37.96|126.56
+Kanggye|KP|40.97|126.60
+Kilchu|KP|40.96|129.32
+Manpo|KP|41.15|126.30
+Nampo|KP|38.77|125.45
+Pyongyang|KP|39.02|125.75
+Sariwon|KP|38.51|125.76
+Sinuiju|KP|40.09|124.42
+Sunchon|KP|39.42|125.94
+Wonsan|KP|39.16|127.43
+# Asia/Qatar
+Doha|QA|25.29|51.53|ዶሃ
+# Asia/Qostanay
+Oostanay|KZ|53.22|63.63
+Rudniy|KZ|52.95|63.13
+# Asia/Qyzylorda
+Qyzylorda|KZ|44.80|65.46
+# Asia/Riyadh
+Abha|SA|18.23|42.50
+Al Hillah|SA|23.49|46.76
+Al Jubayl|SA|27.00|49.65
+Al Kharj|SA|24.16|47.31
+Al Mubarraz|SA|25.43|49.57
+Al-Qatif|SA|26.52|50.01
+Arar|SA|30.99|41.02
+At Taif|SA|21.26|40.38
+Buraydah|SA|26.37|43.96
+Dammam|SA|26.43|50.10
+Hafar al Batin|SA|28.43|45.96
+Hail|SA|27.52|41.70
+Hofuf|SA|25.35|49.59
+Jeddah|SA|21.52|39.22|ጅዳ
+Jizan|SA|16.91|42.56
+Madinah|SA|24.50|39.58|መዲና
+Makkah|SA|21.43|39.82|መካ
+Najran|SA|17.51|44.13
+Riyadh|SA|24.64|46.77|ሪያድ
+Sakakah|SA|30.00|40.13
+Tabuk|SA|28.38|36.55
+Yanbu al Bahr|SA|24.09|38.05
+# Asia/Sakhalin
+Yuzhno Sakhalinsk|RU|46.96|142.74
+# Asia/Samarkand
+Bukhara|UZ|39.78|64.43
+Denow|UZ|38.28|67.89
+Jizzax|UZ|40.10|67.83
+Kattaqorgon|UZ|39.90|66.26
+Khiwa|UZ|41.39|60.36
+Kogon|UZ|39.72|64.55
+Navoi|UZ|40.11|65.35
+Nukus|UZ|42.47|59.62
+Qarshi|UZ|38.87|65.80
+Samarkand|UZ|39.67|66.94
+Shahrisabz|UZ|39.06|66.83
+Termiz|UZ|37.23|67.27
+Urgentch|UZ|41.56|60.64
+# Asia/Seoul
+Andong|KR|36.57|128.72
+Ansan|KR|37.35|126.86
+Bucheon|KR|37.50|126.78
+Busan|KR|35.10|129.01
+Changwon|KR|35.22|128.58
+Cheongju|KR|36.64|127.50
+Chuncheon|KR|37.87|127.73
+Daegu|KR|35.87|128.61
+Daejeon|KR|36.34|127.42
+Gangneung|KR|37.76|128.90
+Goyang|KR|37.65|126.84
+Gunsan|KR|35.98|126.72
+Gwangju|KR|35.17|126.91
+Gyeongju|KR|35.84|129.21
+Iksan|KR|35.94|126.95
+Incheon|KR|37.48|126.64
+Jeju|KR|33.51|126.52
+Jeonju|KR|35.83|127.14
+Mokpo|KR|34.81|126.40
+Pohang|KR|36.02|129.37
+Seoul|KR|37.57|127.00
+Songnam|KR|37.44|127.14
+Suwon|KR|37.26|127.01
+Ulsan|KR|35.55|129.32
+Wonju|KR|37.36|127.94
+Yeosu|KR|34.74|127.75
+# Asia/Shanghai
+Aksu|CN|41.15|80.25
+Altay|CN|47.87|88.12
+Anda|CN|46.40|125.32
+Ankang|CN|32.68|109.02
+Anqing|CN|30.50|117.05
+Anshan|CN|41.12|122.94
+Anshun|CN|26.25|105.93
+Anyang|CN|36.08|114.35
+Baicheng|CN|45.62|122.82
+Baishan|CN|41.90|126.43
+Baoding|CN|38.87|115.48
+Baoji|CN|34.38|107.15
+Baoshan|CN|25.12|99.15
+Baotou|CN|40.65|109.82
+Bei'an|CN|48.24|126.48
+Beihai|CN|21.48|109.10
+Beijing|CN|39.93|116.39
+Beipiao|CN|41.81|120.76
+Bengbu|CN|32.95|117.33
+Benxi|CN|41.33|123.75
+Bose|CN|23.90|106.61
+Buizhou|CN|37.37|118.02
+Cangzhou|CN|38.32|116.87
+Chamdo|CN|31.17|97.23
+Changchun|CN|43.87|125.34
+Changde|CN|29.03|111.68
+Changping|CN|40.22|116.19
+Changsha|CN|28.20|112.97
+Changzhi|CN|36.18|113.11
+Changzhou|CN|31.78|119.97
+Chaoyang|CN|41.55|120.42
+Chaozhou|CN|23.68|116.63
+Chengde|CN|40.96|117.93
+Chengdu|CN|30.67|104.07
+Chenzhou|CN|25.80|113.03
+Chifeng|CN|42.27|118.95
+Chongqing|CN|29.57|106.59
+Chuxiong|CN|25.04|101.55
+Dali (Shaanxi)|CN|34.80|109.94
+Dali (Yunnan)|CN|25.70|100.18
+Dalian|CN|38.92|121.63
+Dandong|CN|40.15|124.39
+Daqing|CN|46.58|125.00
+Datong|CN|40.08|113.30
+Deyang|CN|31.13|104.40
+Dezhou|CN|37.45|116.30
+Dingzhou|CN|38.50|115.00
+Dongguan|CN|23.05|113.74
+Dunhua|CN|43.35|128.22
+Dunhuang|CN|40.14|94.66
+Foshan|CN|23.03|113.12
+Fushun|CN|41.87|123.87
+Fuxin|CN|42.01|121.66
+Fuyang (Anhui)|CN|32.90|115.82
+Fuyang (Zhejiang)|CN|30.06|119.95
+Fuzhou|CN|26.08|119.30
+Ganzhou|CN|25.92|114.95
+Gejiu|CN|23.38|103.15
+Golmud|CN|36.42|94.88
+Guangshui|CN|31.62|114.00
+Guangyuan|CN|32.43|105.87
+Guangzhou|CN|23.15|113.32
+Guilin|CN|25.28|110.28
+Guiyang|CN|26.58|106.72
+Haikou|CN|20.05|110.32
+Hailar|CN|49.20|119.70
+Hailun|CN|47.45|126.93
+Hami|CN|42.83|93.52
+Hancheng|CN|35.47|110.43
+Handan|CN|36.58|114.48
+Hangu|CN|39.23|117.78
+Hangzhou|CN|30.25|120.17
+Hanzhong|CN|33.13|107.03
+Harbin|CN|45.75|126.65
+Hebi|CN|35.95|114.22
+Hechi|CN|24.70|108.08
+Hefei|CN|31.85|117.28
+Hegang|CN|47.40|130.37
+Heihe|CN|50.25|127.45
+Hengshui|CN|37.72|115.70
+Hengyang|CN|26.88|112.59
+Heyuan|CN|23.73|114.68
+Heze|CN|35.23|115.45
+Hohhot|CN|40.82|111.66
+Hotan|CN|37.10|79.93
+Huaibei|CN|33.95|116.75
+Huainan|CN|32.63|116.98
+Huaiyin|CN|33.58|119.03
+Huangshi|CN|30.22|115.10
+Huangyan|CN|28.65|121.25
+Huanren|CN|41.26|125.35
+Huizhou|CN|23.08|114.40
+Hulan Ergi|CN|47.21|123.61
+Huzhou|CN|30.87|120.10
+Jiamusi|CN|46.83|130.35
+Jian|CN|27.13|115.00
+Jiangmen|CN|22.58|113.08
+Jianmen|CN|30.65|113.16
+Jiaohe|CN|43.72|127.35
+Jiaojing|CN|28.68|121.45
+Jiaozuo|CN|35.25|113.22
+Jiaxing|CN|30.77|120.75
+Jiayuguan|CN|39.82|98.30
+Jieshou|CN|33.25|115.35
+Jilin|CN|43.85|126.55
+Jinan|CN|36.68|116.99
+Jinchang|CN|38.50|102.17
+Jincheng|CN|35.50|112.83
+Jingdezhen|CN|29.27|117.18
+Jingmen|CN|31.03|112.10
+Jingzhou|CN|30.32|112.23
+Jinhua|CN|29.12|119.65
+Jining (Nei Mongol)|CN|41.03|113.08
+Jining (Shandong)|CN|35.40|116.55
+Jinshi|CN|29.63|111.85
+Jinxi|CN|40.75|120.83
+Jinzhou|CN|41.12|121.10
+Jiujiang|CN|29.73|115.98
+Jiutai|CN|44.14|125.84
+Jixi|CN|45.30|130.97
+Kaifeng|CN|34.85|114.35
+Karamay|CN|45.59|84.86
+Kashgar|CN|39.48|75.97
+Korla|CN|41.73|86.15
+Kunming|CN|25.07|102.68
+Kuqa|CN|41.73|82.94
+Laiwu|CN|36.20|117.66
+Laiyang|CN|36.97|120.71
+Langfang|CN|39.52|116.68
+Lanzhou|CN|36.06|103.79
+Leshan|CN|29.57|103.73
+Lhasa|CN|29.65|91.10
+Lianxian|CN|24.78|112.38
+Lianyungang|CN|34.60|119.17
+Liaocheng|CN|36.43|115.97
+Liaoyang|CN|41.28|123.18
+Liaoyuan|CN|42.90|125.13
+Linchuan|CN|27.97|116.36
+Linfen|CN|36.08|111.52
+Lingyuan|CN|41.24|119.40
+Linqing|CN|36.85|115.68
+Linxia|CN|35.60|103.20
+Linyi|CN|35.08|118.33
+Lishui|CN|28.45|119.90
+Liupanshui|CN|26.60|104.83
+Liuzhou|CN|24.28|109.25
+Longjiang|CN|47.34|123.18
+Longxi|CN|35.05|104.64
+Longyan|CN|25.18|117.03
+Luan|CN|31.75|116.48
+Luohe|CN|33.57|114.03
+Luoyang|CN|34.68|112.47
+Luzhou|CN|28.88|105.38
+Maanshan|CN|31.73|118.48
+Macheng|CN|31.18|115.03
+Maoming|CN|21.92|110.87
+Meizhou|CN|24.30|116.12
+Mengzi|CN|23.36|103.41
+Mianyang|CN|31.47|104.77
+Mudangiang|CN|44.58|129.59
+Nancha|CN|47.14|129.29
+Nanchang|CN|28.68|115.88
+Nanchong|CN|30.78|106.13
+Nanjing|CN|32.05|118.78
+Nanning|CN|22.82|108.32
+Nanping|CN|26.63|118.17
+Nantong|CN|32.03|120.82
+Nanyang|CN|33.00|112.53
+Nehe|CN|48.49|124.88
+Neijiang|CN|29.58|105.05
+Ninde|CN|26.68|119.53
+Ningbo|CN|29.88|121.55
+Panzhihua|CN|26.55|101.73
+Pingdingshan|CN|33.73|113.30
+Pingliang|CN|35.53|106.68
+Pingxiang|CN|27.62|113.85
+Puqi|CN|29.72|113.88
+Putian|CN|25.43|119.02
+Puyang|CN|35.70|114.98
+Qingdao|CN|36.09|120.33
+Qingyuan|CN|23.70|113.03
+Qinhuangdao|CN|39.93|119.62
+Qinzhou|CN|21.95|108.62
+Qiqihar|CN|47.35|123.99
+Qitaihe|CN|45.80|130.85
+Quanzhou|CN|24.90|118.58
+Quzhou|CN|28.97|118.87
+Rizhao|CN|35.43|119.45
+Sanming|CN|26.23|117.58
+Sanya|CN|18.26|109.50
+Shache|CN|38.43|77.25
+Shanghai|CN|31.22|121.43
+Shangqiu|CN|34.45|115.65
+Shangrao|CN|28.47|117.97
+Shantou|CN|23.37|116.67
+Shaoguan|CN|24.80|113.58
+Shaowu|CN|27.30|117.50
+Shaoxing|CN|30.00|120.57
+Shenyeng|CN|41.81|123.45
+Shenzhen|CN|22.55|114.12
+Shihezi|CN|44.30|86.03
+Shijiazhuang|CN|38.05|114.48
+Shishou|CN|29.70|112.40
+Shiyan|CN|32.57|110.78
+Shizuishan|CN|39.23|106.77
+Shuangcheng|CN|45.35|126.28
+Shuangyashan|CN|46.67|131.35
+Shuozhou|CN|39.30|112.42
+Shuyang|CN|34.13|118.77
+Simao|CN|22.78|100.98
+Siping|CN|43.17|124.33
+Songyuan|CN|45.18|124.82
+Suihua|CN|46.63|126.98
+Suining|CN|30.54|105.53
+Suzhou (Anhui)|CN|33.64|116.98
+Suzhou (Jiangsu)|CN|31.30|120.62
+Taian|CN|36.20|117.12
+Taiyuan|CN|37.88|112.54
+Taizhou|CN|32.49|119.90
+Tangshan|CN|39.63|118.19
+Taonan|CN|45.33|122.78
+Tengchong|CN|25.03|98.47
+Tianjin|CN|39.13|117.20
+Tianshui|CN|34.60|105.92
+Tieli|CN|46.95|128.05
+Tieling|CN|42.30|123.82
+Tongchuan|CN|35.08|109.03
+Tongliao|CN|43.62|122.27
+Tongling|CN|30.95|117.78
+Tongren|CN|27.68|109.13
+Turpan|CN|42.94|89.17
+Ulan Hot|CN|46.08|122.08
+Wafangdian|CN|39.63|122.00
+Wanzhou|CN|30.82|108.40
+Weifang|CN|36.72|119.10
+Weihai|CN|37.50|122.10
+Weinan|CN|34.50|109.50
+Wenshan|CN|23.37|104.25
+Wenzhou|CN|28.02|120.65
+Wuhai|CN|39.66|106.81
+Wuhan|CN|30.58|114.27
+Wuhu|CN|31.35|118.37
+Wuwei|CN|37.93|102.64
+Wuxi|CN|31.58|120.30
+Wuzhou|CN|23.48|111.32
+Xiamen|CN|24.45|118.08
+Xian|CN|34.28|108.89
+Xiangtai|CN|37.05|114.50
+Xiangtan|CN|27.85|112.90
+Xiangyang|CN|32.02|112.13
+Xiantao|CN|30.37|113.44
+Xianyang|CN|34.35|108.71
+Xiaogan|CN|30.92|113.90
+Xichang|CN|27.88|102.30
+Xilinhot|CN|43.94|116.04
+Xingyi|CN|25.09|104.89
+Xining|CN|36.62|101.77
+Xinxiang|CN|35.32|113.87
+Xinyang|CN|32.13|114.07
+Xinyi|CN|34.38|118.35
+Xinyu|CN|27.80|114.93
+Xinzhou|CN|38.41|112.72
+Xuanhua|CN|40.59|115.02
+Xuanzhou|CN|30.95|118.75
+Xuchang|CN|34.02|113.82
+Xuzhou|CN|34.28|117.18
+Yaan|CN|29.98|103.08
+Yakeshi|CN|49.28|120.73
+Yancheng|CN|33.39|120.12
+Yangjiang|CN|21.85|111.97
+Yangquan|CN|37.87|113.57
+Yangzhou|CN|32.40|119.43
+Yanji|CN|42.88|129.51
+Yantai|CN|37.53|121.40
+Yibin|CN|28.77|104.57
+Yichang|CN|30.70|111.28
+Yichun (Heilongjiang)|CN|47.70|128.90
+Yichun (Jiangxi)|CN|27.84|114.40
+Yinchuan|CN|38.47|106.27
+Yingkow|CN|40.67|122.28
+Yiyang|CN|28.60|112.33
+Yongzhou|CN|26.23|111.62
+Yuci|CN|37.68|112.73
+Yueyang|CN|29.38|113.10
+Yulin (Guangxi)|CN|22.63|110.15
+Yulin (Shaanxi)|CN|38.28|109.73
+Yumen|CN|39.83|97.73
+Yunxian|CN|32.81|110.81
+Yuxi|CN|24.38|102.57
+Zalantun|CN|48.00|122.72
+Zaozhuang|CN|34.88|117.57
+Zhangjiakou|CN|40.83|114.93
+Zhangye|CN|38.93|100.45
+Zhangzhou|CN|24.52|117.67
+Zhanjiang|CN|21.20|110.38
+Zhanyi|CN|25.60|103.82
+Zhaodong|CN|46.08|125.98
+Zhaoqing|CN|23.05|112.45
+Zhaotang|CN|27.32|103.72
+Zhengzhou|CN|34.76|113.66
+Zhenjiang|CN|32.22|119.43
+Zhijiang|CN|27.44|109.68
+Zhoukou|CN|33.63|114.63
+Zhuanghe|CN|39.68|122.96
+Zhucheng|CN|35.99|119.38
+Zhuhai|CN|22.28|113.57
+Zhuozhou|CN|39.54|115.79
+Zhuzhou|CN|27.83|113.15
+Zibo|CN|36.80|118.05
+Zicheng|CN|30.30|111.50
+Zigong|CN|29.40|104.78
+Zunyi|CN|27.70|106.92
+# Asia/Singapore
+Singapore|SG|1.29|103.85
+# Asia/Taipei
+Bade|TW|24.96|121.30
+Changhua|TW|24.07|120.51
+Chiayi|TW|23.48|120.44
+Douliou|TW|23.71|120.54
+Hsinchu|TW|24.82|120.98
+Hualien|TW|23.98|121.60
+Kaohsiung|TW|22.63|120.27
+Keelung|TW|25.13|121.73
+Miaoli|TW|24.57|120.82
+Nantou|TW|23.92|120.68
+New Taipei|TW|25.01|121.47
+Pingtung|TW|22.68|120.48
+Pingzhen|TW|24.94|121.22
+Taichung|TW|24.15|120.68
+Tainan|TW|23.00|120.20
+Taipei|TW|25.04|121.57
+Taitung|TW|22.76|121.14
+Taoyuan|TW|24.99|121.31
+Yangmei|TW|24.92|121.15
+Yilan|TW|24.75|121.75
+Zhongli|TW|24.97|121.22
+Zhubei|TW|24.83|121.01
+# Asia/Tashkent
+Andijan|UZ|40.79|72.34
+Angren|UZ|41.03|70.15
+Chirchiq|UZ|41.45|69.56
+Fargona|UZ|40.39|71.78
+Iskandar|UZ|41.55|69.68
+Namangan|UZ|41.00|71.67
+Olmaliq|UZ|40.85|69.60
+Qoqon|UZ|40.54|70.94
+Tashkent|UZ|41.31|69.29
+# Asia/Tbilisi
+Batumi|GE|41.60|41.63
+Kutaisi|GE|42.25|42.73
+Rustavi|GE|41.57|45.05
+Tbilisi|GE|41.73|44.79
+# Asia/Tehran
+Abadan|IR|30.33|48.28
+Ahar|IR|38.48|47.06
+Ahvaz|IR|31.28|48.72
+Amol|IR|36.47|52.36
+Arak|IR|34.08|49.70
+Ardabil|IR|38.25|48.30
+Bandar-e Bushehr|IR|28.92|50.83
+Bandar-e-Abbas|IR|27.20|56.27
+Birjand|IR|32.88|59.22
+Bojnurd|IR|37.47|57.32
+Borujerd|IR|33.92|48.80
+Dezful|IR|32.38|48.47
+Fasa|IR|28.97|53.67
+Gonbad-e Kavus|IR|37.25|55.17
+Gorgan|IR|36.83|54.48
+Hamadan|IR|34.80|48.52
+Ilam|IR|33.63|46.43
+Isfahan|IR|32.70|51.70
+Karaj|IR|35.80|50.97
+Kashan|IR|33.98|51.58
+Kashmar|IR|35.18|58.45
+Kerman|IR|30.30|57.08
+Kermanshah|IR|34.38|47.06
+Khomeini Shahr|IR|32.70|51.47
+Khorramabad|IR|33.48|48.35
+Khvoy|IR|38.53|44.97
+Mahabad|IR|36.77|45.72
+Malayer|IR|34.32|48.85
+Maragheh|IR|37.42|46.22
+Marv Dasht|IR|29.80|52.82
+Mashhad|IR|36.27|59.57
+Masjed Soleyman|IR|31.98|49.30
+Neyshabur|IR|36.22|58.82
+Qazvin|IR|36.27|50.00
+Qom|IR|34.65|50.95
+Qomsheh|IR|32.01|51.86
+Quchan|IR|37.11|58.50
+Rasht|IR|37.30|49.63
+Sabzewar|IR|36.22|57.63
+Sanandaj|IR|35.30|47.02
+Sari|IR|36.55|53.10
+Saveh|IR|35.02|50.33
+Semnan|IR|35.55|53.37
+Shahrekord|IR|32.32|50.85
+Shahrud|IR|36.42|54.96
+Shiraz|IR|29.63|52.57
+Sirjan|IR|29.47|55.73
+Tabriz|IR|38.09|46.30
+Tehran|IR|35.67|51.42
+Torbat-e Jam|IR|35.22|60.61
+Urmia|IR|37.53|45.00
+Varamin|IR|35.32|51.65
+Yazd|IR|31.92|54.37
+Zabol|IR|31.02|61.48
+Zahedan|IR|29.50|60.83
+Zanjan|IR|36.67|48.50
+# Asia/Thimphu
+Thimphu|BT|27.47|89.64
+# Asia/Tokyo
+Akita|JP|39.71|140.09
+Aomori|JP|40.83|140.71
+Asahikawa|JP|43.76|142.38
+Fukui|JP|36.07|136.22
+Fukuoka|JP|33.60|130.41
+Fukushima|JP|37.74|140.47
+Gifu|JP|35.42|136.76
+Hachinohe|JP|40.51|141.54
+Hachioji|JP|35.66|139.33
+Hakodate|JP|41.79|140.74
+Hamamatsu|JP|34.72|137.73
+Hirosaki|JP|40.57|140.47
+Hiroshima|JP|34.39|132.44
+Iwaki|JP|37.06|140.89
+Kagoshima|JP|31.59|130.56
+Kanazawa|JP|36.56|136.64
+Kawagoe|JP|35.92|139.49
+Kawasaki|JP|35.53|139.71
+Kitakyushu|JP|33.87|130.82
+Kitami|JP|43.85|143.90
+Kobe|JP|34.68|135.17
+Kochi|JP|33.56|133.54
+Kofu|JP|35.65|138.58
+Koriyama|JP|37.41|140.38
+Kumamoto|JP|32.80|130.70
+Kure|JP|34.25|132.57
+Kushiro|JP|42.97|144.37
+Kyoto|JP|35.03|135.75
+Maebashi|JP|36.39|139.07
+Matsue|JP|35.47|133.07
+Matsumoto|JP|36.24|137.97
+Matsuyama|JP|33.85|132.77
+Mito|JP|36.37|140.48
+Miyazaki|JP|31.92|131.42
+Morioka|JP|39.72|141.13
+Muroran|JP|42.35|140.98
+Nagano|JP|36.65|138.17
+Nagaoka|JP|37.45|138.86
+Nagasaki|JP|32.76|129.89
+Nagoya|JP|35.16|136.91
+Naha|JP|26.21|127.67
+Niigata|JP|37.92|139.04
+Obihiro|JP|42.93|143.17
+Oita|JP|33.24|131.60
+Okayama|JP|34.67|133.92
+Osaka|JP|34.75|135.46
+Otaru|JP|43.19|140.98
+Otsu|JP|35.01|135.87
+Sakata|JP|38.92|139.85
+Sapporo|JP|43.08|141.34
+Sasebo|JP|33.16|129.72
+Sendai|JP|38.29|141.02
+Shimonoseki|JP|33.97|130.95
+Shizuoka|JP|34.99|138.39
+Takamatsu|JP|34.34|134.04
+Takaoka|JP|36.67|137.00
+Tokushima|JP|34.07|134.55
+Tokyo|JP|35.69|139.75
+Tomakomai|JP|42.65|141.55
+Tottori|JP|35.50|134.23
+Toyama|JP|36.70|137.23
+Tsu|JP|34.72|136.52
+Utsunomiya|JP|36.55|139.87
+Wakayama|JP|34.22|135.17
+Yamagata|JP|38.27|140.32
+Yokohama|JP|35.43|139.60
+# Asia/Tomsk
+Tomsk|RU|56.49|84.98
+# Asia/Ulaanbaatar
+Ulaanbaatar|MN|47.92|106.91
+# Asia/Urumqi
+Yining|CN|43.90|81.35
+Ürümqi|CN|43.81|87.57
+# Asia/Vientiane
+Louangphrabang|LA|19.88|102.14
+Pakxe|LA|15.12|105.82
+Vientiane|LA|17.97|102.60
+# Asia/Vladivostok
+Khabarovsk|RU|48.45|135.12
+Komsomolsk na Amure|RU|50.55|137.02
+Nakhodka|RU|42.84|132.89
+Ussuriysk|RU|43.80|132.02
+Vladivostok|RU|43.13|131.91
+# Asia/Yakutsk
+Blagoveshchensk|RU|50.27|127.53
+Yakutsk|RU|62.03|129.74
+# Asia/Yangon
+Bago|MM|17.32|96.51
+Dawei|MM|14.10|98.19
+Hinthada|MM|17.65|95.47
+Letpadan|MM|17.78|95.74
+Magway|MM|20.14|94.92
+Mandalay|MM|21.97|96.08
+Mawlamyine|MM|16.50|97.67
+Monywa|MM|22.10|95.15
+Mudon|MM|16.26|97.72
+Myeik|MM|12.45|98.61
+Myingyan|MM|21.46|95.39
+Myitkyina|MM|25.36|97.39
+Naypyidaw|MM|19.77|96.12
+Pakokku|MM|21.33|95.09
+Pathein|MM|16.77|94.75
+Pyay|MM|18.82|95.21
+Sittwe|MM|20.14|92.88
+Taunggyi|MM|20.78|97.04
+Taungoo|MM|18.95|96.42
+Yangon|MM|16.79|96.16
+Yaynangyoung|MM|20.46|94.88
+# Asia/Yekaterinburg
+Berezniki|RU|59.42|56.76
+Chelyabinsk|RU|55.16|61.44
+Kamensk Uralskiy|RU|56.42|61.94
+Kurgan|RU|55.46|65.34
+Magnitogorsk|RU|53.42|58.98
+Miass|RU|55.00|60.09
+Neftekamsk|RU|56.08|54.26
+Nefteyugansk|RU|61.08|72.70
+Nizhenvartovsk|RU|60.93|76.58
+Nizhny Tagil|RU|57.92|59.97
+Novotroitsk|RU|51.20|58.33
+Noyabrsk|RU|63.17|75.62
+Oktyabrskiy|RU|54.46|53.46
+Orenburg|RU|51.78|55.11
+Orsk|RU|51.21|58.63
+Perm|RU|58.00|56.25
+Pervouralsk|RU|56.91|59.96
+Salavat|RU|53.37|55.93
+Solikamsk|RU|59.67|56.75
+Sterlitamak|RU|53.63|55.96
+Surgut|RU|61.26|73.43
+Tobolsk|RU|58.20|68.26
+Tyumen|RU|57.14|65.53
+Ufa|RU|54.79|56.04
+Yekaterinburg|RU|56.85|60.60
+Zlatoust|RU|55.17|59.65
+# Asia/Yerevan
+Gyumri|AM|40.79|43.85
+Vanadzor|AM|40.81|44.49
+Yerevan|AM|40.18|44.51
+# Atlantic/Bermuda
+Hamilton|BM|32.29|-64.78
+# Atlantic/Canary
+Las Palmas|ES|28.10|-15.43
+Santa Cruz de Tenerife|ES|28.47|-16.25
+# Atlantic/Cape_Verde
+Praia|CV|14.92|-23.52
+# Atlantic/Madeira
+Funchal|PT|32.65|-16.88
+# Atlantic/Reykjavik
+Reykjavík|IS|64.15|-21.95
+# Australia/Adelaide
+Adelaide|AU|-34.93|138.60
+# Australia/Brisbane
+Brisbane|AU|-27.45|153.03
+Cairns|AU|-16.89|145.76
+Gold Coast|AU|-28.08|153.45
+Townsville|AU|-19.25|146.77
+# Australia/Melbourne
+Cranbourne|AU|-38.10|145.28
+Geelong|AU|-38.17|144.40
+Melbourne|AU|-37.82|144.97
+# Australia/Perth
+Perth|AU|-31.95|115.84
+# Australia/Sydney
+Albury|AU|-36.06|146.92
+Canberra|AU|-35.28|149.13
+Newcastle|AU|-32.85|151.82
+Sydney|AU|-33.92|151.18
+Wollongong|AU|-34.42|150.89
+# Europe/Amsterdam
+'s-Hertogenbosch|NL|51.68|5.32
+Amsterdam|NL|52.35|4.91
+Arnhem|NL|51.99|5.92
+Eindhoven|NL|51.43|5.50
+Groningen|NL|53.22|6.58
+Haarlem|NL|52.38|4.63
+Leeuwarden|NL|53.25|5.78
+Maastricht|NL|50.85|5.68
+Rotterdam|NL|51.92|4.48
+The Hague|NL|52.08|4.27
+Utrecht|NL|52.10|5.12
+Zwolle|NL|52.52|6.10
+# Europe/Andorra
+Andorra|AD|42.50|1.52
+# Europe/Astrakhan
+Astrakhan|RU|46.35|48.05
+# Europe/Athens
+Athens|GR|37.99|23.73
+Iraklio|GR|35.33|25.13
+Larissa|GR|39.63|22.42
+Patra|GR|38.23|21.73
+Piraeus|GR|37.95|23.70
+Thessaloniki|GR|40.70|22.88
+Volos|GR|39.37|22.95
+# Europe/Belgrade
+Belgrade|RS|44.82|20.47
+Cacak|RS|43.89|20.33
+Kragujevac|RS|44.02|20.92
+Nis|RS|43.33|21.90
+Novi Sad|RS|45.25|19.85
+Pec|XK|42.66|20.31
+Pristina|XK|42.67|21.17
+Prizren|XK|42.23|20.75
+Subotica|RS|46.07|19.68
+# Europe/Berlin
+Augsburg|DE|48.35|10.90
+Berlin|DE|52.52|13.40
+Bielefeld|DE|52.03|8.53
+Bonn|DE|50.72|7.08
+Braunschweig|DE|52.25|10.50
+Bremen|DE|53.08|8.80
+Bremerhaven|DE|53.55|8.58
+Chemnitz|DE|50.83|12.92
+Cologne|DE|50.93|6.95
+Cottbus|DE|51.77|14.33
+Dortmund|DE|51.53|7.45
+Dresden|DE|51.05|13.75
+Duisburg|DE|51.43|6.75
+Düsseldorf|DE|51.22|6.78
+Erfurt|DE|50.97|11.03
+Essen|DE|51.45|7.02
+Frankfurt|DE|50.10|8.68
+Freiburg|DE|48.00|7.87
+Fürth|DE|49.47|11.00
+Gera|DE|50.87|12.07
+Göttingen|DE|51.52|9.92
+Hamburg|DE|53.55|10.00
+Hanover|DE|52.37|9.72
+Heidelberg|DE|49.42|8.70
+Ingolstadt|DE|48.77|11.45
+Jena|DE|50.93|11.58
+Karlsruhe|DE|49.00|8.40
+Kassel|DE|51.30|9.50
+Kiel|DE|54.33|10.13
+Koblenz|DE|50.35|7.60
+Leipzig|DE|51.34|12.41
+Lübeck|DE|53.87|10.67
+Magdeburg|DE|52.13|11.62
+Mainz|DE|49.98|8.27
+Mannheim|DE|49.50|8.47
+Munich|DE|48.13|11.57
+Münster|DE|51.97|7.62
+Nürnberg|DE|49.45|11.08
+Oldenburg|DE|53.13|8.22
+Osnabrück|DE|52.28|8.05
+Potsdam|DE|52.40|13.07
+Regensburg|DE|49.02|12.12
+Rostock|DE|54.07|12.15
+Saarbrücken|DE|49.25|6.97
+Stuttgart|DE|48.78|9.20
+Ulm|DE|48.40|10.00
+Wiesbaden|DE|50.08|8.25
+Wuppertal|DE|51.25|7.17
+Würzburg|DE|49.80|9.95
+# Europe/Bratislava
+Bratislava|SK|48.15|17.12
+Kosice|SK|48.73|21.25
+# Europe/Brussels
+Antwerpen|BE|51.22|4.41
+Brugge|BE|51.22|3.23
+Brussels|BE|50.84|4.33
+Charleroi|BE|50.42|4.45
+Gent|BE|51.03|3.70
+Liège|BE|50.63|5.58
+Namur|BE|50.47|4.87
+# Europe/Bucharest
+Arad|RO|46.17|21.32
+Bacau|RO|46.58|26.92
+Baia Mare|RO|47.66|23.58
+Botosani|RO|47.75|26.66
+Braila|RO|45.29|27.97
+Brasov|RO|45.65|25.61
+Bucharest|RO|44.44|26.10
+Buzau|RO|45.16|26.81
+Cluj-Napoca|RO|46.79|23.60
+Constanta|RO|44.20|28.61
+Craiova|RO|44.33|23.83
+Drobeta-Turnu Severin|RO|44.65|22.67
+Focsani|RO|45.70|27.19
+Galati|RO|45.46|28.05
+Iasi|RO|47.17|27.57
+Oradea|RO|47.05|21.92
+Piatra-Neamt|RO|46.94|26.38
+Pitesti|RO|44.86|24.88
+Ploiesti|RO|44.95|26.04
+Rimnicu Vilcea|RO|45.11|24.38
+Satu Mare|RO|47.79|22.89
+Sibiu|RO|45.80|24.14
+Suceava|RO|47.64|26.26
+Timisoara|RO|45.76|21.22
+Tirgu Mures|RO|46.56|24.56
+# Europe/Budapest
+Budapest|HU|47.50|19.08
+Debrecen|HU|47.53|21.63
+Gyor|HU|47.70|17.63
+Kaposvár|HU|46.37|17.80
+Kecskemét|HU|46.90|19.70
+Miskolc|HU|48.10|20.78
+Nyíregyháza|HU|47.97|21.72
+Pécs|HU|46.08|18.22
+Szeged|HU|46.25|20.15
+Szolnok|HU|47.19|20.18
+Szombathely|HU|47.23|16.63
+Székesfehérvár|HU|47.19|18.41
+# Europe/Chisinau
+Balti|MD|47.76|27.91
+Chisinau|MD|47.01|28.86
+Tiraspol|MD|46.85|29.64
+# Europe/Copenhagen
+Aalborg|DK|57.03|9.92
+København|DK|55.68|12.56
+Odense|DK|55.40|10.38
+Århus|DK|56.16|10.21
+# Europe/Dublin
+Cork|IE|51.90|-8.50
+Dublin|IE|53.34|-6.25
+# Europe/Gibraltar
+Gibraltar|GI|36.13|-5.38
+# Europe/Helsinki
+Helsinki|FI|60.18|24.93
+Oulu|FI|65.00|25.47
+Tampere|FI|61.50|23.75
+Turku|FI|60.45|22.25
+# Europe/Istanbul
+Adana|TR|37.00|35.32
+Adapazari|TR|40.80|30.42
+Adiyaman|TR|37.77|38.28
+Afyon|TR|38.75|30.55
+Ankara|TR|39.93|32.86|አንካራ
+Antakya|TR|36.23|36.12
+Antalya|TR|36.89|30.70
+Aydin|TR|37.85|27.85
+Balikesir|TR|39.65|27.89
+Batman|TR|37.89|41.14
+Bursa|TR|40.20|29.07
+Corum|TR|40.52|34.95
+Denizli|TR|37.77|29.08
+Diyarbakir|TR|37.92|40.23
+Edirne|TR|41.67|26.57
+Elazig|TR|38.68|39.23
+Erzincan|TR|39.75|39.49
+Erzurum|TR|39.92|41.29
+Eskisehir|TR|39.79|30.53
+Gaziantep|TR|37.08|37.38
+Icel|TR|36.80|34.62
+Iskenderun|TR|36.58|36.17
+Isparta|TR|37.77|30.53
+Istanbul|TR|41.11|29.01|ኢስታንቡል
+Izmir|TR|38.44|27.15
+Izmit|TR|40.78|29.93
+Kahramanmaras|TR|37.61|36.95
+Karabük|TR|41.20|32.60
+Karaman|TR|37.18|33.22
+Kayseri|TR|38.73|35.49
+Kirikkale|TR|39.85|33.53
+Konya|TR|37.88|32.47
+Kütahya|TR|39.42|29.93
+Malatya|TR|38.37|38.30
+Manisa|TR|38.63|27.44
+Nusaybin|TR|37.07|41.22
+Ordu|TR|41.00|37.87
+Rize|TR|41.02|40.52
+Sakarya|TR|40.77|30.40
+Samsun|TR|41.28|36.34
+Sanliurfa|TR|37.17|38.79
+Siirt|TR|37.94|41.93
+Sivas|TR|39.75|37.03
+Tarsus|TR|36.92|34.88
+Tekirdag|TR|40.99|27.51
+Tokat|TR|40.31|36.56
+Trabzon|TR|40.98|39.72
+Usak|TR|38.68|29.42
+Van|TR|38.50|43.40
+Zonguldak|TR|41.43|31.78
+# Europe/Kaliningrad
+Kaliningrad|RU|54.70|20.50
+# Europe/Kiev
+Berdyansk|UA|46.76|36.79
+Bila Tserkva|UA|49.77|30.13
+Cherkasy|UA|49.43|32.07
+Chernihiv|UA|51.50|31.30
+Chernivtsi|UA|48.31|25.92
+Dnipro|UA|48.48|35.00
+Donetsk|UA|48.00|37.83
+Drohobych|UA|49.34|23.50
+Horlivka|UA|48.30|38.05
+Ivano-Frankivsk|UA|48.93|24.71
+Kamyanets-Podilskyy|UA|48.68|26.58
+Kharkiv|UA|50.00|36.25
+Kherson|UA|46.63|32.60
+Khmelnytskyy|UA|49.42|27.00
+Kirovohrad|UA|48.50|32.26
+Konotop|UA|51.24|33.21
+Kramatorsk|UA|48.72|37.53
+Kremenchuk|UA|49.08|33.43
+Kryvyy Rih|UA|47.93|33.34
+Kyiv|UA|50.44|30.51
+Luhansk|UA|48.57|39.33
+Lutsk|UA|50.75|25.33
+Lviv|UA|49.83|24.03
+Lysychansk|UA|48.92|38.43
+Makiyivka|UA|48.03|37.97
+Mariupol|UA|47.10|37.56
+Melitopol|UA|46.84|35.38
+Mykolayiv|UA|46.97|31.98
+Nikopol|UA|47.57|34.41
+Nizhyn|UA|51.05|31.89
+Odessa|UA|46.49|30.71
+Poltava|UA|49.57|34.57
+Rivne|UA|50.62|26.25
+Sumy|UA|50.92|34.78
+Ternopil|UA|49.54|25.58
+Uzhgorod|UA|48.63|22.25
+Vinnytsya|UA|49.23|28.48
+Zaporizhzhya|UA|47.86|35.17
+Zhytomyr|UA|50.25|28.66
+# Europe/Kirov
+Kirov|RU|58.59|49.67
+# Europe/Lisbon
+Braga|PT|41.55|-8.42
+Coimbra|PT|40.20|-8.42
+Lisbon|PT|38.72|-9.15
+Porto|PT|41.15|-8.62
+Setúbal|PT|38.53|-8.90
+# Europe/Ljubljana
+Ljubljana|SI|46.06|14.51
+Maribor|SI|46.54|15.65
+# Europe/London
+Aberdeen|GB|57.17|-2.08
+Belfast|GB|54.60|-5.96
+Birmingham|GB|52.48|-1.92
+Blackpool|GB|53.83|-3.05
+Bournemouth|GB|50.73|-1.90
+Bradford|GB|53.80|-1.75
+Brighton|GB|50.83|-0.17
+Bristol|GB|51.45|-2.58
+Cambridge|GB|52.20|0.12
+Cardiff|GB|51.50|-3.23
+Coventry|GB|52.42|-1.50
+Dundee|GB|56.47|-3.00
+Edinburgh|GB|55.95|-3.22
+Exeter|GB|50.70|-3.53
+Glasgow|GB|55.88|-4.25
+Ipswich|GB|52.07|1.17
+Kingston upon Hull|GB|53.75|-0.33
+Leeds|GB|53.83|-1.58
+Leicester|GB|52.63|-1.13
+Liverpool|GB|53.42|-2.92
+London|GB|51.50|-0.12|ለንደን
+Luton|GB|51.88|-0.42
+Manchester|GB|53.50|-2.25
+Middlesbrough|GB|54.58|-1.23
+Newcastle|GB|55.00|-1.60
+Norwich|GB|52.63|1.30
+Nottingham|GB|52.97|-1.17
+Oxford|GB|51.77|-1.25
+Peterborough|GB|52.58|-0.25
+Plymouth|GB|50.39|-4.16
+Portsmouth|GB|50.80|-1.08
+Reading|GB|51.47|-0.98
+Sheffield|GB|53.37|-1.50
+Southampton|GB|50.90|-1.40
+Southend-on-Sea|GB|51.55|0.72
+Stoke|GB|53.00|-2.18
+Sunderland|GB|54.92|-1.38
+Swansea|GB|51.63|-3.95
+York|GB|53.97|-1.08
+# Europe/Luxembourg
+Luxembourg|LU|49.61|6.13
+# Europe/Madrid
+Albacete|ES|39.00|-1.87
+Algeciras|ES|36.13|-5.47
+Alicante|ES|38.35|-0.48
+Almería|ES|36.83|-2.43
+Badajoz|ES|38.88|-6.97
+Barcelona|ES|41.39|2.18
+Bilbao|ES|43.25|-2.93
+Burgos|ES|42.35|-3.68
+Cartagena|ES|37.60|-0.98
+Castello|ES|39.97|-0.05
+Cádiz|ES|36.53|-6.23
+Córdoba|ES|37.88|-4.77
+Gijón|ES|43.53|-5.67
+Granada|ES|37.16|-3.59
+Huelva|ES|37.25|-6.93
+Jaén|ES|37.77|-3.80
+La Coruña|ES|43.33|-8.42
+León|ES|42.58|-5.57
+Logroño|ES|42.47|-2.43
+Madrid|ES|40.40|-3.69
+Marbella|ES|36.52|-4.88
+Mataró|ES|41.54|2.45
+Murcia|ES|37.98|-1.13
+Málaga|ES|36.72|-4.42
+Ourense|ES|42.33|-7.87
+Oviedo|ES|43.35|-5.83
+Palma|ES|39.57|2.65
+Pamplona|ES|42.82|-1.65
+Salamanca|ES|40.97|-5.67
+San Sebastián|ES|43.32|-1.98
+Santander|ES|43.38|-3.80
+Seville|ES|37.41|-5.98
+Tarragona|ES|41.12|1.25
+Valencia|ES|39.49|-0.40
+Valladolid|ES|41.65|-4.75
+Vigo|ES|42.22|-8.73
+Vitoria|ES|42.85|-2.67
+Zaragoza|ES|41.65|-0.89
+# Europe/Malta
+Valletta|MT|35.90|14.51
+# Europe/Minsk
+Babruysk|BY|53.13|29.19
+Baranavichy|BY|53.14|26.01
+Barysaw|BY|54.23|28.49
+Brest|BY|52.10|23.70
+Homyel|BY|52.43|31.00
+Hrodna|BY|53.68|23.83
+Lida|BY|53.89|25.28
+Mahilyow|BY|53.90|30.32
+Maladzyechna|BY|54.32|26.87
+Mazyr|BY|52.05|29.27
+Minsk|BY|53.90|27.56
+Orsha|BY|54.52|30.42
+Pinsk|BY|52.13|26.09
+Vitsyebsk|BY|55.19|30.19
+# Europe/Monaco
+Monaco|MC|43.74|7.41
+# Europe/Moscow
+Almetyevsk|RU|54.90|52.32
+Archangel|RU|64.57|40.55
+Armavir|RU|45.00|41.13
+Arzamas|RU|55.40|43.80
+Bataysk|RU|47.14|39.74
+Belgorod|RU|50.63|36.60
+Bryansk|RU|53.26|34.43
+Cheboksary|RU|56.13|47.25
+Cherepovets|RU|59.14|37.91
+Cherkessk|RU|44.29|42.06
+Derbent|RU|42.06|48.28
+Dzerzhinsk|RU|56.25|43.46
+Elista|RU|46.33|44.21
+Grozny|RU|43.32|45.70
+Ivanovo|RU|57.01|41.01
+Kaluga|RU|54.52|36.27
+Kazan|RU|55.75|49.12
+Kislovodsk|RU|43.91|42.72
+Kolomna|RU|55.08|38.78
+Kolpino|RU|59.73|30.65
+Kostroma|RU|57.77|40.94
+Kovrov|RU|56.36|41.33
+Krasnodar|RU|45.02|39.00
+Kursk|RU|51.74|36.19
+Lipetsk|RU|52.62|39.64
+Makhachkala|RU|42.98|47.50
+Maykop|RU|44.61|40.12
+Moscow|RU|55.75|37.61
+Murmansk|RU|68.97|33.10
+Murom|RU|55.57|42.04
+Naberezhnyye Chelny|RU|55.70|52.32
+Nalchik|RU|43.50|43.62
+Nevinnomyssk|RU|44.62|41.95
+Nizhnekamsk|RU|55.64|51.82
+Nizhny Novgorod|RU|56.33|44.00
+Noginsk|RU|55.87|38.48
+Novocherkassk|RU|47.42|40.08
+Novomoskovsk|RU|54.09|38.22
+Novorossiysk|RU|44.73|37.77
+Obninsk|RU|55.08|36.62
+Orekhovo-Zuevo|RU|55.82|38.98
+Orel|RU|52.97|36.07
+Penza|RU|53.18|45.00
+Petrozavodsk|RU|61.85|34.28
+Podolsk|RU|55.38|37.53
+Pskov|RU|57.83|28.33
+Pyatigorsk|RU|44.08|43.09
+Rostov|RU|47.24|39.71
+Ryazan|RU|54.62|39.72
+Rybinsk|RU|58.05|38.82
+Saransk|RU|54.17|45.18
+Sergiyev Posad|RU|56.33|38.17
+Serpukhov|RU|54.93|37.43
+Severodvinsk|RU|64.57|39.83
+Shakhty|RU|47.72|40.27
+Smolensk|RU|54.78|32.05
+Sochi|RU|43.59|39.73
+St.  Petersburg|RU|59.94|30.31
+Starsy Oskol|RU|51.30|37.84
+Stavropol|RU|45.05|41.98
+Syktyvkar|RU|61.66|50.82
+Taganrog|RU|47.23|38.92
+Tambov|RU|52.73|41.43
+Tula|RU|54.20|37.63
+Tver|RU|56.86|35.89
+Ukhta|RU|63.56|53.69
+Velikiy Novgorod|RU|58.50|31.33
+Velikiye Luki|RU|56.32|30.52
+Vladikavkaz|RU|43.05|44.67
+Vladimir|RU|56.13|40.41
+Volgodonsk|RU|47.51|42.16
+Vologda|RU|59.21|39.92
+Voronezh|RU|51.73|39.27
+Vyborg|RU|60.70|28.75
+Yaroslavl|RU|57.62|39.87
+Yelets|RU|52.58|38.50
+Yoshkar Ola|RU|56.64|47.87
+# Europe/Oslo
+Bergen|NO|60.39|5.32
+Bærum|NO|59.91|11.35
+Oslo|NO|59.92|10.75
+Stavanger|NO|58.97|5.68
+Trondheim|NO|63.42|10.42
+# Europe/Paris
+Aix-en-Provence|FR|43.52|5.45
+Amiens|FR|49.90|2.30
+Angers|FR|47.48|-0.53
+Annecy|FR|45.90|6.12
+Basel|CH|47.58|7.59
+Besançon|FR|47.23|6.03
+Biarritz|FR|43.47|-1.56
+Bordeaux|FR|44.85|-0.60
+Brest|FR|48.39|-4.50
+Caen|FR|49.18|-0.35
+Clermont-Ferrand|FR|45.78|3.08
+Dijon|FR|47.33|5.03
+Grenoble|FR|45.18|5.72
+Le Havre|FR|49.50|0.10
+Le Mans|FR|48.00|0.10
+Lille|FR|50.65|3.08
+Limoges|FR|45.83|1.25
+Lyon|FR|45.77|4.83
+Marseille|FR|43.29|5.37
+Melun|FR|48.53|2.67
+Metz|FR|49.12|6.18
+Montpellier|FR|43.61|3.87
+Mulhouse|FR|47.75|7.35
+Nancy|FR|48.68|6.20
+Nantes|FR|47.21|-1.59
+Nice|FR|43.72|7.26
+Nîmes|FR|43.83|4.35
+Orléans|FR|47.90|1.90
+Paris|FR|48.87|2.33|ፓሪስ
+Perpignan|FR|42.70|2.90
+Reims|FR|49.25|4.03
+Rennes|FR|48.10|-1.67
+Rouen|FR|49.43|1.08
+Saint-Étienne|FR|45.43|4.38
+Strasbourg|FR|48.58|7.75
+Toulon|FR|43.13|5.92
+Toulouse|FR|43.62|1.45
+Tours|FR|47.38|0.70
+# Europe/Podgorica
+Podgorica|ME|42.47|19.27
+# Europe/Prague
+Brno|CZ|49.20|16.61
+Liberec|CZ|50.80|15.08
+Olomouc|CZ|49.63|17.25
+Ostrava|CZ|49.83|18.25
+Pardubice|CZ|50.04|15.76
+Pizen|CZ|49.74|13.36
+Prague|CZ|50.09|14.46
+Zlín|CZ|49.23|17.65
+# Europe/Riga
+Daugavpils|LV|55.88|26.51
+Riga|LV|56.95|24.10
+# Europe/Rome
+Ancona|IT|43.60|13.50
+Bari|IT|41.11|16.87
+Barletta|IT|41.32|16.27
+Bergamo|IT|45.70|9.67
+Bologna|IT|44.50|11.34
+Brindisi|IT|40.64|17.93
+Cagliari|IT|39.22|9.10
+Caserta|IT|41.06|14.34
+Catania|IT|37.50|15.08
+Como|IT|45.81|9.08
+Ferrara|IT|44.85|11.61
+Florence|IT|43.78|11.25
+Foggia|IT|41.46|15.56
+Genoa|IT|44.41|8.93
+Lecce|IT|40.36|18.15
+Livorno|IT|43.55|10.30
+Messina|IT|38.20|15.55
+Milan|IT|45.47|9.20
+Modena|IT|44.65|10.92
+Naples|IT|40.84|14.24
+Novara|IT|45.45|8.62
+Palermo|IT|38.13|13.35
+Parma|IT|44.81|10.32
+Perugia|IT|43.11|12.39
+Pescara|IT|42.46|14.22
+Pisa|IT|43.72|10.40
+Ravenna|IT|44.42|12.22
+Reggio di Calabria|IT|38.11|15.64
+Rome|IT|41.90|12.48
+Salerno|IT|40.68|14.77
+Sassari|IT|40.73|8.57
+Siracusa|IT|37.07|15.29
+Taranto|IT|40.51|17.23
+Trento|IT|46.08|11.12
+Treviso|IT|45.67|12.24
+Trieste|IT|45.65|13.80
+Turin|IT|45.07|7.67
+Udine|IT|46.07|13.24
+Venice|IT|45.44|12.33
+Verona|IT|45.44|10.99
+# Europe/Samara
+Chapayevsk|RU|52.97|49.72
+Glazov|RU|58.12|52.63
+Izhevsk|RU|56.85|53.23
+Novokuybishevsk|RU|53.12|49.92
+Samara|RU|53.20|50.15
+Sarapul|RU|56.48|53.80
+Syzran|RU|53.17|48.48
+Tolyatti|RU|53.48|49.53
+# Europe/San_Marino
+San Marino|SM|43.94|12.44
+# Europe/Sarajevo
+Banja Luka|BA|44.78|17.18
+Mostar|BA|43.35|17.82
+Prijedor|BA|44.98|16.70
+Sarajevo|BA|43.85|18.38
+Tuzla|BA|44.55|18.68
+Zenica|BA|44.22|17.92
+# Europe/Saratov
+Balakovo|RU|52.03|47.80
+Engels|RU|51.50|46.12
+Saratov|RU|51.58|46.03
+# Europe/Simferopol
+Kerch|RU|45.37|36.49
+Sevastopol|RU|44.60|33.46
+Simferopol|RU|44.95|34.10
+Yevpatoriya|RU|45.20|33.36
+# Europe/Skopje
+Skopje|MK|42.00|21.43
+Tetovo|MK|42.01|20.97
+# Europe/Sofia
+Burgas|BG|42.51|27.47
+Pleven|BG|43.42|24.61
+Plovdiv|BG|42.15|24.75
+Ruse|BG|43.85|25.97
+Sofia|BG|42.69|23.31
+Stara Zagora|BG|42.42|25.62
+Varna|BG|43.22|27.90
+# Europe/Stockholm
+Göteborg|SE|57.75|12.00
+Malmö|SE|55.58|13.03
+Stockholm|SE|59.35|18.10|ስቶክሆልም
+Uppsala|SE|59.86|17.64
+Västerås|SE|59.63|16.54
+# Europe/Tallinn
+Tallinn|EE|59.43|24.73
+Tartu|EE|58.38|26.71
+# Europe/Tirane
+Durrës|AL|41.32|19.45
+Elbasan|AL|41.12|20.08
+Shkodër|AL|42.07|19.52
+Tirana|AL|41.33|19.82
+# Europe/Ulyanovsk
+Dimitrovgrad|RU|54.25|49.56
+Ulyanovsk|RU|54.33|48.41
+# Europe/Vaduz
+Vaduz|LI|47.13|9.52
+# Europe/Vatican
+Vatican City|VA|41.90|12.45
+# Europe/Vienna
+Graz|AT|47.08|15.41
+Innsbruck|AT|47.28|11.41
+Linz|AT|48.32|14.29
+Salzburg|AT|47.81|13.04
+Vienna|AT|48.20|16.36
+# Europe/Vilnius
+Kaunas|LT|54.95|23.88
+Klaipeda|LT|55.72|21.12
+Panevezys|LT|55.74|24.37
+Siauliai|LT|55.94|23.33
+Vilnius|LT|54.68|25.32
+# Europe/Volgograd
+Kamyshin|RU|50.08|45.40
+Volgograd|RU|48.71|44.50
+Volzhskiy|RU|48.79|44.77
+# Europe/Warsaw
+Bialystok|PL|53.15|23.17
+Bydgoszcz|PL|53.12|18.01
+Bytom|PL|50.35|18.91
+Elblag|PL|54.19|19.40
+Gdansk|PL|54.36|18.64
+Gdynia|PL|54.52|18.53
+Gliwice|PL|50.33|18.67
+Grudziadz|PL|53.48|18.75
+Katowice|PL|50.26|19.02
+Kielce|PL|50.89|20.66
+Koszalin|PL|54.20|16.18
+Kraków|PL|50.06|19.96
+Lodz|PL|51.78|19.45
+Lublin|PL|51.25|22.57
+Olsztyn|PL|53.80|20.48
+Opole|PL|50.68|17.93
+Poznan|PL|52.41|16.90
+Rzeszów|PL|50.07|22.00
+Szczecin|PL|53.42|14.53
+Warsaw|PL|52.25|21.00
+Wroclaw|PL|51.11|17.03
+Zielona Góra|PL|51.95|15.50
+# Europe/Zagreb
+Rijeka|HR|45.33|14.45
+Split|HR|43.52|16.47
+Zagreb|HR|45.80|16.00
+# Europe/Zurich
+Bern|CH|46.92|7.47
+Geneva|CH|46.21|6.14
+Lausanne|CH|46.53|6.65
+Lugano|CH|46.00|8.97
+Luzern|CH|47.05|8.28
+Zürich|CH|47.38|8.55
+# Indian/Antananarivo
+Antananarivo|MG|-18.91|47.51
+Antsirabe|MG|-19.85|47.03
+Fianarantsoa|MG|-21.43|47.08
+Mahajanga|MG|-15.67|46.35
+Toamasina|MG|-18.18|49.40
+Toliara|MG|-23.36|43.69
+# Indian/Comoro
+Moroni|KM|-11.70|43.24
+# Indian/Mahe
+Victoria|SC|-4.62|55.45
+# Indian/Maldives
+Malé|MV|4.17|73.50
+# Indian/Mauritius
+Curepipe|MU|-20.32|57.52
+Port Louis|MU|-20.17|57.50
+# Indian/Reunion
+St.-Denis|RE|-20.88|55.45
+# Pacific/Apia
+Apia|WS|-13.84|-171.74
+# Pacific/Auckland
+Auckland|NZ|-36.85|174.76
+Christchurch|NZ|-43.54|172.63
+Dunedin|NZ|-45.89|170.49
+Hamilton|NZ|-37.78|175.29
+Lower Hutt|NZ|-41.20|174.91
+Manukau|NZ|-37.00|174.88
+North Shore|NZ|-36.79|174.78
+Tauranga|NZ|-37.70|176.15
+Waitakere|NZ|-36.85|174.55
+Wellington|NZ|-41.30|174.78
+# Pacific/Efate
+Port Vila|VU|-17.73|168.32
+# Pacific/Fiji
+Suva|FJ|-18.13|178.44
+# Pacific/Funafuti
+Funafuti|TV|-8.52|179.22
+# Pacific/Guadalcanal
+Honiara|SB|-9.44|159.95
+# Pacific/Guam
+Agana|GU|13.47|144.75
+# Pacific/Honolulu
+Honolulu|US|21.31|-157.86
+Wahiawa|US|21.50|-158.02
+# Pacific/Majuro
+Majuro|MH|7.10|171.38
+# Pacific/Palau
+Melekeok|PW|7.49|134.63
+# Pacific/Pohnpei
+Palikir|FM|6.92|158.15
+# Pacific/Port_Moresby
+Lae|PG|-6.73|146.99
+Port Moresby|PG|-9.46|147.19
+# Pacific/Tahiti
+Papeete|PF|-17.53|-149.57
+# Pacific/Tarawa
+Tarawa|KI|1.34|173.02
+# Pacific/Tongatapu
+Nuku'alofa|TO|-21.14|-175.22

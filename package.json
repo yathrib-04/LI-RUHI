@@ -16,6 +16,7 @@
     "@fontsource/amiri": "^6.0.0",
     "@fontsource/architects-daughter": "^6.0.0",
     "@fontsource/cinzel": "^6.0.0",
+    "adhan": "^4.4.6",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "react": "^19.3.1",

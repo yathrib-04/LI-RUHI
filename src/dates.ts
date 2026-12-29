@@ -46,17 +46,29 @@ export function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000)
 }
 
-/** Today's key. Moves on by itself at midnight or when the app is reopened. */
-export function useToday(): string {
-  const [today, setToday] = useState(() => dayKey())
+/** Follows the clock: within a second, and at once when the app is opened again. */
+function useClock<T>(read: () => T): T {
+  const [now, setNow] = useState(read)
   useEffect(() => {
-    const check = () => setToday(dayKey())
-    const timer = setInterval(check, 15_000)
+    const check = () => setNow(read)
+    const timer = setInterval(check, 1000)
     document.addEventListener('visibilitychange', check)
+    addEventListener('pageshow', check)
+    addEventListener('focus', check)
     return () => {
       clearInterval(timer)
       document.removeEventListener('visibilitychange', check)
+      removeEventListener('pageshow', check)
+      removeEventListener('focus', check)
     }
-  }, [])
-  return today
+  }, [read])
+  return now
 }
+
+const readToday = () => dayKey()
+/** Today's key. Moves on by itself at midnight or when the app is reopened. */
+export const useToday = () => useClock(readToday)
+
+const readMinute = () => Math.floor(Date.now() / 60_000)
+/** Whole minutes since 1970. */
+export const useMinute = () => useClock(readMinute)
