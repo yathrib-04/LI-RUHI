@@ -1,11 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { BackupScreen } from './BackupScreen'
 import { useAutoBackup } from './backup'
 import { CARDS, isCard, isWritten, status } from './content'
 import { longDate, useToday } from './dates'
 import { allTodos, loadDay, saveDay, visit, type Change, type Day } from './db'
-import { merge } from './merge'
 import { Calendar, Totals, Week } from './past'
 import { Picture, type CardId } from './Pictures'
 import { hasReminder, keepOn } from './reminder'
@@ -14,63 +13,9 @@ import { useRoute, type Route } from './route'
 import { SCREENS } from './screens'
 import { SettingsScreen } from './SettingsScreen'
 import { useSettings } from './settings'
-import { isReady, onArrived, useSync } from './sync'
+import { useStored } from './stored'
+import { isReady, useSync } from './sync'
 import { LANGUAGES, TextContext, useText } from './text'
-
-function useDay(date: string) {
-  const [day, setDay] = useState<Day | null>(null)
-  const [failed, setFailed] = useState(false)
-  const [round, setRound] = useState(0)
-  const shown = useRef<Day | null>(null) // the newest version on the screen
-  const base = useRef<Day | null>(null) // the stored version it started from
-  const saving = useRef(0)
-  const last = useRef(Promise.resolve(true))
-  const unsaved = useRef(false)
-  const reload = useCallback(() => setRound((n) => n + 1), [])
-  useEffect(() => onArrived(reload), [reload])
-  useEffect(() => {
-    let current = true
-    loadDay(date).then((d) => {
-      // While words are still being saved, what was read is already old. It is read again after.
-      if (!current || saving.current) return
-      // Words that could not be stored stay on the screen
-      if (unsaved.current && shown.current?.date === date) return
-      unsaved.current = false
-      shown.current = base.current = d
-      setDay(d)
-    }, () => setFailed(true))
-    return () => { current = false }
-  }, [date, round])
-  const change = useCallback((c: Change) => {
-    if (shown.current?.date !== date) return
-    const after = c(shown.current)
-    shown.current = after
-    setDay(after)
-    saving.current++
-    let before: Day | null = null
-    last.current = saveDay(date, (stored) => {
-      // Something from another device may have been stored that is not on the screen yet: it stays
-      before = base.current
-      base.current = after
-      return merge(before, after, stored) as Day
-    }).then(() => true, () => {
-      if (before && base.current === after) base.current = before
-      return false
-    })
-    last.current.then((kept) => {
-      unsaved.current = !kept
-      setFailed(!kept)
-      if (!--saving.current) reload()
-    })
-  }, [date, reload])
-  /** True once everything on the screen is stored on this device. Tries again if it was not. */
-  const kept = useCallback(async () => {
-    if (await last.current) return true
-    change((d) => d)
-    return last.current
-  }, [change])
-  return { day: day?.date === date ? day : null, change, kept, failed, reload }
-}
 
 /** The white box every opened screen sits in. */
 function Paper({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
@@ -148,7 +93,7 @@ export function App() {
   const { screen } = route
   const onPage = screen === 'day' || isCard(screen)
   const date = (onPage && route.date) || today
-  const { day, change, kept, failed, reload } = useDay(date)
+  const { value: day, change, kept, failed, reload } = useStored(date, loadDay, saveDay)
   const folder = useAutoBackup(today)
   const ready = useLiveQuery(isReady)
   useSync()

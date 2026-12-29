@@ -1,73 +1,17 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { AzkarCircle } from './AzkarCircle'
 import { AZKAR, azkarTotal, HABITS, PRAYER_COLUMNS, PRAYERS, SADAQAH } from './content'
 import {
-  addDuas, addTodos, allDuas, allTodos, birrOf, loadDay, monthDays, removeDua, removeTodo, tickTodo,
-  type Change, type Day, type Place,
+  addDuas, addTodos, allDuas, allTodos, birrOf, monthDays, removeDua, removeTodo, tickTodo,
+  type Day, type Place,
 } from './db'
+import { AddLine, digits, Remove, SaveDay, Tick, TickRow, type Props } from './parts'
 import type { CardId } from './Pictures'
-import { isDayWaiting, saveNow } from './sync'
 import { useText } from './text'
 
-interface Props { day: Day; isToday: boolean; change: (c: Change) => void; kept: () => Promise<boolean> }
 
-const digits = (s: string) => s.replace(/\D/g, '')
 const amount = (s: string) => s.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1')
-
-function Tick({ on, label, set }: { on: boolean; label: string; set: (on: boolean) => void }) {
-  return (
-    <button className="tick" role="checkbox" aria-checked={on} aria-label={label} onClick={() => set(!on)}>
-      <span className="ring">
-        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 13.5 11.3 17.5 19 9.5" /></svg>
-      </span>
-    </button>
-  )
-}
-
-export function TickRow({ on, set, children }: { on: boolean; set: (on: boolean) => void; children: string }) {
-  return (
-    <div className="row" onClick={() => set(!on)}>
-      <span onClick={(e) => e.stopPropagation()}><Tick on={on} label={children} set={set} /></span>
-      <span>{children}</span>
-    </div>
-  )
-}
-
-/**
- * Words are saved while they are written. This button brings them to the account at once
- * and says so. `words` picks what this card writes, so it knows when there is more to save.
- */
-function Save({ day, kept, words }: Pick<Props, 'day' | 'kept'> & { words: (day: Day) => unknown }) {
-  const t = useText()
-  const [busy, setBusy] = useState(false)
-  const [saved, setSaved] = useState('') // the words as they were then
-  const [failed, setFailed] = useState(false)
-  const waiting = useLiveQuery(() => isDayWaiting(day.date), [day.date])
-  const done = saved === JSON.stringify(words(day))
-
-  const save = async () => {
-    if (busy) return
-    setBusy(true)
-    const stored = await kept()
-    if (stored) {
-      // With slow internet, do not keep anyone waiting: it goes on by itself
-      await Promise.race([saveNow(day.date).catch(() => {}), new Promise((r) => setTimeout(r, 6000))])
-      setSaved(JSON.stringify(words(await loadDay(day.date)))) // with what another device wrote, if anything
-    }
-    setFailed(!stored)
-    setBusy(false)
-  }
-  return (
-    <div className="save">
-      <button className={done && !busy ? 'button done' : 'button solid'} onClick={save}>
-        {busy ? t.oneMoment : done ? t.saved : t.save}
-        {done && !busy && <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 13.5 11.3 17.5 19 9.5" /></svg>}
-      </button>
-      <span role="status">{busy ? '' : failed ? t.notSaved : done && waiting ? t.savedHere : ''}</span>
-    </div>
-  )
-}
 
 function Prayer({ day, change }: Props) {
   const t = useText()
@@ -125,7 +69,7 @@ function Quran({ day, change, kept }: Props) {
           const reflection = e.target.value
           change((d) => ({ ...d, quran: { ...d.quran, reflection } }))
         }} />
-      <Save day={day} kept={kept} words={(d) => d.quran} />
+      <SaveDay day={day} kept={kept} words={(d) => d.quran} />
     </>
   )
 }
@@ -193,7 +137,7 @@ function Habits({ day, isToday, change, kept }: Props) {
                 onChange={(e) => sadaqah({ own: e.target.value })} />
             </label>
           )}
-          {(kind === 'birr' || kind === 'own') && <Save key={kind} day={day} kept={kept} words={(d) => d.sadaqah[kind]} />}
+          {(kind === 'birr' || kind === 'own') && <SaveDay key={kind} day={day} kept={kept} words={(d) => d.sadaqah[kind]} />}
         </>
       )}
     </>
@@ -210,7 +154,7 @@ function Book({ day, change, kept }: Props) {
         <input className="line" inputMode="numeric" autoComplete="off" value={day.book.page}
           onChange={(e) => book({ page: digits(e.target.value) })} />
       </label>
-      <Save day={day} kept={kept} words={(d) => d.book.page} />
+      <SaveDay day={day} kept={kept} words={(d) => d.book.page} />
     </>
   )
 }
@@ -226,37 +170,9 @@ function Grateful({ day, change, kept }: Props) {
             change((d) => ({ ...d, grateful }))
           }} />
       </label>
-      <Save day={day} kept={kept} words={(d) => d.grateful} />
+      <SaveDay day={day} kept={kept} words={(d) => d.grateful} />
     </>
   )
-}
-
-function AddLine({ placeholder, add }: { placeholder: string; add: (text: string) => Promise<unknown> }) {
-  const t = useText()
-  const [text, setText] = useState('')
-  return (
-    <form className="add" onSubmit={async (e) => {
-      e.preventDefault()
-      const value = text.trim()
-      if (!value) return
-      setText('')
-      try {
-        await add(value)
-      } catch (error) {
-        setText(value)
-        throw error
-      }
-    }}>
-      <input className="line" placeholder={placeholder} aria-label={placeholder} autoComplete="off"
-        value={text} onChange={(e) => setText(e.target.value)} />
-      <button className="button">{t.add}</button>
-    </form>
-  )
-}
-
-function Remove({ what, onClick }: { what: string; onClick: () => void }) {
-  const t = useText()
-  return <button className="remove" aria-label={t.remove(what)} onClick={onClick}>×</button>
 }
 
 function Todo() {
